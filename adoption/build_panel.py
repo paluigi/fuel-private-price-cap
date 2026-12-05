@@ -11,6 +11,7 @@ Outputs:
 
 from __future__ import annotations
 
+import datetime as dt
 import sys
 from pathlib import Path
 
@@ -20,28 +21,29 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config  # noqa: E402
 
 
-def build() -> None:
+def build(to: dt.date, suffix: str = "", compat: bool = config.COMPAT) -> None:
+    """The layer over the window 1 July to `to`; the files carry `suffix`."""
+    def out(name: str, ext: str):
+        return config.OUT_DIR / "tables" / f"{name}{suffix}.{ext}"
+
     panel = pl.read_parquet(config.STATION_DAY)
-    # analysis window: micro layer span 1 Jul - 31 Oct (D6b: independent of
-    # the extended macro SERIES_FROM), clipped to ANALYSIS_TO (extracts run a
-    # few days past it)
+    # station-level window (D6b: independent of the extended macro
+    # SERIES_FROM): 1 July to the end of the window
     panel = panel.filter(
         (pl.col("date") >= config.MICRO_FROM)
-        & (pl.col("date") <= config.ANALYSIS_TO)
+        & (pl.col("date") <= to)
     )
+    if not compat:
+        # the station-level layer is on self-service prices
+        panel = panel.filter(pl.col("is_self")).drop("is_self")
     cov = pl.read_parquet(config.STATION_STATIC)
     dist = pl.read_parquet(config.DISTANCES)
 
-    # time-varying cap (gasolio steps with the excise: +6.1 c/l on
-    # 2026-10-06, -4.88 c/l on 2026-10-28 -> 2.212; D4)
+    # the ceiling of the day (the diesel one follows the excise) with the
+    # STRICT compliance rule (D3): prezzo < threshold
+    if "cap_threshold" not in panel.columns:
+        panel = config.with_cap_threshold(panel)
     panel = panel.with_columns(
-        cap_threshold=pl.struct("date", "fuel").map_elements(
-            lambda s: config.cap_threshold(s["fuel"], s["date"]),
-            return_dtype=pl.Float64,
-        )
-    )
-    panel = panel.with_columns(
-        # STRICT compliance rule (D3): prezzo < threshold
         at_cap=(pl.col("prezzo") < pl.col("cap_threshold")),
         post=pl.col("date") >= config.CAP_DATE,
     )
@@ -85,12 +87,11 @@ def build() -> None:
         "occupati_cell",
         "latitude",
         "longitude",
-    ).write_parquet(config.ADOPTION_PANEL)
+        *([] if compat else ["tipo_impianto"]),
+    ).write_parquet(out("adoption_panel", "parquet"))
 
     # legacy CSV export consumed by R/analysis_panel.R (gitignored)
-    pl.read_parquet(config.ADOPTION_PANEL).write_csv(
-        config.OUT_DIR / "tables" / "adoption_panel.csv"
-    )
+    pl.read_parquet(out("adoption_panel", "parquet")).write_csv(out("adoption_panel", "csv"))
 
     # ---- survival input (station x fuel level) ----
     surv = (
@@ -138,7 +139,7 @@ def build() -> None:
         )
         .sort("id_impianto", "fuel")
     )
-    surv.write_csv(config.SURVIVAL_INPUT)
+    surv.write_csv(out("survival_input", "csv"))
 
     # ---- province dispersion, pre vs post ----
     phases = (
@@ -169,7 +170,7 @@ def build() -> None:
         .with_columns(p90_p10=pl.col("p90") - pl.col("p10"))
         .sort("provincia_istat", "fuel", "phase")
     )
-    disp.write_csv(config.PROV_DISPERSION)
+    disp.write_csv(out("province_dispersion", "csv"))
 
     # ---- non-adopter competitiveness vs provincial mean ----
     prov_mean = (
@@ -203,8 +204,9 @@ def build() -> None:
         .with_columns(gap_change=pl.col("gap_post") - pl.col("gap_pre"))
         .sort("id_impianto", "fuel")
     )
-    comp.write_csv(config.COMPETITIVENESS)
+    comp.write_csv(out("nonadopter_competitiveness", "csv"))
 
+    print(f"== station-level window 1 Jul .. {to} ({suffix or 'headline'}) ==")
     print(
         "panel:",
         df.height,
@@ -228,4 +230,5 @@ def build() -> None:
 
 
 if __name__ == "__main__":
-    build()
+    for end, tag in config.MICRO_WINDOWS:
+        build(end, tag)

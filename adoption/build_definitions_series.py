@@ -12,6 +12,7 @@ From the effective station-day panel, computes for each fuel and day:
   boundary_exact         count priced exactly at the ceiling (non-compliant
                          under the strict rule)
 
+Self-service prices, roadside and motorway stations alike.
 Output: revision/definitions_daily_series.csv (analysis window 28 Sep-31 Oct
 plus the September pre-period for context).
 """
@@ -33,7 +34,7 @@ OUT = Path(__file__).resolve().parent.parent / "revision" / "definitions_daily_s
 def excise_table() -> pl.DataFrame:
     tax = pl.read_parquet(config.TAX_PARQUET)
     cal = (
-        pl.date_range(pl.date(2026, 9, 1), config.ANALYSIS_TO, "1d", eager=True)
+        pl.date_range(pl.date(2026, 9, 1), config.OCTOBER_TO, "1d", eager=True)
         .alias("date")
         .to_frame()
     )
@@ -56,7 +57,7 @@ def main() -> int:
         columns=["date", "fuel", "id_impianto", "prezzo", "cap_threshold",
                  "compliance_at_cap"],
     ).filter(
-        (pl.col("date") >= pl.date(2026, 9, 1)) & (pl.col("date") <= config.ANALYSIS_TO)
+        (pl.col("date") >= pl.date(2026, 9, 1)) & (pl.col("date") <= config.OCTOBER_TO)
     )
     exc = excise_table()
     panel = (

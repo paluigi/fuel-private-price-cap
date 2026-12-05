@@ -31,7 +31,7 @@ REV = config._REPO_ROOT / "revision"
 EXT = config.EXTERNAL_DIR
 VAT = 1.22
 PET, DIE = "Benzina", "Gasolio"
-WINDOW = (config.CAP_DATE, config.ANALYSIS_TO)
+WINDOW = (config.CAP_DATE, config.OCTOBER_TO)
 SEP_REF = (dt.date(2026, 9, 1), dt.date(2026, 9, 11), dt.date(2026, 9, 21))
 OCT_REF = (dt.date(2026, 10, 1), dt.date(2026, 10, 11), dt.date(2026, 10, 21))
 AUG_REF = (dt.date(2026, 8, 1), dt.date(2026, 8, 11), dt.date(2026, 8, 21))
@@ -229,7 +229,7 @@ def numbers() -> dict[str, Number]:
         "fuel_daily_prices.csv", "cl")
     est = fd.filter(pl.col("date").is_between(config.SERIES_FROM + dt.timedelta(days=1), eve))
     add("stationsPerFuelDay", tex_int(100 * round(est["eff_n"].mean() / 100)), "fuel_daily_prices.csv")
-    js = fd.filter(pl.col("date").is_between(config.PRE_REG_WINDOW[0], config.PRE_REG_WINDOW[1]))
+    js = fd.filter(pl.col("date").is_between(config.COMPAT_REG_WINDOW[0], config.COMPAT_REG_WINDOW[1]))
     add("regularitySharePct", fmt(100 * js["reg_n"].sum() / js["eff_n"].sum(), 1), "fuel_daily_prices.csv", "pct")
 
     # August -> September reference-day changes, ours and official
@@ -535,10 +535,14 @@ def numbers() -> dict[str, Number]:
     add("boundaryMaxSharePct", fmt(at_ceiling["share_pct"].max(), 2), "threshold_boundary_counts.csv", "pct")
     n_new = one(bnd, fuel=DIE, threshold=2.212, price=2.211)["n_obs"]
     add("bunchNewPointObs", "no" if n_new == 0 else tex_int(n_new), "threshold_boundary_counts.csv")
-    end_pre = read(REV / "price_endings_pre.csv")
-    end_post = read(REV / "price_endings_post.csv")
-    add("endingDieselPrePct", fmt(one(end_pre, fuel=DIE, ending=0.19)["pct_of_fuel"], 1), "price_endings_pre.csv", "pct")
-    add("endingDieselPostPct", fmt(one(end_post, fuel=DIE, ending=0.19)["pct_of_fuel"], 1), "price_endings_post.csv", "pct")
+    # the most frequent exact prices before and after the cap (Table 9)
+    top_petrol_pre = one(read(REV / "price_endings_pre.csv"), fuel=PET, rank=1)
+    add("petrolTopPrePct", fmt(top_petrol_pre["pct_of_fuel"], 1), "price_endings_pre.csv", "pct")
+    post = read(REV / "price_endings_post.csv")
+    top_petrol_post = one(post, fuel=PET, rank=1)
+    add("petrolTopPostPrice", fmt(top_petrol_post["prezzo"], 3), "price_endings_post.csv")
+    add("petrolTopPostPct", fmt(top_petrol_post["pct_of_fuel"], 1), "price_endings_post.csv", "pct")
+    add("dieselTopPostPct", fmt(one(post, fuel=DIE, rank=1)["pct_of_fuel"], 1), "price_endings_post.csv", "pct")
 
     disp = read(REV / "dispersion_summary.csv")
     PRE_FULL, POST = "pre_full (1-27 Sep)", "post (28 Sep-31 Oct)"

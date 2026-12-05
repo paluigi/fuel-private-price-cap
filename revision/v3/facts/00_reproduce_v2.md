@@ -150,3 +150,85 @@ Typed in v2, computed from the outputs:
 Four were rounded down instead of to the nearest unit (20.97 to 20.9,
 21.51 to 21.4, −0.620 to −0.61, −0.666 to −0.66); the others were values
 of an earlier run, of another window, or of another file.
+
+## After Gate A (5 Dec 2026): Table 9 on exact three-decimal prices
+
+The author decided at Gate A that Table 9 lists the most frequent exact
+prices. `endings()` in `adoption/analysis_decomposition.py` was rewritten
+and now writes `revision/price_endings_{pre,post}.csv` (the ten most
+frequent three-decimal prices per fuel, 1–27 September and 28 September–31
+October, share within the fuel). Both files are new producers' outputs and
+differ from the baseline by design; the command is now:
+
+```
+uv run python -I revision/v3/compare_baseline.py \
+    event_study_coefs.csv revision/threshold_boundary_counts.csv \
+    revision/price_endings_pre.csv revision/price_endings_post.csv \
+    tex/paper_tables.tex tex/paper_v2_appendix.tex \
+    tex/paper_v2_extra.tex tex/paper_v2_tables.tex
+51 files compared, 0 differ unexpectedly, 8 as listed
+```
+
+## Gate B (5 Dec 2026): the second version on the rebuilt data
+
+The inputs were rebuilt for the new design (both service types, every
+station, extracts to 30 November). `Rscript revision/v3/gate_b_regression.R`
+then ran the builders and the estimators of the second version on its own
+slice of the rebuilt data (self-service, roadside, extracts to 5 November,
+its file layout) and compared every output with the baseline:
+
+```
+51 files compared, 0 differ unexpectedly, 8 as listed
+```
+
+The eight are the same files as above (the producer of the boundary table,
+the event-study parser, Table 9, the four generated tables). Of the other
+43, 25 were byte-identical and 18 differ by at most 4.2 × 10⁻⁹
+(`spec_block_tests.csv`; every other file by at most 2 × 10⁻¹²); six of
+the 25 are files the chain does not produce (next section). Logs of that
+run, in the live tree before it was frozen:
+`revision/v3/facts/w0b/compat/gate_b_regression_live_tree_run.txt`.
+
+The numeric gate, the tests and the PDF build pass on these outputs.
+
+## Frozen tree (5 Dec 2026): the regression made durable, and six files the chain does not produce
+
+Before any estimator changes for the new design, the code that reproduces
+the second version was copied to `revision/v3/frozen_gate_b/` (README
+there: the builders with `FUEL_COMPAT=1`, the R estimators byte-identical
+to commit `85cc1ee`, the decomposition, the registry and the generators),
+and `revision/v3/gate_b_regression.R` now runs there, verifying
+`SHA256SUMS` first. The live run's record is kept as
+`revision/v3/facts/w0b/compat/gate_b_regression_live_tree_run.txt`.
+
+The first run in the frozen tree failed on six files that had passed as
+"identical" in the live tree only because they sat there:
+
+| File | Origin |
+|---|---|
+| `revision/policy_thresholds.csv`, `revision/tax_calendar.csv` | written on 11 November 2026 by a script that is no longer in the tree; nothing reads them |
+| `adoption/output/survival_results.txt` | first version (15 October 2026); nothing reads it |
+| `adoption/paper_appendix_ardl.tex`, `adoption/paper_tables_cf.tex`, `adoption/paper_tables_infl.tex` | first version; `adoption/make_tables_cf.py` writes them from the ARDL outputs and is not in the chain; the paper does not read them |
+
+They are now `UNPRODUCED` in `compare_baseline.py`: printed apart and left
+out of the count. **The counts of the sections above are corrected
+accordingly**: at Gate A 46 files were regenerated (38 byte-identical, 7
+within noise, 1 with the same rows in another order), not 52; after the
+sprint 45, of which 6 listed; at Gate B 45, of which 8 listed (19
+byte-identical, 18 equal within rounding). The conclusion does not change:
+every result the chain produces is the second version's.
+
+The frozen tree, compared with the baseline:
+
+```
+uv run python -I revision/v3/compare_baseline.py --live-root revision/v3/frozen_gate_b \
+    event_study_coefs.csv revision/threshold_boundary_counts.csv \
+    revision/price_endings_pre.csv revision/price_endings_post.csv \
+    tex/paper_tables.tex tex/paper_v2_appendix.tex \
+    tex/paper_v2_extra.tex tex/paper_v2_tables.tex
+45 files compared, 0 differ unexpectedly, 8 as listed, 6 not produced by the chain
+```
+
+Logs: `revision/v3/facts/w0b/compat/` (`gate_b_regression_run.txt`,
+`compare_baseline.txt`, one log per step under `r/`).
+

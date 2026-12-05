@@ -10,7 +10,7 @@ Appendix (paper_v2_appendix.tex):
   tab:spec-range specification grid + fit-window/sample/Brent scenarios
   tab:bt-origins expanding-origin backtests
   tab:boundary   exact-boundary and bunching-bin counts
-  tab:endings    price-ending frequencies pre/post
+  tab:endings    most frequent exact prices pre/post
 
 Run from adoption/: uv run python make_paper_v2_tables.py
 Sources: output/tables/* (R + Python pipeline), revision/*.csv (Step 04/11).
@@ -39,7 +39,7 @@ HEAD = (
     "% Sources: output/tables/{ardl,inflation}*_summary/sensitivity.csv,\n"
     "% counterfactual_daily.csv, backtest_origins.csv, spec_robustness.csv,\n"
     "% spec_range.csv, cf_bands_bootstrap.csv, event_study_coefs.csv,\n"
-    "% revision/{threshold_boundary_counts,price_endings_*,dispersion_summary}.csv\n\n"
+    "% revision/{threshold_boundary_counts,price_endings_*}.csv\n\n"
 )
 
 ardl = pl.read_csv(TAB / "ardl_summary.csv")
@@ -217,14 +217,14 @@ bnd_rows = "\n".join(
     for r in bnd.iter_rows(named=True)
 )
 
+WINDOW_END = f"{config.OCTOBER_TO.day} {config.OCTOBER_TO:%b}"
 end_rows = []
-for tag, lab in (("pre", "Pre-cap (1--27 Sep)"), ("post", "Post-cap (28 Sep--31 Oct)")):
+for tag, lab in (("pre", "Pre-cap (1--27 Sep)"), ("post", f"Post-cap (28 Sep--{WINDOW_END})")):
     e = pl.read_csv(REV / f"price_endings_{tag}.csv")
     for f in ("Benzina", "Gasolio"):
-        top = (e.filter(pl.col("fuel") == f)
-               .sort("pct_of_fuel", descending=True).head(3))
+        top = e.filter(pl.col("fuel") == f).sort("rank").head(4)
         cells = " & ".join(
-            f".{int(round(100 * r['ending'])):02d}: {r['pct_of_fuel']:.1f}\\%"
+            f"{r['prezzo']:.3f}: {r['pct_of_fuel']:.1f}\\%"
             for r in top.iter_rows(named=True))
         end_rows.append(f"{lab} & {FUEL_EN[f]} & {cells} \\\\")
 
@@ -309,11 +309,11 @@ concentrates up to \\pnBunchPetrolPct\\% of petrol observations.
 
 \\begin{{table}}[htbp]
 \\centering\\small
-\\caption{{Most frequent price endings before and after the cap (share of observations)}}
+\\caption{{Most frequent prices, to three decimals, before and after the cap (share of the fuel's observations)}}
 \\label{{tab:endings}}
-\\begin{{tabular}}{{lllll}}
+\\begin{{tabular}}{{llllll}}
 \\toprule
-Window & Fuel & \\multicolumn{{3}}{{l}}{{Top endings (cent-decimal: share)}} \\\\
+Window & Fuel & \\multicolumn{{4}}{{l}}{{Most frequent prices (euro per litre: share of the fuel's observations)}} \\\\
 \\midrule
 {chr(10).join(end_rows)}
 \\bottomrule

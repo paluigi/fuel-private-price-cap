@@ -60,5 +60,5 @@ fig.update_layout(template="plotly_white", width=1150, height=820,
 OUT = os.environ.get("FIG1_OUT", os.path.join(FIG, "fig1_raw_adoption_share.png"))
 fig.write_image(OUT, scale=2)
 print("fig1 v2 saved; final-day:",
-      d.filter(pl.col("date") == config.ANALYSIS_TO)
+      d.filter(pl.col("date") == config.OCTOBER_TO)
       .select(["fuel", (pl.col("share") * 100).round(1)]).to_dicts())

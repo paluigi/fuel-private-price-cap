@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import polars as pl
@@ -37,39 +38,59 @@ FUELS: tuple[str, ...] = ("Benzina", "Gasolio")
 VAT_RATE = 0.22  # prezzo = (net + excise) * (1 + VAT)
 THRESHOLDS: dict[str, float] = {"Benzina": 2.0, "Gasolio": 2.2}  # gross EUR/l
 
-# Gasolio cap tracks the excise calendar (mechanical VAT translation):
-# D.L. 162/2026 removed the remaining 5 c/l discount on 2026-10-06
-# (622.90 -> 672.90 EUR/1000 l), so the cap rises by 5 * 1.22 = 6.1 c/l
-# (2.200 -> 2.261); the 2026-10-28 excise cut (672.90 -> 632.90) lowers it
-# by 0.04 * 1.22 = 4.88 c/l (2.261 -> 2.212 on the 3-decimal grid). Benzina
-# is unaffected. Compliance is STRICT: prezzo < threshold (revision D3/D4),
-# so exact 2.000/2.200/2.261/2.212 prices are NOT compliant.
-GASOLIO_EXCISE_STEP = dt.date(2026, 10, 6)
-GASOLIO_CAP_AFTER = 2.261  # gross EUR/l from GASOLIO_EXCISE_STEP (included)
-GASOLIO_EXCISE_CUT = dt.date(2026, 10, 28)
-GASOLIO_CAP_FINAL = 2.212  # gross EUR/l from GASOLIO_EXCISE_CUT (included)
+# The diesel cutoff follows the excise (the same rule as adoption/config.py):
+# from 622.90 EUR per 1000 litres, the level at the cap date, an excise
+# change moves the cutoff by (1 + VAT) times that change, on the three-decimal
+# grid. Compliance is STRICT: prezzo < threshold, so exact 2.000 / 2.200 /
+# 2.261 / 2.212 prices are NOT compliant.
+GASOLIO_BASE_EXCISE = 622.9  # EUR per 1000 l on the cap date
+# (first day, gasolio excise EUR per 1000 l) of every step from the cap on
+GASOLIO_EXCISE_STEPS: tuple[tuple[dt.date, float], ...] = (
+    (dt.date(2026, 10, 6), 672.9),  # the 5 c/l discount is removed
+    (dt.date(2026, 10, 28), 632.9),  # D.L. rollback: -4 c/l
+    (dt.date(2026, 11, 8), 672.9),
+    (dt.date(2026, 11, 10), 632.9),
+    (dt.date(2026, 11, 24), 672.9),
+)
+GASOLIO_EXCISE_STEP = GASOLIO_EXCISE_STEPS[0][0]
+GASOLIO_EXCISE_CUT = GASOLIO_EXCISE_STEPS[1][0]
+
+
+def diesel_threshold(excise_per_1000l: float) -> float:
+    """Diesel cutoff (gross EUR/l) for an excise in EUR per 1000 l: the
+    announced cutoff plus (1 + VAT) times the excise change, rounded half
+    up to the three-decimal grid (the same arithmetic as adoption/config.py)."""
+    change = Decimal(str(excise_per_1000l)) - Decimal(str(GASOLIO_BASE_EXCISE))
+    vat_factor = 1 + Decimal(str(VAT_RATE))
+    gross = Decimal(str(THRESHOLDS["Gasolio"])) + vat_factor * change / 1000
+    return float(gross.quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
+
+
+GASOLIO_CAP_AFTER = diesel_threshold(GASOLIO_EXCISE_STEPS[0][1])  # 2.261
+GASOLIO_CAP_FINAL = diesel_threshold(GASOLIO_EXCISE_STEPS[1][1])  # 2.212
 
 
 def cap_threshold(fuel: str, day: dt.date) -> float:
     """Gross EUR/l cap for `fuel` effective on `day` (excise-aware)."""
+    cutoff = THRESHOLDS[fuel]
     if fuel == "Gasolio":
-        if day >= GASOLIO_EXCISE_CUT:
-            return GASOLIO_CAP_FINAL
-        if day >= GASOLIO_EXCISE_STEP:
-            return GASOLIO_CAP_AFTER
-    return THRESHOLDS[fuel]
+        for from_day, excise in GASOLIO_EXCISE_STEPS:
+            if day >= from_day:
+                cutoff = diesel_threshold(excise)
+    return cutoff
 
 
 def threshold_expr(date_col: str = "date") -> pl.Expr:
     """Polars expression: per-row cap threshold keyed on fuel and date."""
     thr = pl.col("fuel").replace_strict(THRESHOLDS, return_dtype=pl.Float64)
-    return (
-        pl.when((pl.col("fuel") == "Gasolio") & (pl.col(date_col) >= GASOLIO_EXCISE_CUT))
-        .then(pl.lit(GASOLIO_CAP_FINAL))
-        .when((pl.col("fuel") == "Gasolio") & (pl.col(date_col) >= GASOLIO_EXCISE_STEP))
-        .then(pl.lit(GASOLIO_CAP_AFTER))
-        .otherwise(thr)
-    )
+    # a chained when stops at the first match: the most recent step comes first
+    expr: pl.Expr | None = None
+    for from_day, excise in reversed(GASOLIO_EXCISE_STEPS):
+        cond = (pl.col("fuel") == "Gasolio") & (pl.col(date_col) >= from_day)
+        then = pl.lit(diesel_threshold(excise))
+        expr = pl.when(cond).then(then) if expr is None else expr.when(cond).then(then)
+    assert expr is not None
+    return expr.otherwise(thr)
 
 
 # --- Outlier rule: one pass, per (date x fuel) cell -------------------------

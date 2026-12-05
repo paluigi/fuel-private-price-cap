@@ -1,9 +1,11 @@
 """Compare regenerated outputs with the frozen v2 baseline (Gate A / Gate B aid).
 
 Usage (repo root):
-    uv run python -I revision/v3/compare_baseline.py [FILE ...]
+    uv run python -I revision/v3/compare_baseline.py [--live-root DIR] [FILE ...]
 
-The optional arguments are baseline-relative paths that are allowed to
+`--live-root` names the tree whose outputs are compared (default: the
+repository root); revision/v3/gate_b_regression.R passes its frozen tree.
+The other arguments are baseline-relative paths that are allowed to
 differ because a producer was added or corrected (each one is listed with
 its reason in revision/v3/facts/00_reproduce_v2.md). A differing file
 that is not listed fails the comparison; a listed file that no longer
@@ -16,6 +18,10 @@ Baseline layout (revision/v3/baseline_v2/):
     revision/*.csv   -> revision/<name>
     tex/*            -> adoption/<name>
 
+Six files of the baseline are results of the first version that no script
+of the chain writes and nothing reads (UNPRODUCED below); they are listed
+and left out of the count.
+
 Text files are compared byte for byte; CSV files first byte for byte and,
 when they differ, numerically column by column (maximum absolute difference
 over common numeric columns, row counts). Exit status is non-zero when a
@@ -24,6 +30,7 @@ file differs beyond the tolerances below and is not on the allowed list.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import math
@@ -35,16 +42,28 @@ BASE = ROOT / "revision" / "v3" / "baseline_v2"
 ATOL = 5e-7  # CSV round-trip noise; anything larger is a real difference
 # records kept next to the outputs, written by hand: not results
 RECORDS = {"revision/claim_ledger.csv"}
+# results of the first version: no script of the chain writes them and
+# nothing reads them (revision/v3/facts/00_reproduce_v2.md). They were
+# copied into the baseline at Gate A because they sat in the folders.
+UNPRODUCED = {
+    "revision/policy_thresholds.csv",
+    "revision/tax_calendar.csv",
+    "survival_results.txt",
+    "tex/paper_appendix_ardl.tex",
+    "tex/paper_tables_cf.tex",
+    "tex/paper_tables_infl.tex",
+}
 
 
-def live_path(rel: Path) -> Path:
+def live_path(rel: Path, live_root: Path) -> Path:
+    """The file of the live tree that corresponds to a baseline file."""
     if rel.parts[0] == "revision":
-        return ROOT / rel
+        return live_root / rel
     if rel.parts[0] == "tex":
-        return ROOT / "adoption" / rel.name
+        return live_root / "adoption" / rel.name
     if rel.suffix == ".csv":
-        return ROOT / "adoption" / "output" / "tables" / rel.name
-    return ROOT / "adoption" / "output" / rel.name
+        return live_root / "adoption" / "output" / "tables" / rel.name
+    return live_root / "adoption" / "output" / rel.name
 
 
 def sha256(path: Path) -> str:
@@ -71,12 +90,12 @@ def csv_diff(a: Path, b: Path) -> tuple[str, float | None]:
             return "HEADER DIFFERS", None
         max_diff = 0.0
         n_a = n_b = 0
-        for row_a, row_b in zip(ra, rb):
+        for row_a, row_b in zip(ra, rb, strict=False):
             n_a += 1
             n_b += 1
             if len(row_a) != len(row_b):
                 return "ROW WIDTH DIFFERS", None
-            for x, y in zip(row_a, row_b):
+            for x, y in zip(row_a, row_b, strict=True):
                 if x == y:
                     continue
                 try:
@@ -96,12 +115,26 @@ def csv_diff(a: Path, b: Path) -> tuple[str, float | None]:
 
 
 def main(argv: list[str]) -> int:
-    allowed = {Path(a).as_posix() for a in argv}
-    files = sorted(
-        p for p in BASE.rglob("*")
-        if p.is_file() and p.name != "SHA256SUMS" and p.suffix != ".pdf"
+    parser = argparse.ArgumentParser(
+        description="Compare outputs with the v2 baseline."
+    )
+    parser.add_argument("--live-root", type=Path, default=ROOT)
+    parser.add_argument("files", nargs="*")
+    args = parser.parse_args(argv)
+    live_root = args.live_root.resolve()
+    allowed = {Path(a).as_posix() for a in args.files}
+    in_baseline = sorted(
+        p
+        for p in BASE.rglob("*")
+        if p.is_file()
+        and p.name != "SHA256SUMS"
+        and p.suffix != ".pdf"
         and p.relative_to(BASE).as_posix() not in RECORDS
     )
+    if not {p.relative_to(BASE).as_posix() for p in in_baseline} >= UNPRODUCED:
+        print("UNPRODUCED names a file that is not in the baseline")
+        return 2
+    files = [p for p in in_baseline if p.relative_to(BASE).as_posix() not in UNPRODUCED]
     unknown = allowed - {p.relative_to(BASE).as_posix() for p in files}
     if unknown:
         print(f"not in the baseline: {sorted(unknown)}")
@@ -111,7 +144,7 @@ def main(argv: list[str]) -> int:
     print(f"{'status':<28}{'max abs diff':>14}  file")
     for p in files:
         rel = p.relative_to(BASE)
-        live = live_path(rel)
+        live = live_path(rel, live_root)
         if not live.exists():
             print(f"{'MISSING':<28}{'':>14}  {rel}")
             bad += 1
@@ -138,8 +171,13 @@ def main(argv: list[str]) -> int:
     stale = allowed - differing
     for rel_text in sorted(stale):
         print(f"{'listed, but identical':<28}{'':>14}  {rel_text}")
-    print(f"\n{len(files)} files compared, {bad} differ unexpectedly, "
-          f"{len(differing & allowed)} as listed")
+    for rel_text in sorted(UNPRODUCED):
+        print(f"{'not produced by the chain':<28}{'':>14}  {rel_text}")
+    print(
+        f"\n{len(files)} files compared, {bad} differ unexpectedly, "
+        f"{len(differing & allowed)} as listed, "
+        f"{len(UNPRODUCED)} not produced by the chain"
+    )
     return 1 if bad or stale else 0
 
 

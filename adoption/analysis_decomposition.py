@@ -2,14 +2,14 @@
 
 1. 6 October diesel compliance jump: mechanical (ceiling 2.200 -> 2.261 moves
    the compliant band) vs behavioural (stations re-communicating on the day).
-2. Exact price-ending frequencies pre vs post cap (bunching one decimal below
-   the ceiling vs generic 9-endings).
+2. Most frequent exact prices pre vs post cap (prices carry three
+   decimals, so the exact price is the finest ending the registry knows).
 3. Contribution of brand groups to the national mean price movement
    (descriptive decomposition of actual minus no-cap by group share).
 4. Dispersion with consistent windows: SD / p90-p10 / adopter-nonadopter gap,
    pre = 1-27 Sep and 21-27 Sep, post = 28 Sep-31 Oct.
 
-Output: revision/decomposition_6oct.csv, revision/price_endings.csv,
+Output: revision/decomposition_6oct.csv, revision/price_endings_{pre,post}.csv,
         revision/group_decomposition.csv, revision/dispersion_summary.csv
 """
 
@@ -89,26 +89,34 @@ def jump_decomposition(p: pl.DataFrame) -> None:
 
 
 def endings(p: pl.DataFrame) -> None:
+    """Most frequent exact prices before and after the cap.
+
+    Prices carry three decimals, so the exact price is the finest "ending"
+    the registry knows (a two-decimal ending lumps 1.999 with 1.990 and
+    2.259 with 2.250). Shares are within the fuel over the window:
+    1-27 September, and 28 September to the end of the analysis window.
+
+    Source: the effective station-day prices of the adoption panel.
+    Output: revision/price_endings_{pre,post}.csv with the ten most
+    frequent prices per fuel (fuel, price, n, pct_of_fuel, rank).
+    """
     post = p.filter(pl.col("date") >= config.CAP_DATE)
     pre = p.filter(
-        pl.col("date").is_between(pl.date(2026, 9, 1), pl.date(2026, 9, 27))
+        pl.col("date").is_between(pl.date(2026, 9, 1), config.CAP_DATE - dt.timedelta(days=1))
     )
     for tag, df in (("pre", pre), ("post", post)):
         e = (
-            df.with_columns(
-                ending=pl.col("prezzo").round(2).mod(1.0).round(2)
-            )
-            .group_by("fuel", "ending")
+            df.group_by("fuel", "prezzo")
             .agg(n=pl.len())
-            .with_columns((100 * pl.col("n") / df.height).round(3).alias("pct_of_fuel"))
-            .filter(pl.col("pct_of_fuel") > 0.8)
-            # explicit tie-break: polars' sort is not stable, so tied shares
-            # (e.g. Gasolio .10 and .28, both 0.977) came out in either order
-            .sort(["fuel", "pct_of_fuel", "ending"], descending=[True, True, False])
+            .with_columns((100 * pl.col("n") / pl.col("n").sum().over("fuel")).round(3).alias("pct_of_fuel"))
+            # count first, then price: ties come out in a fixed order
+            .sort(["fuel", "n", "prezzo"], descending=[False, True, False])
+            .with_columns(rank=pl.int_range(1, pl.len() + 1).over("fuel"))
+            .filter(pl.col("rank") <= 10)
         )
-        (e.drop("n")).write_csv(OUT / f"price_endings_{tag}.csv")
-        print(f"== top price endings {tag}-cap ==")
-        print(e.head(12))
+        e.write_csv(OUT / f"price_endings_{tag}.csv")
+        print(f"== most frequent exact prices, {tag}-cap (share of the fuel's observations) ==")
+        print(e)
 
 
 def group_decomposition(p: pl.DataFrame) -> None:
@@ -153,7 +161,7 @@ def dispersion(p: pl.DataFrame) -> None:
     wins = {
         "pre_full (1-27 Sep)": (pl.date(2026, 9, 1), pl.date(2026, 9, 27)),
         "pre_week (21-27 Sep)": (pl.date(2026, 9, 21), pl.date(2026, 9, 27)),
-        "post (28 Sep-31 Oct)": (config.CAP_DATE, config.ANALYSIS_TO),
+        "post (28 Sep-31 Oct)": (config.CAP_DATE, config.OCTOBER_TO),
     }
     rows = []
     for wname, (a, b) in wins.items():
@@ -207,20 +215,20 @@ def boundary_table(p: pl.DataFrame) -> pl.DataFrame:
         return int(round(x * 1000))
 
     rows = []
-    for fuel, steps in config.THRESHOLD_BY_DATE.items():
+    for fuel, steps in config.threshold_by_date(config.OCTOBER_TO).items():
         # segments inside the analysis window: the longest run of days over
         # which the fuel's ceiling is unchanged (the petrol ceiling does not
         # step when the diesel one does), each running to the day before the
         # next change or to the window end
         active = []
         for d, th in steps:
-            if d > config.ANALYSIS_TO:
+            if d > config.OCTOBER_TO:
                 break
             if active and active[-1][1] == th:
                 continue
             active.append((max(d, config.CAP_DATE), th))
         for i, (start, th) in enumerate(active):
-            end = active[i + 1][0] - dt.timedelta(days=1) if i + 1 < len(active) else config.ANALYSIS_TO
+            end = active[i + 1][0] - dt.timedelta(days=1) if i + 1 < len(active) else config.OCTOBER_TO
             seg = p.filter(
                 (pl.col("fuel") == fuel) & pl.col("date").is_between(start, end)
             ).with_columns(milli=(pl.col("prezzo") * 1000).round(0).cast(pl.Int64))

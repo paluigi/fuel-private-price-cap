@@ -3,13 +3,15 @@
 Reads the official MIMIT ``prezzo_alle_8`` daily CSVs extracted from
 ``data/mimit_archives/2026_{1,2}_tr.tar.gz`` (1 January - 30 June 2026) and
 writes ``data/prices_archive.parquet`` with exactly the schema of
-``data/prices_raw.parquet`` (id_impianto, date, fuel, prezzo, dt_comu) so the
-two extracts can be concatenated into one 2026 panel:
+``data/prices_raw.parquet`` (id_impianto, date, fuel, is_self, prezzo,
+dt_comu) so the two extracts can be concatenated into one 2026 panel:
 
     pl.concat([prices_archive, prices_raw])
 
-Filtering mirrors the MongoDB extraction in src/fuel_price_cap/data.py:
-``isSelf = 1`` and carburante in {Benzina, Gasolio} only.
+One row per (extract date, station, fuel, service type): ``is_self`` is
+True for the self-service price of a station (``isSelf`` = 1 in the files)
+and False for the served one. Only Benzina and Gasolio are kept, as in the
+MongoDB extraction in src/fuel_price_cap/data.py.
 
 Usage (run from the repository root):
 
@@ -34,6 +36,7 @@ import polars as pl
 
 FUELS = ("Benzina", "Gasolio")
 PREVIOUS_FILENAME = "prezzo_alle_8-{ymd}.csv"
+KEY = ["id_impianto", "date", "fuel", "is_self"]
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -67,16 +70,16 @@ def read_one(csv_path: Path, extract_date: date) -> pl.DataFrame:
         csv_path,
         separator="|",
         skip_rows=1,  # "Estrazione del ..." preamble
-        schema_overrides={"idImpianto": pl.Int64, "prezzo": pl.Float64},
+        schema_overrides={"idImpianto": pl.Int64, "prezzo": pl.Float64,
+                          "isSelf": pl.Int64},
     )
     keep = (
-        df.filter(
-            (pl.col("isSelf") == 1) & pl.col("descCarburante").is_in(list(FUELS))
-        )
+        df.filter(pl.col("descCarburante").is_in(list(FUELS)))
         .select(
             id_impianto=pl.col("idImpianto"),
             date=pl.lit(extract_date, dtype=pl.Date),
             fuel=pl.col("descCarburante"),
+            is_self=(pl.col("isSelf") == 1).fill_null(False),
             prezzo=pl.col("prezzo"),
             dt_comu=pl.col("dtComu"),
         )
@@ -120,14 +123,12 @@ def main(argv: list[str] | None = None) -> int:
     for d, f in csv_files:
         day = read_one(f, d)
         if day.height == 0:
-            anomalies.append(f"{d}: zero Benzina/Gasolio isSelf rows")
+            anomalies.append(f"{d}: zero Benzina/Gasolio rows")
         frames.append(day)
     prices = pl.concat(frames, how="vertical")
 
     # --- validation ------------------------------------------------------
-    dup = (
-        prices.group_by(["id_impianto", "date", "fuel"]).len().filter(pl.col("len") > 1)
-    )
+    dup = prices.group_by(KEY).len().filter(pl.col("len") > 1)
     if dup.height:
         print(f"ERROR: {dup.height} duplicate (id, date, fuel) keys", file=sys.stderr)
         return 2
@@ -165,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     overlap = len(archive_stations & ref_stations)
     print(f"archive: {prices.height:,} rows, {len(csv_files)} daily files, "
           f"{first} .. {last}")
-    print(f"rows/fuel: {prices.group_by('fuel').len().sort('fuel').to_dicts()}")
+    print(prices.group_by("is_self", "fuel").len().sort("is_self", "fuel"))
     print(f"stations in archive: {len(archive_stations):,}; "
           f"overlap with reference: {overlap:,} "
           f"({100 * overlap / max(len(archive_stations), 1):.1f}%); "

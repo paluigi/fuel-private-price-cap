@@ -1,7 +1,8 @@
 """Daily spatial covariates: distances to nearest competitor / nearest
 at-or-below-cap station, per station x fuel x day.
 
-Definitions (fuel-specific, Stradale only):
+Definitions (fuel-specific; self-service prices, roadside and motorway
+stations alike):
 - nn_dist_km: distance to the nearest OTHER priced station (any price).
 - cap_dist_km: distance to the nearest other station whose effective
   price is <= the cap that day ('adopter' reference set). Null on days
@@ -10,7 +11,7 @@ Definitions (fuel-specific, Stradale only):
   communication made on day D prices day D.
 
 Distances in EPSG:3035 (LAEA, km). KD-tree per (fuel, day) over the
-~19k Stradale stations x 97 days: fast with cKDTree + sparse_radius.
+stations of the day: fast with cKDTree.
 """
 
 from __future__ import annotations
@@ -28,29 +29,27 @@ import config  # noqa: E402
 MAX_SEARCH_KM = 50.0
 
 
-def compute_distances() -> pl.DataFrame:
+def compute_distances(compat: bool = config.COMPAT) -> pl.DataFrame:
+    # distances feed the panel/survival covariates from 1 July to the end
+    # of the longest station-level window; a panel clipped to an earlier
+    # end uses the rows it needs
+    last = config.MICRO_TO if compat else max(end for end, _ in config.MICRO_WINDOWS)
     panel = pl.read_parquet(config.STATION_DAY).filter(
-        # micro layer span only (D6b): distances feed the panel/survival
-        # covariates, anchored to 1 Jul like v1
-        pl.col("date") >= config.MICRO_FROM
+        (pl.col("date") >= config.MICRO_FROM) & (pl.col("date") <= last)
     )
+    if not compat:
+        # the station-level layer is on self-service prices
+        panel = panel.filter(pl.col("is_self")).drop("is_self")
     cov = pl.read_parquet(config.STATION_STATIC).select(
         "id_impianto", "cell_x", "cell_y"
     )
     panel = panel.join(cov, on="id_impianto", how="inner")
 
-    # Date-aware cap thresholds (nominal 2.00/2.20 -> 2.261 from 6 Oct ->
-    # 2.212 from 28 Oct for gasolio) with the STRICT compliance rule (D3/D4);
-    # previously this used the nominal, undated THRESHOLDS, inconsistent with
-    # the panel's definition for gasolio after the 6 Oct excise step.
-    thresholds = pl.struct("fuel", "date").map_elements(
-        lambda s: config.cap_threshold(s["fuel"], s["date"]),
-        return_dtype=pl.Float64,
-    )
-    panel = panel.with_columns(
-        at_cap=(pl.col("prezzo") < thresholds),
-        cap_threshold=thresholds,
-    )
+    # the ceiling of the day (it follows the diesel excise) with the STRICT
+    # compliance rule (D3/D4)
+    if "cap_threshold" not in panel.columns:
+        panel = config.with_cap_threshold(panel)
+    panel = panel.with_columns(at_cap=(pl.col("prezzo") < pl.col("cap_threshold")))
 
     out_parts = []
     for fuel in config.FUELS:
@@ -96,7 +95,7 @@ def compute_distances() -> pl.DataFrame:
         .otherwise("cap_dist_km")
         .alias("cap_dist_km")
     )
-    return out
+    return out.sort("date", "fuel", "id_impianto")
 
 
 if __name__ == "__main__":

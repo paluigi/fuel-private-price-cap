@@ -280,7 +280,7 @@ def counts(df: pl.DataFrame) -> None:
     # the text's share at exactly 1.999: the same window on the two sources
     # the paper draws on (station-day prices; adoption panel, the subset of
     # stations with covariates, prices identical where both exist)
-    a, b = config.CAP_DATE, config.ANALYSIS_TO
+    a, b = config.CAP_DATE, config.OCTOBER_TO
     for name, d in (
         ("station-day prices", pl.read_parquet(config.STATION_DAY, columns=["date", "fuel", "id_impianto", "prezzo"])),
         ("adoption panel", pl.read_parquet(config.ADOPTION_PANEL, columns=["date", "fuel", "id_impianto", "prezzo"])),

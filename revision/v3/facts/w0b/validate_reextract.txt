@@ -1,0 +1,14 @@
+earlier cache: 5,115,727 rows, 2026-07-01 .. 2026-11-05
+rebuilt cache: 10,323,259 rows, 2026-07-01 .. 2026-11-30
+self-service rows up to 2026-11-05: rebuilt 5,115,727, earlier 5,115,727; distinct 5,115,727 against 5,115,727
+rows only in the earlier cache: 0; only in the rebuilt one: 0
+keys (date, station, fuel, prezzo) with several communications: 0
+shape: (1, 3)
+┌────────────┬───────┬──────────┐
+│ date       ┆ rows  ┆ stations │
+│ ---        ┆ ---   ┆ ---      │
+│ date       ┆ u32   ┆ u32      │
+╞════════════╪═══════╪══════════╡
+│ 2026-11-30 ┆ 68204 ┆ 21321    │
+└────────────┴───────┴──────────┘
+the rebuilt cache reproduces the earlier one

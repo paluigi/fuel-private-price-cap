@@ -1,0 +1,38 @@
+% Auto-generated: do not edit by hand.
+% Source: R/revision_samples.R -> output/revision_{cox,lpm}.txt
+% Panel window: 2026-09-28 .. 2026-10-31; strict compliance rule
+% (price < ceiling); diesel ceiling 2.200 -> 2.261 (6 Oct) -> 2.212
+% (28 Oct). Units rescaled: pre-cap gap per 10 c/l, chain per 10 stations.
+
+\begin{table}[htbp]
+\centering
+\caption{Adoption probability (LPM) by sample --- core covariates}
+\label{tab:lpm-core}
+\begin{tabular}{lccc}
+\toprule
+ & (1) Universe & (2) Excl.\ Agip Eni + Q8 & (3) Independents \\
+\midrule
+Intercept & 1.2105$^{***}$ & 0.8703$^{***}$ & 0.8612$^{***}$ \\
+Nearest station (km) & -0.0228$^{***}$ & -0.0249$^{***}$ & -0.0288$^{***}$ \\
+Nearest day-0 adopter (km) & -0.0116$^{***}$ & -0.0163$^{***}$ & -0.0168$^{***}$ \\
+Population (1{,}000 per km\textsuperscript{2} cell) & -0.001 & -0.001 & 0.002 \\
+Pre-cap gap (10 c/l) & -0.107$^{***}$ & -0.136$^{***}$ & -0.104$^{***}$ \\
+Chain size (10 stations) & 0.000 & 0.001$^{**}$ & 0.003 \\
+Diesel & -0.0241$^{***}$ & -0.0402$^{***}$ & -0.0472$^{**}$ \\
+Brand \& region FE & Yes & Yes & Region only \\
+\midrule
+N & 39279 & 26613 & 5158 \\
+Adj.~$R^2$ & 0.2443 & 0.2138 & 0.1914 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize Dependent variable: adopted (=1 if the station--fuel unit
+priced at or below the cap on any day 28 Sep -- 31 Oct 2026; the diesel
+cap is tax-adjusted from 6 Oct). OLS with gestore-clustered standard
+errors. Brand reference: Agip Eni in columns (1), Ala in column (2);
+region reference: Abruzzo. Full brand and region coefficients in
+\cref{app:lpm-s1,app:lpm-s2}. In column (3) the sample is single-brand
+(independents), so brand FE are undefined.
+\end{table}
+

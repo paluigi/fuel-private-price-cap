@@ -1,21 +1,29 @@
-# Data lineage — from MIMIT source files to analysis series (Step 03)
+# Data lineage — from MIMIT source files to analysis series
 
 ## Source layers
 
 | Layer | Content | Coverage | Path |
 |---|---|---|---|
-| MIMIT official archives | daily `prezzo_alle_8-YYYYMMDD.csv`, pipe-separated, one row per station × fuel × service type | 2026-01-01 → 2026-06-30 (181 files, no gaps) | `data/mimit_archives/extracted/2026_{1,2}_*/` (from user-supplied tars) |
-| MongoDB `fuels.prices` cache | same MIMIT rows, pre-filtered `isSelf=1`, `{Benzina, Gasolio}` | 2026-07-01 → 2026-11-05 | `data/prices_raw.parquet` |
-| Combined panel | archive + cache, identical schema | 2026-01-01 → 2026-11-05, 12,425,091 rows, 307 extract days, 21,766 stations | `data/prices_full_2026.parquet` (`adoption/make_prices_full.py`) |
-| Weekly anagrafica snapshots | gestore/bandiera/tipo_impianto/provincia/lat-lon per station per week | 2026-03-10 → 2026-11-02 (35 snapshots, 24,773 stations) | `data/stations.parquet` |
-| Excise calendar | application_date + EUR/1000 l rates | 2005-02-21 → 2026-11-10 | `data/tax.parquet` (refreshed from `fuels.tax`, D6) |
-| Brent + USD/EUR | FRED `DCOILBRENTEU`, `DEXUSEU` → `brent_eur = USD/bbl ÷ USD/EUR`, calendar-day forward-fill | full 2026 | `data/external/*.csv` → `output/tables/oil_fx_daily_ffill.csv` |
+| MIMIT official archives | daily `prezzo_alle_8-YYYYMMDD.csv`, pipe-separated, one row per station × fuel × service type, Benzina and Gasolio kept | 2026-01-01 → 2026-06-30 (181 files, no gaps; 12,360,823 rows) | `data/mimit_archives/extracted/2026_{1,2}_*/` (from the tars) → `data/prices_archive.parquet` (`adoption/build_archive_prices.py`) |
+| MongoDB `fuels.prices` cache | the same MIMIT rows, Benzina and Gasolio, both service types | 2026-07-01 → 2026-11-30 (151 extract days; 10,323,259 rows, 22,044 stations) | `data/prices_raw.parquet` (`adoption/mongo_refresh_incremental.py`) |
+| Combined panel | archive + cache, identical schema: `id_impianto, date, fuel, is_self, prezzo, dt_comu` | 2026-01-01 → 2026-11-30, 22,684,082 rows, 332 extract days, 22,888 stations | `data/prices_full_2026.parquet` (`adoption/make_prices_full.py`) |
+| Weekly anagrafica snapshots | gestore/bandiera/tipo_impianto/provincia/lat-lon per station per week | 2026-03-10 → 2026-11-02 (35 snapshots, 24,773 stations; 551 motorway, 24,222 roadside on the last one) | `data/stations.parquet` |
+| Excise calendar | application_date + EUR/1000 l rates | 2005-02-21 → 2026-11-24 (63 changes) | `data/tax.parquet` (`adoption/refresh_tax.py`, from `fuels.tax`) |
+| Brent + USD/EUR | FRED `DCOILBRENTEU`, `DEXUSEU` → `brent_eur = USD/bbl ÷ USD/EUR`, calendar-day forward-fill | 1987-05-20 → 2026-12-01 (Brent), 1999-01-04 → 2026-11-23 (USD/EUR); the days after the last quote carry it | `data/external/*.csv` → `output/tables/oil_fx_daily_ffill.csv` (`adoption/build_oil_series.py`) |
+| Weekly Oil Bulletin | pump prices with and without taxes by country and week, excise duties and VAT | Mondays 2005-01-03 → 2026-11-30 | `data/external/Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx` → `output/tables/wob_weekly.csv`, `wob_taxes.csv` (`adoption/build_wob_series.py`) |
+| Maximum prices of Belgium and Luxembourg | gross maximum pump price in force on every day of 2026 (Belgium: the FPS Economy official rate, E10 petrol and B7 diesel; Luxembourg: the maxima recorded by STATEC) | 2026-01-01 → 2026-11-30, no day without a price | `data/external/product_cost/*.csv` → `output/tables/product_cost_daily.csv` (`adoption/build_product_cost.py`) |
+| Eurostat HICP | item weights (flow `prc_hicp_iw`) and monthly index and rates of change (flow `prc_hicp_minr`) for ECOICOP v2 class CP0722 + children, plus the all-items index (COICOP CP00, coded `TOTAL`, item `all`) used to move the December weights to the reference month | weights 2026; monthly 2025-01 → 2026-10, all-items to 2026-11 (I25, RCH_A, RCH_M only) | `data/external/eurostat_prc_hicp_{iw,minr}_IT.json` → `eurostat_hicp_weights_2026.csv`, `eurostat_hicp_monthly.csv` (`adoption/download_hicp.py`) |
 
-Archive-vs-cache conventions were aligned: 136 placeholder prices (>5 EUR/l,
-5 stations, e.g. 8.888) dropped from the archive side; the MongoDB extract
-contains none. 96.2% of archive stations also appear in the H2 cache
-(487 H2-only: later entrants/rebrands). Schema, dedup and dtComu parsing are
-identical by construction (`build_archive_prices.py` asserts parity).
+`is_self` is `True` for the self-service price of a station and `False` for
+the served one. The two price extracts share one convention by construction:
+the archive builder drops placeholder prices (null, ≤ 0 or > 5 EUR/l: 143
+rows, 5 stations, e.g. the 8.888 test rows) and fails on a schema mismatch
+against the cache, which holds none. 96.2 per cent of the archive's stations
+also report in the cache (620 stations of the cache do not appear in the
+archive). The cache was re-extracted on 5 December 2026; its self-service rows to
+5 November coincide, row for row, with those of the extract built
+incrementally until 6 November (5,115,727 rows:
+`revision/v3/facts/w0b/validate_reextract.txt`).
 
 ## Timing semantics (the core measurement point)
 
@@ -26,14 +34,17 @@ identical by construction (`build_archive_prices.py` asserts parity).
   on high-churn days (cap day, post-excise days, 1 Oct) the extract mean is
   biased relative to prices actually in force on any given day.
 - **Effective-day reconstruction** (`build_station_day.py`): dedup
-  communications on (station, fuel, dtComu) keeping max price; for every
-  station × fuel × extract-day D, the effective price is the last
-  communication with `comu_date ≤ D` (backward `join_asof`). A station-day is
-  kept only from its first in-window communication (no indefinite carry-forward).
-- The analysis uses effective prices throughout; naive extract means are kept
+  communications on (station, fuel, service type, dtComu) keeping the first
+  extract date; for every station × fuel × service type × day D, the
+  effective price is the last communication with `comu_date ≤ D` (backward
+  `join_asof`). A unit is kept from its first in-window communication to the
+  last extract date on which it reports, so a station that closes or stops
+  reporting is not carried forward for ever — and a station that reports
+  again later is carried across the interval in between.
+- The analysis uses effective prices throughout; extract means are kept
   only as a measurement comparison.
 
-Worked example (station 3464, petrol, cap week):
+Worked example (station 3464, petrol, self-service, cap week):
 
 | extract date | price in file | dtComu (communication) |
 |---|---|---|
@@ -44,23 +55,80 @@ Worked example (station 3464, petrol, cap week):
 | 2026-10-02 | **1.990** | 2026-10-01 20:00 |
 
 The cap-day extract still carries the pre-cap price; the cuts arrive via the
-29 Sep and 1 Oct evening communications. Snapshot vs effective means on
-1 October (Stradale self-service): petrol 2.1102 vs 2.0683 (4.2 c/l), diesel
-2.3151 vs 2.2660 (4.9 c/l) — the reference-day measurement correction.
+29 Sep and 1 Oct evening communications. Extract against effective means on
+1 October, every price pooled: petrol 2.1646 against 2.1265 (3.8 c/l),
+diesel 2.3690 against 2.3245 (4.5 c/l) — the reference-day measurement
+correction.
 
-## Known coverage gaps (documented, never interpolated)
+## Coverage (documented, never interpolated)
 
-- **16–17 October 2026**: no MIMIT extracts exist (the only gap in 307 days).
-  The effective panel and the counterfactual path therefore have 32 of the 34
-  post-cap calendar days; averages are over available days and figures show
-  the gap. Reference days (1/11/21) are unaffected.
-- January–early-March rows are classified Stradale/Autostradale via the
-  station's **latest** weekly snapshot (first snapshot: 2026-03-10); ~0.5–0.8%
-  of H1 rows cannot be typed and drop from the national series. Coverage is
-  otherwise stable (39.1k Stradale rows/day in January vs 39.5k in October).
+- **16–17 October 2026**: no MIMIT extract exists (the only gap in 334
+  calendar days). The effective panel has every calendar day, because a
+  price in force is reconstructed from the communications around a missing
+  download; only a change communicated and superseded entirely inside the
+  gap is lost.
+- Station type comes from the station's **latest** weekly snapshot (first
+  snapshot: 2026-03-10). A station the registry lists in no snapshot is
+  left out of every analysis: 410 of the 22,888 stations of the price file,
+  198 of the 21,596 that report from the cap date on.
+- Province and the other static attributes are read from the anagrafica
+  CSV, which holds 23,780 stations. 209 of the 21,398 listed stations that
+  report from the cap date on have no row there: they enter the daily
+  series with the type of their weekly snapshot, without a province, so
+  the band variant keeps their prices; the station-level layer, which
+  needs the static attributes, does not hold them.
+- The panel is stable: on an average day 33,941 petrol prices are in force
+  in January, 34,064 in October and 33,932 in November (self-service and
+  served pooled).
+- The price in force is at most one day old on half of the station-days;
+  0.25–0.70 per cent are older than 30 days and at most 0.05 per cent
+  older than 90 (`revision/v3/facts/w0b/w0b_price_age_by_month.csv`).
+
+## Windows and ceilings
+
+- Daily series from 1 January to 30 November 2026 (`SERIES_FROM`,
+  `MACRO_TO`); the headline window is 28 September–31 October (`CAP_DATE`,
+  `OCTOBER_TO`); the station-level layer runs from 1 July to 31 October
+  and, in separate files, to 30 November (`MICRO_FROM`, `MICRO_WINDOWS`).
+- The diesel ceiling follows the excise from its level on the cap date
+  (`adoption/config.py`, `diesel_threshold`): 2.200, 2.261 (6 Oct), 2.212
+  (28 Oct), 2.261 (8 Nov), 2.212 (10 Nov), 2.261 (24 Nov).
+
+## The cross-country comparison
+
+- **Italy** enters with the pooled daily series (`fuel_daily_prices.csv`,
+  `series = all`: every price, self-service and served, weighed by the
+  number of prices), net of the excise in force on the day
+  (`excise_daily.csv`, written by `build_fuel_daily.py` from
+  `data/tax.parquet`). Under the dating A1 of D13, Italy's weekly
+  observation for the Bulletin date T is its mean net price over Monday
+  T−7 to Sunday T−1; under A2 it is its price of Monday T.
+- **Donors** enter with the Bulletin's net prices as published
+  (`wob_weekly.csv`): the Bulletin nets its own taxes out, so no tax table
+  of the project touches a donor. The tax screen of the donors
+  (`adoption/wob_tax_screen.py`) lists, from the Bulletin's tax sheet, the
+  excise and VAT of every country at the start of the pre-period, on the
+  eve of the cap and at the end of the data, and the dates of every change
+  in between (`revision/v3/facts/w0b/d13_tax_screen.csv`); a country with
+  a change over the pre-period and the window is out of the primary donor
+  set.
+- **Dating of the Bulletin.** It is dated on Mondays and does not document
+  the days its prices cover. `adoption/wob_dating_check.py` compares its
+  values with the daily series of Italy, Belgium and Luxembourg
+  (`output/tables/wob_dating_check.csv`,
+  `revision/v3/facts/w0b/w1_dating_evidence.csv`): Italy and Belgium
+  follow the previous week's average (A1), Luxembourg the price of the
+  Monday itself (A2); no daily series was collected for Finland, Lithuania
+  and the Netherlands. Both datings are estimated; A1 is the primary.
+- **Maximum prices of Belgium and Luxembourg** serve two tests fixed in
+  D13 before any estimate. (1) The refined-product model of the appendix is
+  estimated only if their weekly mean is within 1.0 c/l of the Bulletin's
+  value in at least 45 of 48 weeks: it is not (2 to 20 weeks;
+  `revision/v3/facts/w0b/d13_product_criterion.md`), so the model is not
+  estimated. (2) The dating, above.
 
 ## Reproducibility anchors
 
 - Seed 20260928 for all bootstrap simulation; R packages in `~/Rlibs`.
-- One command chain (see `revision/reproduction_instructions.md` at delivery).
-- v1 reproduction record: `revision/00_reproduction_manifest.md`.
+- One command chain: `revision/reproduction_instructions.md`.
+- Records of earlier reproductions: `revision/00_reproduction_manifest.md`.

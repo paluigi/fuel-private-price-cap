@@ -2,7 +2,7 @@
 % Sources: output/tables/{ardl,inflation}*_summary/sensitivity.csv,
 % counterfactual_daily.csv, backtest_origins.csv, spec_robustness.csv,
 % spec_range.csv, cf_bands_bootstrap.csv, event_study_coefs.csv,
-% revision/{threshold_boundary_counts,price_endings_*,dispersion_summary}.csv
+% revision/{threshold_boundary_counts,price_endings_*}.csv
 
 % ---------- appendix tables (v2) ----------
 \begin{table}[htbp]
@@ -155,16 +155,16 @@ concentrates up to \pnBunchPetrolPct\% of petrol observations.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Most frequent price endings before and after the cap (share of observations)}
+\caption{Most frequent prices, to three decimals, before and after the cap (share of the fuel's observations)}
 \label{tab:endings}
-\begin{tabular}{lllll}
+\begin{tabular}{llllll}
 \toprule
-Window & Fuel & \multicolumn{3}{l}{Top endings (cent-decimal: share)} \\
+Window & Fuel & \multicolumn{4}{l}{Most frequent prices (euro per litre: share of the fuel's observations)} \\
 \midrule
-Pre-cap (1--27 Sep) & Petrol & .10: 3.9\% & .15: 3.7\% & .16: 3.5\% \\
-Pre-cap (1--27 Sep) & Diesel & .20: 3.7\% & .17: 2.5\% & .35: 2.5\% \\
-Post-cap (28 Sep--31 Oct) & Petrol & .99: 17.5\% & .00: 11.0\% & .10: 3.0\% \\
-Post-cap (28 Sep--31 Oct) & Diesel & .19: 11.1\% & .25: 7.6\% & .30: 4.5\% \\
+Pre-cap (1--27 Sep) & Petrol & 2.099: 6.4\% & 2.159: 6.1\% & 2.149: 5.8\% & 2.139: 5.2\% \\
+Pre-cap (1--27 Sep) & Diesel & 2.199: 6.4\% & 2.349: 4.1\% & 2.169: 4.0\% & 2.179: 3.8\% \\
+Post-cap (28 Sep--31 Oct) & Petrol & 1.990: 19.8\% & 1.999: 16.9\% & 1.989: 7.8\% & 1.994: 6.6\% \\
+Post-cap (28 Sep--31 Oct) & Diesel & 2.190: 16.4\% & 2.249: 7.8\% & 2.299: 7.7\% & 2.259: 6.6\% \\
 \bottomrule
 \end{tabular}
 \end{table}

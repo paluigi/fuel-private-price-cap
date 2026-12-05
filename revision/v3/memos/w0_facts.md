@@ -95,9 +95,28 @@ of diesel observations ending in .199 rises from 2.0 per cent before the
 cap to 11.2 per cent after it", is read off that table: 2.0 and 11.1 are
 the shares of the two-decimal class ".19", which holds every diesel price
 from 2.190 to 2.199. The sentence says ".199", the table counts ".19", and
-the share of diesel observations at exactly 2.199 is 0.1 per cent before
-the cap and 6.2 per cent after it. Table 9 is to be replaced by the
-three-decimal shares by brand group of section 2.
+computed over the same windows as the rebuilt table (1–27 September
+against 28 September–31 October), the share of diesel observations at
+exactly 2.199 is 6.4 per cent before the cap and 4.5 per cent after it:
+it does not rise.
+
+Decision at Gate A (author, 5 December): Table 9 lists the most frequent
+exact three-decimal prices, with shares within the fuel
+(`revision/price_endings_{pre,post}.csv`, produced by `endings()` in
+`adoption/analysis_decomposition.py`).
+
+| Window | Fuel | Most frequent prices (share of the fuel's observations) |
+|---|---|---|
+| 1–27 Sep | Petrol | 2.099 (6.4%), 2.159 (6.1%), 2.149 (5.8%) |
+| 1–27 Sep | Diesel | 2.199 (6.4%), 2.349 (4.1%), 2.169 (4.0%) |
+| 28 Sep–31 Oct | Petrol | 1.990 (19.8%), 1.999 (16.9%), 1.989 (7.8%), 1.994 (6.6%) |
+| 28 Sep–31 Oct | Diesel | 2.190 (16.4%), 2.249 (7.8%), 2.299 (7.7%), 2.259 (6.6%) |
+
+The leader's 1.990, not 1.999, is the most frequent petrol price after
+the cap, and 2.190 the most frequent diesel price; 1.999 (one tenth of a
+cent below the 2.000 cutoff) and 2.259 (two tenths of a cent below the
+2.261 cutoff) are the followers' prices. Before the cap no single petrol
+price held more than 6.4 per cent.
 
 ## 5. The share at exactly 1.999
 
@@ -145,7 +164,7 @@ first count to the second window.
 
 - Observed-response section: brand-by-day price table, with the Eni diesel
   episode of 6–13 October stated as it happened.
-- The three-decimal price distribution by brand replaces Table 9; the
+- Table 9 lists the most frequent exact three-decimal prices; the
   statements about a focal price are rewritten for leader (1.990) against
   followers (1.999).
 - Motorway stations enter the price and inflation estimates (they fell
