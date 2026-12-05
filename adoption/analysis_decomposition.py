@@ -15,6 +15,7 @@ Output: revision/decomposition_6oct.csv, revision/price_endings.csv,
 
 from __future__ import annotations
 
+import datetime as dt
 import sys
 from pathlib import Path
 
@@ -101,7 +102,9 @@ def endings(p: pl.DataFrame) -> None:
             .agg(n=pl.len())
             .with_columns((100 * pl.col("n") / df.height).round(3).alias("pct_of_fuel"))
             .filter(pl.col("pct_of_fuel") > 0.8)
-            .sort("fuel", "pct_of_fuel", descending=True)
+            # explicit tie-break: polars' sort is not stable, so tied shares
+            # (e.g. Gasolio .10 and .28, both 0.977) came out in either order
+            .sort(["fuel", "pct_of_fuel", "ending"], descending=[True, True, False])
         )
         (e.drop("n")).write_csv(OUT / f"price_endings_{tag}.csv")
         print(f"== top price endings {tag}-cap ==")
@@ -188,6 +191,67 @@ def dispersion(p: pl.DataFrame) -> None:
     print(pl.DataFrame(rows))
 
 
+def boundary_table(p: pl.DataFrame) -> pl.DataFrame:
+    """Exact-boundary and bunching-bin counts by fuel-ceiling segment.
+
+    For every segment (fuel, operational ceiling, dates over which it is in
+    force inside the analysis window) count the observations priced exactly
+    two and one tenth of a cent below the ceiling, at the ceiling, and one
+    tenth above it; shares are within the segment. Prices are compared in
+    integer thousandths of a euro, so 2.26 equals 2.260 exactly.
+
+    Source: the effective station-day prices of the adoption panel
+    (`load_panel()`), i.e. the same reconstruction as every other table.
+    """
+    def milli(x: float) -> int:
+        return int(round(x * 1000))
+
+    rows = []
+    for fuel, steps in config.THRESHOLD_BY_DATE.items():
+        # segments inside the analysis window: the longest run of days over
+        # which the fuel's ceiling is unchanged (the petrol ceiling does not
+        # step when the diesel one does), each running to the day before the
+        # next change or to the window end
+        active = []
+        for d, th in steps:
+            if d > config.ANALYSIS_TO:
+                break
+            if active and active[-1][1] == th:
+                continue
+            active.append((max(d, config.CAP_DATE), th))
+        for i, (start, th) in enumerate(active):
+            end = active[i + 1][0] - dt.timedelta(days=1) if i + 1 < len(active) else config.ANALYSIS_TO
+            seg = p.filter(
+                (pl.col("fuel") == fuel) & pl.col("date").is_between(start, end)
+            ).with_columns(milli=(pl.col("prezzo") * 1000).round(0).cast(pl.Int64))
+            n_seg = seg.height
+            for k in (-2, -1, 0, 1):
+                price_m = milli(th) + k
+                n_at = seg.filter(pl.col("milli") == price_m).height
+                rows.append({
+                    "fuel": fuel,
+                    "threshold": f"{th:.3f}",
+                    "date_from": start.isoformat(),
+                    "date_to": end.isoformat(),
+                    "price": f"{price_m / 1000:.3f}",
+                    "n_obs": n_at,
+                    "share_pct": round(100 * n_at / n_seg, 3) if n_seg else 0.0,
+                    "segment_obs": n_seg,
+                })
+    return pl.DataFrame(rows)
+
+
+def boundary_counts(p: pl.DataFrame) -> None:
+    """Write the boundary table (read by make_paper_v2_tables.py for the
+    appendix table and by paper_numbers.py for the quoted shares).
+    Output: revision/threshold_boundary_counts.csv"""
+    out = boundary_table(p)
+    out.write_csv(OUT / "threshold_boundary_counts.csv")
+    print("== exact prices at the ceiling and in the bunching bin (share of segment) ==")
+    pl.Config.set_tbl_rows(40)
+    print(out)
+
+
 def brand_compliance_28oct(p: pl.DataFrame) -> None:
     """D8: who kept treating the corrected 2.212 ceiling as binding after
     the 28 Oct excise cut? By brand group: mean price on 27 Oct vs 31 Oct
@@ -224,6 +288,7 @@ def main() -> int:
     p = load_panel()
     jump_decomposition(p)
     endings(p)
+    boundary_counts(p)
     group_decomposition(p)
     dispersion(p)
     brand_compliance_28oct(p)

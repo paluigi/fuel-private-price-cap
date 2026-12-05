@@ -71,8 +71,13 @@ print("fig1 saved")
 # ------------------------------------------------- event-study coefs (appendix)
 txt = open(os.path.join(ROOT, "output", "panel_results.txt")).read()
 sec = txt.split("===== m1 =====")[1].split("===== m2 =====")[0]
+# R prints p-values below its floor as "< 2.2e-16": the threshold and the
+# number are one field, otherwise the stars of the most significant lags
+# (days +3 to +7) were lost
 rows = re.findall(
-    r"(ev::-?\d+)\s+(-?[\d.]+)\s+([\d.]+)\s+(-?[\d.]+)\s+([\d<.e-]+)\s*(\**)", sec
+    r"(ev::-?\d+)\s+(-?[\d.]+)\s+([\d.]+)\s+(-?[\d.]+)\s+"
+    r"(<\s*[\d.]+(?:e[-+]?\d+)?|[\d.]+(?:e[-+]?\d+)?)\s*(\**)",
+    sec,
 )
 es = pl.DataFrame(
     {
@@ -80,7 +85,7 @@ es = pl.DataFrame(
         "coef": [float(r[1]) for r in rows],
         "se": [float(r[2]) for r in rows],
         "t": [float(r[3]) for r in rows],
-        "p": [r[4] for r in rows],
+        "p": [r[4].replace(" ", "") for r in rows],
         "stars": [r[5] for r in rows],
     }
 ).sort("event_time")

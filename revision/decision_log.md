@@ -132,3 +132,18 @@ Seven author-requested changes, all implemented:
    sites); tables untouched except the one note rewritten.
 7. **Appendix E (data dictionary) dropped** — replication package lives in
    the GitHub repo; appendix now ends at D.
+
+## W0 — Verification sprint (5 Dec 2026, v3 review round; a record, not a decision)
+
+Branch `revision/v3-reviews`. v2 reproduces exactly (52 result files,
+record in `revision/v3/facts/00_reproduce_v2.md`). The sprint compared
+every number typed in the text with the outputs and corrected those the
+outputs do not support: 23 entries, W-01 to W-23 in
+`revision/claim_ledger.csv`, each with the output that decides it. No
+estimate, sample or ceiling changed; the design stays as of D12a until
+D13. From here on a number reaches the paper only as a macro generated
+from the outputs (`adoption/paper_numbers.py` renders
+`adoption/paper_numbers.tex`), and `revision/check_numbers.py` fails when
+the file is stale, when a number is typed, or when a macro is defined and
+not quoted. Facts the reviews left open are in
+`revision/v3/memos/w0_facts.md`.

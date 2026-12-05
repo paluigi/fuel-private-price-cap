@@ -1,0 +1,288 @@
+key,doi,field,bib,crossref,status,severity
+maskin1988,10.2307/1911701,title,"A Theory of Dynamic Oligopoly, {II}: Price Competition, Kinked Demand Curves, and {Edgeworth} Cycles","A Theory of Dynamic Oligopoly, II: Price Competition, Kinked Demand Curves, and Edgeworth Cycles",match,error
+maskin1988,10.2307/1911701,authors,Maskin and Tirole,Maskin and Tirole,match,error
+maskin1988,10.2307/1911701,year,1988,"1988, 2006",match,error
+maskin1988,10.2307/1911701,pages,571-599,571,match,error
+maskin1988,10.2307/1911701,volume,56,56,match,error
+maskin1988,10.2307/1911701,number,3,3,match,error
+maskin1988,10.2307/1911701,journal,Econometrica,Econometrica,match,warning
+noel2007a,10.1162/rest.89.2.324,title,"{Edgeworth} Price Cycles, Cost-Based Pricing, and Sticky Pricing in Retail Gasoline Markets","Edgeworth Price Cycles, Cost-Based Pricing, and Sticky Pricing in Retail Gasoline Markets",match,error
+noel2007a,10.1162/rest.89.2.324,authors,Noel,Noel,match,error
+noel2007a,10.1162/rest.89.2.324,year,2007,2007,match,error
+noel2007a,10.1162/rest.89.2.324,pages,324-334,324-334,match,error
+noel2007a,10.1162/rest.89.2.324,volume,89,89,match,error
+noel2007a,10.1162/rest.89.2.324,number,2,2,match,error
+noel2007a,10.1162/rest.89.2.324,journal,The Review of Economics and Statistics,Review of Economics and Statistics,match,warning
+noel2007b,10.1111/j.1467-6451.2007.00303.x,title,{Edgeworth} price cycles: evidence from the {Toronto} retail gasoline market,EDGEWORTH PRICE CYCLES: EVIDENCE FROM THE TORONTO RETAIL GASOLINE MARKET<sup>*</sup>,match,error
+noel2007b,10.1111/j.1467-6451.2007.00303.x,authors,Noel,NOEL,match,error
+noel2007b,10.1111/j.1467-6451.2007.00303.x,year,2007,2007,match,error
+noel2007b,10.1111/j.1467-6451.2007.00303.x,pages,69-92,69-92,match,error
+noel2007b,10.1111/j.1467-6451.2007.00303.x,volume,55,55,match,error
+noel2007b,10.1111/j.1467-6451.2007.00303.x,number,1,1,match,error
+noel2007b,10.1111/j.1467-6451.2007.00303.x,journal,The Journal of Industrial Economics,The Journal of Industrial Economics,match,warning
+eckert2004,10.1086/380474,title,Retail Gasoline Price Cycles across Spatially Dispersed Gasoline Stations,Retail Gasoline Price Cycles across Spatially Dispersed Gasoline Stations,match,error
+eckert2004,10.1086/380474,authors,Eckert and West,Eckert and West,match,error
+eckert2004,10.1086/380474,year,2004,2004,match,error
+eckert2004,10.1086/380474,pages,245-273,245-273,match,error
+eckert2004,10.1086/380474,volume,47,47,match,error
+eckert2004,10.1086/380474,number,1,1,match,error
+eckert2004,10.1086/380474,journal,The Journal of Law and Economics,The Journal of Law and Economics,match,warning
+noel2012,10.1016/j.eneco.2011.05.004,title,{Edgeworth} Price Cycles and intertemporal price discrimination,Edgeworth Price Cycles and intertemporal price discrimination,match,error
+noel2012,10.1016/j.eneco.2011.05.004,authors,Noel,Noel,match,error
+noel2012,10.1016/j.eneco.2011.05.004,year,2012,"2011, 2012",match,error
+noel2012,10.1016/j.eneco.2011.05.004,pages,942-954,942-954,match,error
+noel2012,10.1016/j.eneco.2011.05.004,volume,34,34,match,error
+noel2012,10.1016/j.eneco.2011.05.004,number,4,4,match,error
+noel2012,10.1016/j.eneco.2011.05.004,journal,Energy Economics,Energy Economics,match,warning
+dehaas2024,10.17192/es2024.0608,doi,,,not in crossref,error
+tappata2009,10.1111/j.1756-2171.2009.00084.x,title,Rockets and feathers: Understanding asymmetric pricing,Rockets and feathers: Understanding asymmetric pricing,match,error
+tappata2009,10.1111/j.1756-2171.2009.00084.x,authors,Tappata,Tappata,match,error
+tappata2009,10.1111/j.1756-2171.2009.00084.x,year,2009,2009,match,error
+tappata2009,10.1111/j.1756-2171.2009.00084.x,pages,673-687,673-687,match,error
+tappata2009,10.1111/j.1756-2171.2009.00084.x,volume,40,40,match,error
+tappata2009,10.1111/j.1756-2171.2009.00084.x,number,4,4,match,error
+tappata2009,10.1111/j.1756-2171.2009.00084.x,journal,The RAND Journal of Economics,The RAND Journal of Economics,match,warning
+deltas2008,10.1111/j.1467-6451.2008.00350.x,title,Retail gasoline price dynamics and local market power,RETAIL GASOLINE PRICE DYNAMICS AND LOCAL MARKET POWER<sup>*</sup>,match,error
+deltas2008,10.1111/j.1467-6451.2008.00350.x,authors,Deltas,DELTAS,match,error
+deltas2008,10.1111/j.1467-6451.2008.00350.x,year,2008,"2008, 2010",match,error
+deltas2008,10.1111/j.1467-6451.2008.00350.x,pages,613-628,613-628,match,error
+deltas2008,10.1111/j.1467-6451.2008.00350.x,volume,56,56,match,error
+deltas2008,10.1111/j.1467-6451.2008.00350.x,number,3,3,match,error
+deltas2008,10.1111/j.1467-6451.2008.00350.x,journal,Journal of Industrial Economics,The Journal of Industrial Economics,match,warning
+verlinda2008,10.1111/j.1467-6451.2008.00351.x,title,Do rockets rise faster and feathers fall slower in an atmosphere of local market power? Evidence from the retail gasoline market,DO ROCKETS RISE FASTER AND FEATHERS FALL SLOWER IN AN ATMOSPHERE OF LOCAL MARKET POWER? EVIDENCE FROM THE RETAIL GASOLINE MARKET<sup>*</sup>,match,error
+verlinda2008,10.1111/j.1467-6451.2008.00351.x,authors,Verlinda,VERLINDA,match,error
+verlinda2008,10.1111/j.1467-6451.2008.00351.x,year,2008,"2008, 2010",match,error
+verlinda2008,10.1111/j.1467-6451.2008.00351.x,pages,581-612,581-612,match,error
+verlinda2008,10.1111/j.1467-6451.2008.00351.x,volume,56,56,match,error
+verlinda2008,10.1111/j.1467-6451.2008.00351.x,number,3,3,match,error
+verlinda2008,10.1111/j.1467-6451.2008.00351.x,journal,The Journal of Industrial Economics,The Journal of Industrial Economics,match,warning
+bettendorf2003,10.1016/s0140-9883(03)00035-5,title,Price asymmetry in the {Dutch} retail gasoline market,Price asymmetry in the Dutch retail gasoline market,match,error
+bettendorf2003,10.1016/s0140-9883(03)00035-5,authors,Bettendorf and van der Geest and Varkevisser,Bettendorf and van der Geest and Varkevisser,match,error
+bettendorf2003,10.1016/s0140-9883(03)00035-5,year,2003,2003,match,error
+bettendorf2003,10.1016/s0140-9883(03)00035-5,pages,669-689,669-689,match,error
+bettendorf2003,10.1016/s0140-9883(03)00035-5,volume,25,25,match,error
+bettendorf2003,10.1016/s0140-9883(03)00035-5,number,6,6,match,error
+bettendorf2003,10.1016/s0140-9883(03)00035-5,journal,Energy Economics,Energy Economics,match,warning
+atil2014,10.1016/j.enpol.2013.09.064,title,Asymmetric and nonlinear pass-through of crude oil prices to gasoline and natural gas prices,Asymmetric and nonlinear pass-through of crude oil prices to gasoline and natural gas prices,match,error
+atil2014,10.1016/j.enpol.2013.09.064,authors,Atil and Lahiani and Nguyen,Atil and Lahiani and Nguyen,match,error
+atil2014,10.1016/j.enpol.2013.09.064,year,2014,"2013, 2014",match,error
+atil2014,10.1016/j.enpol.2013.09.064,pages,567-573,567-573,match,error
+atil2014,10.1016/j.enpol.2013.09.064,volume,65,65,match,error
+atil2014,10.1016/j.enpol.2013.09.064,journal,Energy Policy,Energy Policy,match,warning
+lewis2011,10.1111/j.1530-9134.2011.00293.x,title,Asymmetric Price Adjustment and Consumer Search: An Examination of the Retail Gasoline Market,Asymmetric Price Adjustment and Consumer Search: An Examination of the Retail Gasoline Market,match,error
+lewis2011,10.1111/j.1530-9134.2011.00293.x,authors,Lewis,Lewis,match,error
+lewis2011,10.1111/j.1530-9134.2011.00293.x,year,2011,2011,match,error
+lewis2011,10.1111/j.1530-9134.2011.00293.x,pages,409-449,409-449,match,error
+lewis2011,10.1111/j.1530-9134.2011.00293.x,volume,20,20,match,error
+lewis2011,10.1111/j.1530-9134.2011.00293.x,number,2,2,match,error
+lewis2011,10.1111/j.1530-9134.2011.00293.x,journal,Journal of Economics \& Management Strategy,Journal of Economics &amp; Management Strategy,match,warning
+hastings2005,10.1111/j.1467-6451.2005.00266.x,title,"Market power, vertical integration and the wholesale price of gasoline","MARKET POWER, VERTICAL INTEGRATION AND THE WHOLESALE PRICE OF GASOLINE*",match,error
+hastings2005,10.1111/j.1467-6451.2005.00266.x,authors,Hastings and Gilbert,HASTINGS and GILBERT,match,error
+hastings2005,10.1111/j.1467-6451.2005.00266.x,year,2005,2005,match,error
+hastings2005,10.1111/j.1467-6451.2005.00266.x,pages,469-492,469-492,match,error
+hastings2005,10.1111/j.1467-6451.2005.00266.x,volume,53,53,match,error
+hastings2005,10.1111/j.1467-6451.2005.00266.x,number,4,4,match,error
+hastings2005,10.1111/j.1467-6451.2005.00266.x,journal,Journal of Industrial Economics,Journal of Industrial Economics,match,warning
+borenstein2002,10.2307/2696378,title,"Sticky Prices, Inventories, and Market Power in Wholesale Gasoline Markets","Sticky Prices, Inventories, and Market Power in Wholesale Gasoline Markets",match,error
+borenstein2002,10.2307/2696378,authors,Borenstein and Shepard,Borenstein and Shepard,match,error
+borenstein2002,10.2307/2696378,year,2002,"2002, 2006",match,error
+borenstein2002,10.2307/2696378,pages,116-139,116,match,error
+borenstein2002,10.2307/2696378,volume,33,33,match,error
+borenstein2002,10.2307/2696378,number,1,1,match,error
+borenstein2002,10.2307/2696378,journal,The RAND Journal of Economics,The RAND Journal of Economics,match,warning
+pellegrino2025,10.1257/aer.20201425,title,Product Differentiation and Oligopoly: A Network Approach,Product Differentiation and Oligopoly: A Network Approach,match,error
+pellegrino2025,10.1257/aer.20201425,authors,Pellegrino,Pellegrino,match,error
+pellegrino2025,10.1257/aer.20201425,year,2025,2025,match,error
+pellegrino2025,10.1257/aer.20201425,pages,1170-1225,1170-1225,match,error
+pellegrino2025,10.1257/aer.20201425,volume,115,115,match,error
+pellegrino2025,10.1257/aer.20201425,number,4,4,match,error
+pellegrino2025,10.1257/aer.20201425,journal,American Economic Review,American Economic Review,match,warning
+carranza2015,10.1111/joie.12071,title,Price Controls and Market Structure: Evidence from Gasoline Retail Markets,Price Controls and Market Structure: Evidence from Gasoline Retail Markets,match,error
+carranza2015,10.1111/joie.12071,authors,Carranza and Clark and Houde,Carranza and Clark and Houde,match,error
+carranza2015,10.1111/joie.12071,year,2015,2015,match,error
+carranza2015,10.1111/joie.12071,pages,152-198,152-198,match,error
+carranza2015,10.1111/joie.12071,volume,63,63,match,error
+carranza2015,10.1111/joie.12071,number,1,1,match,error
+carranza2015,10.1111/joie.12071,journal,Journal of Industrial Economics,The Journal of Industrial Economics,match,warning
+sen2011,10.1093/aler/ahr008,title,Retail Gasoline Price Ceilings and Regulatory Capture: Evidence from {Canada},Retail Gasoline Price Ceilings and Regulatory Capture: Evidence from Canada,match,error
+sen2011,10.1093/aler/ahr008,authors,Sen and Clemente and Jonker,Sen and Clemente and Jonker,match,error
+sen2011,10.1093/aler/ahr008,year,2011,2011,match,error
+sen2011,10.1093/aler/ahr008,pages,532-564,532-564,match,error
+sen2011,10.1093/aler/ahr008,volume,13,13,match,error
+sen2011,10.1093/aler/ahr008,number,2,2,match,error
+sen2011,10.1093/aler/ahr008,journal,American Law and Economics Review,American Law and Economics Review,match,warning
+zhang2020,10.1016/j.eneco.2020.104950,title,Price ceilings as focal points to reach price uniformity: Evidence from a {Chinese} gasoline market,Price ceilings as focal points to reach price uniformity: Evidence from a Chinese gasoline market,match,error
+zhang2020,10.1016/j.eneco.2020.104950,authors,Zhang and Fei and Zheng and Zhang,Zhang and Fei and Zheng and Zhang,match,error
+zhang2020,10.1016/j.eneco.2020.104950,year,2020,2020,match,error
+zhang2020,10.1016/j.eneco.2020.104950,pages,104950,104950,match,error
+zhang2020,10.1016/j.eneco.2020.104950,volume,92,92,match,error
+zhang2020,10.1016/j.eneco.2020.104950,journal,Energy Economics,Energy Economics,match,warning
+quiguanas2025,10.1007/s40812-025-00348-1,title,Price dispersion and price ceiling in a price regulated industry: gasoline retailing in {Colombia},Price dispersion and price ceiling in a price regulated industry: gasoline retailing in Colombia,match,error
+quiguanas2025,10.1007/s40812-025-00348-1,authors,Quiguanas and Cabrera and Carabalí and Pérez,Quiguanas and Cabrera and Carabali and Perez,match,error
+quiguanas2025,10.1007/s40812-025-00348-1,year,2025,2025,match,error
+quiguanas2025,10.1007/s40812-025-00348-1,volume,52,52,match,error
+quiguanas2025,10.1007/s40812-025-00348-1,number,4,4,match,error
+quiguanas2025,10.1007/s40812-025-00348-1,journal,Journal of Industrial and Business Economics,Journal of Industrial and Business Economics,match,warning
+gatsios2026,10.2139/ssrn.6438081,title,The Impact of Price Ceiling Regulation: Evidence from the Retail Gasoline Market,The Impact of Price Ceiling Regulation: Evidence from the Retail Gasoline Market,match,error
+gatsios2026,10.2139/ssrn.6438081,authors,Gatsios and Genakos and Papadokonstantaki,Gatsios and Genakos and Papadokonstantaki,match,error
+gatsios2026,10.2139/ssrn.6438081,year,2026,2026,match,error
+gatsios2026,10.2139/ssrn.6438081,journal,Working paper,,match,warning
+contin1999,10.5547/issn0195-6574-ej-vol20-no4-1,title,The {Spanish} Gasoline Market: From Ceiling Regulation to Open Market Pricing,The Spanish Gasoline Market: From Ceiling Regulation to Open Market Pricing,match,error
+contin1999,10.5547/issn0195-6574-ej-vol20-no4-1,authors,Contín‐Pilart and Correlje and Arribas,Contin and Correlje and Huerta,mismatch,warning
+contin1999,10.5547/issn0195-6574-ej-vol20-no4-1,year,1999,"1999, 2011",match,error
+contin1999,10.5547/issn0195-6574-ej-vol20-no4-1,pages,1-14,1-14,match,error
+contin1999,10.5547/issn0195-6574-ej-vol20-no4-1,volume,20,20,match,error
+contin1999,10.5547/issn0195-6574-ej-vol20-no4-1,number,4,4,match,error
+contin1999,10.5547/issn0195-6574-ej-vol20-no4-1,journal,The Energy Journal,The Energy Journal,match,warning
+drazen1994,10.2307/2118420,title,Credibility of Policies Versus Credibility of Policymakers,Credibility of Policies Versus Credibility of Policymakers,match,error
+drazen1994,10.2307/2118420,authors,Drazen and Masson,Drazen and Masson,match,error
+drazen1994,10.2307/2118420,year,1994,"1994, 2006",match,error
+drazen1994,10.2307/2118420,pages,735-754,735-754,match,error
+drazen1994,10.2307/2118420,volume,109,109,match,error
+drazen1994,10.2307/2118420,number,3,3,match,error
+drazen1994,10.2307/2118420,journal,The Quarterly Journal of Economics,The Quarterly Journal of Economics,match,warning
+cabral1991,10.1007/978-1-4615-3976-6_8,title,Incentives for Cost Reduction under Price Cap Regulation,Incentives for Cost Reduction under Price Cap Regulation,match,error
+cabral1991,10.1007/978-1-4615-3976-6_8,authors,Cabral and Riordan,Cabral and Riordan,match,error
+cabral1991,10.1007/978-1-4615-3976-6_8,year,1991,"1991, 2011",match,error
+cabral1991,10.1007/978-1-4615-3976-6_8,pages,155-165,155-165,match,error
+cabral1991,10.1007/978-1-4615-3976-6_8,journal,Price Caps and Incentive Regulation in Telecommunications,Price Caps and Incentive Regulation in Telecommunications,match,warning
+reinganum1979,10.1086/260796,title,A Simple Model of Equilibrium Price Dispersion,A Simple Model of Equilibrium Price Dispersion,match,error
+reinganum1979,10.1086/260796,authors,Reinganum,Reinganum,match,error
+reinganum1979,10.1086/260796,year,1979,"1979, 2002",match,error
+reinganum1979,10.1086/260796,pages,851-858,851-858,match,error
+reinganum1979,10.1086/260796,volume,87,87,match,error
+reinganum1979,10.1086/260796,number,4,4,match,error
+reinganum1979,10.1086/260796,journal,Journal of Political Economy,Journal of Political Economy,match,warning
+stiglitz1982,,no doi in the bib,The Theory of Sales: A Simple Model of Equilibrium Price Dispersion with Identical Agents,10.1086/260796 (title similarity 0.69),no match,info
+chandra2011,10.1111/j.1756-2171.2011.00150.x,title,Consumer search and dynamic price dispersion: an application to gasoline markets,Consumer search and dynamic price dispersion: an application to gasoline markets,match,error
+chandra2011,10.1111/j.1756-2171.2011.00150.x,authors,Chandra and Tappata,Chandra and Tappata,match,error
+chandra2011,10.1111/j.1756-2171.2011.00150.x,year,2011,2011,match,error
+chandra2011,10.1111/j.1756-2171.2011.00150.x,pages,681-704,681-704,match,error
+chandra2011,10.1111/j.1756-2171.2011.00150.x,volume,42,42,match,error
+chandra2011,10.1111/j.1756-2171.2011.00150.x,number,4,4,match,error
+chandra2011,10.1111/j.1756-2171.2011.00150.x,journal,The RAND Journal of Economics,The RAND Journal of Economics,match,warning
+haucap2015,,no doi in the bib,Price dispersion and station heterogeneity on {German} retail gasoline markets,10.5547/01956574.38.6.jhau (title similarity 0.84),no match,info
+yilmazkuday2016,10.1007/s00168-016-0775-4,title,Understanding gasoline price dispersion,Understanding gasoline price dispersion,match,error
+yilmazkuday2016,10.1007/s00168-016-0775-4,authors,Yilmazkuday and Yilmazkuday,Yilmazkuday and Yilmazkuday,match,error
+yilmazkuday2016,10.1007/s00168-016-0775-4,year,2016,2016,match,error
+yilmazkuday2016,10.1007/s00168-016-0775-4,volume,57,57,match,error
+yilmazkuday2016,10.1007/s00168-016-0775-4,number,1,1,match,error
+yilmazkuday2016,10.1007/s00168-016-0775-4,journal,The Annals of Regional Science,The Annals of Regional Science,match,warning
+noel2018,10.1111/joie.12179,title,Gasoline Price Dispersion and Consumer Search: Evidence from a Natural Experiment,Gasoline Price Dispersion and Consumer Search: Evidence from a Natural Experiment,match,error
+noel2018,10.1111/joie.12179,authors,Noel,Noel,match,error
+noel2018,10.1111/joie.12179,year,2018,"2018, 2019",match,error
+noel2018,10.1111/joie.12179,pages,701-738,701-738,match,error
+noel2018,10.1111/joie.12179,volume,66,66,match,error
+noel2018,10.1111/joie.12179,number,3,3,match,error
+noel2018,10.1111/joie.12179,journal,Journal of Industrial Economics,The Journal of Industrial Economics,match,warning
+pennerstorfer2020,10.1111/iere.12443,title,Information and price dispersion: theory and evidence,INFORMATION AND PRICE DISPERSION: THEORY AND EVIDENCE,match,error
+pennerstorfer2020,10.1111/iere.12443,authors,Pennerstorfer and Schmidt‐Dengler and Schutz and Weiss and Yontcheva,Pennerstorfer and Schmidt‐Dengler and Schutz and Weiss and Yontcheva,match,error
+pennerstorfer2020,10.1111/iere.12443,year,2020,2020,match,error
+pennerstorfer2020,10.1111/iere.12443,pages,871-899,871-899,match,error
+pennerstorfer2020,10.1111/iere.12443,volume,61,61,match,error
+pennerstorfer2020,10.1111/iere.12443,number,2,2,match,error
+pennerstorfer2020,10.1111/iere.12443,journal,International Economic Review,International Economic Review,match,warning
+rossi2016,10.1509/jmr.14.0411,title,Price Transparency and Retail Prices: Evidence from Fuel Price Signs in the {Italian} Highway System,Price Transparency and Retail Prices: Evidence from Fuel Price Signs in the Italian Highway System,match,error
+rossi2016,10.1509/jmr.14.0411,authors,Rossi and Chintagunta,Rossi and Chintagunta,match,error
+rossi2016,10.1509/jmr.14.0411,year,2016,"2015, 2016",match,error
+rossi2016,10.1509/jmr.14.0411,pages,407-423,407-423,match,error
+rossi2016,10.1509/jmr.14.0411,volume,53,53,match,error
+rossi2016,10.1509/jmr.14.0411,number,3,3,match,error
+rossi2016,10.1509/jmr.14.0411,journal,Journal of Marketing Research,Journal of Marketing Research,match,warning
+alderighi2015,10.1016/j.eneco.2015.04.017,title,The pricing behavior of {Italian} gas stations: Some evidence from the {Cuneo} retail fuel market,The pricing behavior of Italian gas stations: Some evidence from the Cuneo retail fuel market,match,error
+alderighi2015,10.1016/j.eneco.2015.04.017,authors,Alderighi and Baudino,Alderighi and Baudino,match,error
+alderighi2015,10.1016/j.eneco.2015.04.017,year,2015,2015,match,error
+alderighi2015,10.1016/j.eneco.2015.04.017,volume,50,50,match,error
+alderighi2015,10.1016/j.eneco.2015.04.017,journal,Energy Economics,Energy Economics,match,warning
+bergantino2020,10.1016/j.eneco.2020.104876,title,"Empirical investigation of retail fuel pricing: The impact of spatial interaction, competition and territorial factors","Empirical investigation of retail fuel pricing: The impact of spatial interaction, competition and territorial factors",match,error
+bergantino2020,10.1016/j.eneco.2020.104876,authors,Bergantino and Capozza and Intini,Bergantino and Capozza and Intini,match,error
+bergantino2020,10.1016/j.eneco.2020.104876,year,2020,2020,match,error
+bergantino2020,10.1016/j.eneco.2020.104876,volume,90,90,match,error
+bergantino2020,10.1016/j.eneco.2020.104876,journal,Energy Economics,Energy Economics,match,warning
+cardoso2021,10.1111/pirs.12645,title,Price effects of spatial competition in retail fuel markets: the impact of a new rival nearby,Price effects of spatial competition in retail fuel markets: the impact of a new rival nearby,match,error
+cardoso2021,10.1111/pirs.12645,authors,Cardoso and Uchôa and Huamani and Just and Gomez,Cardoso and Uchôa and Huamani and Just and Gomez,match,error
+cardoso2021,10.1111/pirs.12645,year,2021,"2021, 2022",match,error
+cardoso2021,10.1111/pirs.12645,volume,101,101,match,error
+cardoso2021,10.1111/pirs.12645,number,1,1,match,error
+cardoso2021,10.1111/pirs.12645,journal,Papers of the Regional Science Association,Papers in Regional Science,match,warning
+mattioli2023,10.1007/978-3-031-35684-1_5,title,Vulnerability to Motor Fuel Price Increases: Socio-Spatial Patterns in {Italy},Vulnerability to Motor Fuel Price Increases: Socio-Spatial Patterns in Italy,match,error
+mattioli2023,10.1007/978-3-031-35684-1_5,authors,Mattioli and Dugato and Philips,Mattioli and Dugato and Philips,match,error
+mattioli2023,10.1007/978-3-031-35684-1_5,year,2023,2023,match,error
+mattioli2023,10.1007/978-3-031-35684-1_5,journal,"Studies in energy, resource and environmental economics","Studies in Energy, Resource and Environmental Economics Vulnerable Households in the Energy Transition",match,warning
+albulescu2021,10.1016/j.energy.2021.120236,title,"Fuel price co-movements among {France}, {Germany} and {Italy}: A time-frequency investigation","Fuel price co-movements among France, Germany and Italy: A time-frequency investigation",match,error
+albulescu2021,10.1016/j.energy.2021.120236,authors,Albulescu and Mutascu,Albulescu and Mutascu,match,error
+albulescu2021,10.1016/j.energy.2021.120236,year,2021,2021,match,error
+albulescu2021,10.1016/j.energy.2021.120236,volume,225,225,match,error
+albulescu2021,10.1016/j.energy.2021.120236,journal,Energy,Energy,match,warning
+atkinson2009,10.1111/j.1465-7295.2008.00149.x,title,Price matching and the domino effect in a retail gasoline market,PRICE MATCHING AND THE DOMINO EFFECT IN A RETAIL GASOLINE MARKET,match,error
+atkinson2009,10.1111/j.1465-7295.2008.00149.x,authors,Atkinson and Eckert and West,ATKINSON and ECKERT and WEST,match,error
+atkinson2009,10.1111/j.1465-7295.2008.00149.x,year,2009,"2009, 2010",match,error
+atkinson2009,10.1111/j.1465-7295.2008.00149.x,pages,568-588,568-588,match,error
+atkinson2009,10.1111/j.1465-7295.2008.00149.x,volume,47,47,match,error
+atkinson2009,10.1111/j.1465-7295.2008.00149.x,number,3,3,match,error
+atkinson2009,10.1111/j.1465-7295.2008.00149.x,journal,Economic Inquiry,Economic Inquiry,match,warning
+amir2006,10.1016/j.geb.2005.03.004,title,Second-mover advantage and price leadership in {Bertrand} duopoly,Second-mover advantage and price leadership in Bertrand duopoly,match,error
+amir2006,10.1016/j.geb.2005.03.004,authors,Amir and Stepanova,Amir and Stepanova,match,error
+amir2006,10.1016/j.geb.2005.03.004,year,2006,"2005, 2006",match,error
+amir2006,10.1016/j.geb.2005.03.004,pages,1-20,1-20,match,error
+amir2006,10.1016/j.geb.2005.03.004,volume,55,55,match,error
+amir2006,10.1016/j.geb.2005.03.004,number,1,1,match,error
+amir2006,10.1016/j.geb.2005.03.004,journal,Games and Economic Behavior,Games and Economic Behavior,match,warning
+kim2021,10.1093/oep/gpz066,title,Identifying price-leadership structures in oligopoly,Identifying price-leadership structures in oligopoly,match,error
+kim2021,10.1093/oep/gpz066,authors,Kim and Lan and Dobson,Kim and Lan and Dobson,match,error
+kim2021,10.1093/oep/gpz066,year,2021,"2019, 2021",match,error
+kim2021,10.1093/oep/gpz066,pages,350-370,350-370,match,error
+kim2021,10.1093/oep/gpz066,volume,73,73,match,error
+kim2021,10.1093/oep/gpz066,number,1,1,match,error
+kim2021,10.1093/oep/gpz066,journal,Oxford Economic Papers,Oxford Economic Papers,match,warning
+amiti2016,10.3386/w22119,no doi in the bib,International Shocks and Domestic Prices: How Large Are Strategic Complementarities?,10.3386/w22119 (title similarity 1.00),proposal,info
+guren2018,10.1086/697207,title,House Price Momentum and Strategic Complementarity,House Price Momentum and Strategic Complementarity,match,error
+guren2018,10.1086/697207,authors,Guren,Guren,match,error
+guren2018,10.1086/697207,year,2018,2018,match,error
+guren2018,10.1086/697207,pages,1172-1218,1172-1218,match,error
+guren2018,10.1086/697207,volume,126,126,match,error
+guren2018,10.1086/697207,number,3,3,match,error
+guren2018,10.1086/697207,journal,Journal of Political Economy,Journal of Political Economy,match,warning
+manzano2011,10.1016/j.jmateco.2010.12.011,title,"Public and private learning from prices, strategic substitutability and complementarity, and equilibrium multiplicity","Public and private learning from prices, strategic substitutability and complementarity, and equilibrium multiplicity",match,error
+manzano2011,10.1016/j.jmateco.2010.12.011,authors,Manzano and Vives,Manzano and Vives,match,error
+manzano2011,10.1016/j.jmateco.2010.12.011,year,2011,2011,match,error
+manzano2011,10.1016/j.jmateco.2010.12.011,pages,346-369,346-369,match,error
+manzano2011,10.1016/j.jmateco.2010.12.011,volume,47,47,match,error
+manzano2011,10.1016/j.jmateco.2010.12.011,number,3,3,match,error
+manzano2011,10.1016/j.jmateco.2010.12.011,journal,Journal of Mathematical Economics,Journal of Mathematical Economics,match,warning
+jones2005,10.1177/153244000500500406,title,"Beyond Logit and Probit: {Cox} Duration Models of Single, Repeating, and Competing Events for State Policy Adoption","Beyond Logit and Probit: Cox Duration Models of Single, Repeating, and Competing Events for State Policy Adoption",match,error
+jones2005,10.1177/153244000500500406,authors,Jones and Branton,Jones and Branton,match,error
+jones2005,10.1177/153244000500500406,year,2005,"2005, 2011, 2021",match,error
+jones2005,10.1177/153244000500500406,pages,420-443,420-443,match,error
+jones2005,10.1177/153244000500500406,volume,5,5,match,error
+jones2005,10.1177/153244000500500406,number,4,4,match,error
+jones2005,10.1177/153244000500500406,journal,State Politics \& Policy Quarterly,State Politics &amp; Policy Quarterly,match,warning
+burton2003,10.1111/1467-8489.00202,title,Modelling the adoption of organic horticultural technology in the {UK} using Duration Analysis,Modelling the adoption of organic horticultural technology in the UK using Duration Analysis,match,error
+burton2003,10.1111/1467-8489.00202,authors,Burton and Rigby and Young,Burton and Rigby and Young,match,error
+burton2003,10.1111/1467-8489.00202,year,2003,2003,match,error
+burton2003,10.1111/1467-8489.00202,pages,29-54,29-54,match,error
+burton2003,10.1111/1467-8489.00202,volume,47,47,match,error
+burton2003,10.1111/1467-8489.00202,number,1,1,match,error
+burton2003,10.1111/1467-8489.00202,journal,Australian Journal of Agricultural and Resource Economics,Australian Journal of Agricultural and Resource Economics,match,warning
+sjoquist2007,10.1111/j.1540-5850.2007.00867.x,title,An Analysis of the Time to Adoption of Local Sales Taxes: A Duration Model Approach,An Analysis of the Time to Adoption of Local Sales Taxes: A Duration Model Approach,match,error
+sjoquist2007,10.1111/j.1540-5850.2007.00867.x,authors,Sjoquist and Smith and Walker and Wallace,SJOQUIST and SMITH and WALKER and WALLACE,match,error
+sjoquist2007,10.1111/j.1540-5850.2007.00867.x,year,2007,2007,match,error
+sjoquist2007,10.1111/j.1540-5850.2007.00867.x,pages,20-40,20-40,match,error
+sjoquist2007,10.1111/j.1540-5850.2007.00867.x,volume,27,27,match,error
+sjoquist2007,10.1111/j.1540-5850.2007.00867.x,number,1,1,match,error
+sjoquist2007,10.1111/j.1540-5850.2007.00867.x,journal,Public Budgeting &amp Finance,Public Budgeting &amp; Finance,match,warning
+cox1972regression,10.1111/j.2517-6161.1972.tb00899.x,title,Regression Models and Life-Tables,Regression Models and Life-Tables,match,error
+cox1972regression,10.1111/j.2517-6161.1972.tb00899.x,authors,Cox,Cox,match,error
+cox1972regression,10.1111/j.2517-6161.1972.tb00899.x,year,1972,"1972, 2018",match,error
+cox1972regression,10.1111/j.2517-6161.1972.tb00899.x,pages,187--202,187-202,match,error
+cox1972regression,10.1111/j.2517-6161.1972.tb00899.x,volume,34,34,match,error
+cox1972regression,10.1111/j.2517-6161.1972.tb00899.x,number,2,2,match,error
+cox1972regression,10.1111/j.2517-6161.1972.tb00899.x,journal,Journal of the Royal Statistical Society: Series B (Methodological),Journal of the Royal Statistical Society Series B: Statistical Methodology,match,warning
+borenstein1997,10.3386/w4138,no doi in the bib,Do Gasoline Prices Respond Asymmetrically to Crude Oil Price Changes?,10.3386/w4138 (title similarity 1.00),proposal,info
+pesaran2001,10.1002/jae.616,title,Bounds Testing Approaches to the Analysis of Level Relationships,Bounds testing approaches to the analysis of level relationships,match,error
+pesaran2001,10.1002/jae.616,authors,Pesaran and Shin and Smith,Pesaran and Shin and Smith,match,error
+pesaran2001,10.1002/jae.616,year,2001,"2001, 2002",match,error
+pesaran2001,10.1002/jae.616,pages,289--326,289-326,match,error
+pesaran2001,10.1002/jae.616,volume,16,16,match,error
+pesaran2001,10.1002/jae.616,number,3,3,match,error
+pesaran2001,10.1002/jae.616,journal,Journal of Applied Econometrics,Journal of Applied Econometrics,match,warning

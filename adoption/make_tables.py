@@ -4,6 +4,7 @@ Parses output/revision_{cox,lpm}.txt and rewrites paper_tables.tex,
 paper_tables_s6.tex and paper_appendix_lpm.tex. Run after every data refresh.
 """
 import re
+from pathlib import Path
 
 DIR = "output"
 SAMPLES = ["S1_universe", "S2_excl_agip_q8", "S3_pompe_bianche"]
@@ -81,26 +82,17 @@ def fmt(x, stars, digits=4):
 cox = parse_samples(f"{DIR}/revision_cox.txt")
 lpm = parse_samples(f"{DIR}/revision_lpm.txt")
 
-# ---- counts (events / N dropped) from survival_input ----------------------
-import polars as pl  # noqa: E402
+# ---- N and events: the units each model fits, not the input file ---------
+# coxph drops units with a missing covariate (97 in the universe), so the
+# counts printed are those of the fit, read from the log itself
+import paper_numbers  # noqa: E402
 
-sv = pl.read_csv(f"{DIR}/tables/survival_input.csv")
-events = {s: None for s in SAMPLES}
-import datetime as dt  # noqa: E402
-
-
-def sample_of(bandiera):
-    return "S3_pompe_bianche" if bandiera == "Pompe Bianche" else None
-
-
-n_ev = {}
+n_ev = paper_numbers.cox_fit(Path(DIR) / "revision_cox.txt")
+missing = [s for s in SAMPLES if s not in n_ev]
+if missing:
+    raise SystemExit(f"no fitted N for samples {missing}")
 for s in SAMPLES:
-    sub = sv
-    if s == "S2_excl_agip_q8":
-        sub = sv.filter(~pl.col("bandiera").is_in(["Agip Eni", "Q8"]))
-    elif s == "S3_pompe_bianche":
-        sub = sv.filter(pl.col("bandiera") == "Pompe Bianche")
-    n_ev[s] = (sub.height, int(sub["event"].sum()))
+    print(f"{s}: fitted {n_ev[s][0]:,} units, {n_ev[s][1]:,} events")
 
 # ---- paper_tables.tex (Cox) ----------------------------------------------
 head = (

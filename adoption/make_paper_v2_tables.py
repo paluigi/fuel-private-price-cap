@@ -14,6 +14,9 @@ Appendix (paper_v2_appendix.tex):
 
 Run from adoption/: uv run python make_paper_v2_tables.py
 Sources: output/tables/* (R + Python pipeline), revision/*.csv (Step 04/11).
+Numbers quoted in the notes and in Table 1 come from the registry of
+paper_numbers.py (rendered by make_numbers_tex.py into paper_numbers.tex)
+and are written as \\pn... macros, never typed.
 """
 
 from __future__ import annotations
@@ -26,6 +29,7 @@ import polars as pl
 
 sys.path.insert(0, str(Path(__file__).parent))
 import config  # noqa: E402
+import paper_numbers  # noqa: E402
 
 TAB = config.OUT_DIR / "tables"
 REV = Path(__file__).resolve().parent.parent / "revision"
@@ -39,6 +43,7 @@ HEAD = (
 )
 
 ardl = pl.read_csv(TAB / "ardl_summary.csv")
+NUM = paper_numbers.numbers()
 infl = pl.read_csv(TAB / "inflation_summary.csv")
 sens = pl.read_csv(TAB / "inflation_sensitivity.csv")
 cf = pl.read_csv(TAB / "counterfactual_daily.csv", try_parse_dates=True)
@@ -46,13 +51,13 @@ cf = pl.read_csv(TAB / "counterfactual_daily.csv", try_parse_dates=True)
 # ------------------------------------------------------------------ tab:data
 sv = pl.read_csv(TAB / "survival_input.csv")
 fd = pl.read_csv(TAB / "fuel_daily_prices.csv", try_parse_dates=True)
-full = pl.read_parquet(config.PRICES_PARQUET, columns=["date", "id_impianto"])
 data_rows = [
-    "Price communications (rows) & 12.4\\,million & 1 Jan--5 Nov 2026 \\\\",
-    f"Stations reporting prices & {full['id_impianto'].n_unique():,} & unique MIMIT plant IDs \\\\".replace(",", "\\,"),
-    f"Extract days & {full['date'].n_unique():,} & none 16--17 Oct \\\\".replace(",", "\\,"),
-    f"Station--fuel units (micro panel) & {sv.height:,} & 28 Sep--31 Oct \\\\".replace(",", "\\,"),
-    f"Estimation observations & {ardl['n_fit'][0]} per fuel & 2 Jan--27 Sep, after lags \\\\",
+    "Price communications (rows) & \\pnRowsMillion\\,million & "
+    "\\pnFirstExtract--\\pnLastExtract{} 2026 \\\\",
+    "Stations reporting prices & \\pnStationsReporting & unique MIMIT plant IDs \\\\",
+    "Extract days & \\pnExtractDays & none 16--17 Oct \\\\",
+    "Station--fuel units (micro panel) & \\pnUnitsMicro & 28 Sep--31 Oct \\\\",
+    "Estimation observations & \\pnNFit{} per fuel & 2 Jan--27 Sep, after lags \\\\",
     "Reference days & 3 per month & 1st, 11th, 21st \\\\",
     "Ceilings (petrol) & 2.000 & strict, from 28 Sep \\\\",
     "Ceilings (diesel) & 2.200 / 2.261 / 2.212 & from 28 Sep / 6 Oct / 28 Oct \\\\",
@@ -128,11 +133,11 @@ Item & Value & Notes \\\\
 \\medskip
 \\footnotesize Dependent variable: log national mean net-of-tax price
 (self-service, roadside); regressors: own lags and contemporaneous plus
-lagged log Brent in euro. Estimation 2 Jan--27 Sep 2026 (261 observations
-after lags); BIC over $p\\in[0,21]$, $q\\in[7,21]$. Backtest: refit to
+lagged log Brent in euro. Estimation 2 Jan--27 Sep 2026 (\\pnNFit{{}}
+observations after lags); BIC over $p\\in[0,21]$, $q\\in[7,21]$. Backtest: refit to
 13 Sep, recursive projection over 14--27 Sep, compared with a no-change
-random walk. Gap: actual minus counterfactual gross price, days available
-(32 of 34; no extracts 16--17 Oct).
+random walk. Gap: actual minus counterfactual gross price, averaged over
+the \\pnWindowDays{{}} days of the cap window.
 \\end{{table}}
 
 \\begin{{table}}[htbp]
@@ -153,7 +158,7 @@ random walk. Gap: actual minus counterfactual gross price, days available
 \\footnotesize Month-on-month changes over the 1st/11th/21st reference days,
 national mean gross prices, equal station weights. Contributions use the
 published Eurostat 2026 HICP item weights (ECOICOP v2 class CP0722:
-petrol 2.339 and diesel 2.099 per mille of the basket).
+petrol \\pnWeightPetrolPct\\% and diesel \\pnWeightDieselPct\\% of the basket).
 September no-cap prices equal observed prices by construction.
 \\end{{table}}
 """
@@ -299,7 +304,7 @@ Fuel & Ceiling & Price & Obs. & Share \\\\
 \\footnotesize Shares within each fuel--ceiling segment; compliance is
 strict, so the ceiling price itself is not compliant. The bunching bin
 (one tenth of a cent below the ceiling: 1.999, 2.199, 2.260, 2.211)
-concentrates up to 17.9\\% of petrol observations.
+concentrates up to \\pnBunchPetrolPct\\% of petrol observations.
 \\end{{table}}
 
 \\begin{{table}}[htbp]
@@ -347,7 +352,7 @@ extra_tex = f"""{HEAD}% ---------- D8/D9 tables ----------
 \\label{{tab:brand-28oct}}
 \\begin{{tabular}}{{lrcccc}}
 \\toprule
- & & \\multicolumn{{2}}{{c}}{{27 Sep $\\to$ 31 Oct}} & \\multicolumn{{2}}{{c}}{{Below 2.212 ceiling}} \\\\
+ & & \\multicolumn{{2}}{{c}}{{27 Oct $\\to$ 31 Oct}} & \\multicolumn{{2}}{{c}}{{Below 2.212 ceiling}} \\\\
 \\cmidrule(lr){{3-4}}\\cmidrule(lr){{5-6}}
 Group & Stations & $\\Delta$ price (c/l) & Level 31 Oct & 28 Oct & 31 Oct \\\\
 \\midrule
@@ -359,8 +364,8 @@ Group & Stations & $\\Delta$ price (c/l) & Level 31 Oct & 28 Oct & 31 Oct \\\\
 \\footnotesize Mean gross diesel price change from 27 October (last day of
 the 2.261 ceiling) to 31 October, and the share of observations strictly
 below the mechanically adjusted 2.212 ceiling on 28 and 31 October. Eni's
-network was already at the announced nominal level (2.19), hence compliant
-under any ceiling in force.
+network was at the announced nominal level (2.19) on 27 October, hence
+compliant under any ceiling in force.
 \\end{{table}}
 
 \\begin{{table}}[htbp]
@@ -433,14 +438,13 @@ Region fixed effects & Yes & Yes & Yes \\\\
 \\end{{tabular}}
 
 \\medskip
-\\footnotesize One row per station--fuel unit per day at risk (463,594
-unit-days; 32,974 adoptions); the event is the first day below the
+\\footnotesize One row per station--fuel unit per day at risk (\\pnHazardRows{{}}
+unit-days; \\pnHazardEvents{{}} events); the event is the first day below the
 ceiling. Log-odds; gestore-clustered standard errors suppressed for
-readability (all starred coefficients significant at 0.1\\% or better;
-population insignificant everywhere). Day fixed effects absorb the
+readability (\\pnHazardSignificance). Day fixed effects absorb the
 baseline hazard, which makes no proportional-hazards assumption
-necessary; the estimated baseline spikes on the 1 October repricing
-wave and the 6 October excise step.
+necessary; the estimated baseline spikes on the \\pnHazardPeakDate{{}}
+repricing wave and the 6 October excise step.
 \\end{{table}}
 """
 

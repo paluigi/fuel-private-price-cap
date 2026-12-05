@@ -1,187 +1,194 @@
-"""Automated consistency check: every repeated number in paper.tex must
-match a value recomputed from the pipeline outputs (Step 16).
+"""Numeric gate of the paper.
 
-Usage: uv run python -I revision/check_numbers.py   (from repo root)
-Exit 0 = all checks pass; any FAIL line is a mismatch to fix.
+Four checks, all read-only; exit 0 when every one passes.
+
+1. Currency. `adoption/paper_numbers.tex` must equal a fresh rendering of
+   the registry (`adoption/paper_numbers.py`): every number the paper
+   quotes is recomputed from the pipeline outputs.
+2. Independent recomputation. A second route, with the standard-library
+   csv module and formulas written here rather than in the registry,
+   recomputes the headline numbers and compares them with their macros.
+3. Macro discipline. Every \\pn... macro used in the paper or in the
+   generated tables is defined; every macro defined is quoted somewhere;
+   no registered number survives as a typed literal (a value followed by
+   its unit) in the hand-written source of the paper.
+4. Structure. Every input file, figure and cross-reference label that the
+   paper relies on exists.
+
+Usage (repository root): uv run python -I revision/check_numbers.py
 """
 
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
-import polars as pl
-
 ROOT = Path(__file__).resolve().parent.parent
-TAB = ROOT / "adoption" / "output" / "tables"
-REV = ROOT / "revision"
-TEX = (ROOT / "adoption" / "paper.tex").read_text()
-# LaTeX wraps lines: normalise whitespace so multi-word patterns match
-TEX_FLAT = re.sub(r"\s+", " ", TEX)
+sys.path.insert(0, str(ROOT / "adoption"))
+import paper_numbers as pn  # noqa: E402
+
+ADOPTION = ROOT / "adoption"
+TAB = ADOPTION / "output" / "tables"
+PAPER = ADOPTION / "paper.tex"
+NUMBERS_TEX = ADOPTION / "paper_numbers.tex"
+GENERATED = [ADOPTION / f for f in ("paper_v2_tables.tex", "paper_v2_appendix.tex", "paper_v2_extra.tex",
+                                    "paper_tables.tex", "paper_tables_s6.tex", "paper_appendix_lpm.tex")]
+REF_DAYS = (dt.date(2026, 10, 1), dt.date(2026, 10, 11), dt.date(2026, 10, 21))
 
 failures: list[str] = []
 
 
-def check(name: str, value: float, tex_patterns: list[str], digits: int = 1) -> None:
-    """Assert that at least one pattern (already formatted) appears in TEX."""
-    ok = any(re.sub(r"\s+", " ", p) in TEX_FLAT for p in tex_patterns)
-    status = "ok  " if ok else "FAIL"
+def report(ok: bool, name: str, detail: str = "") -> None:
+    """Print one check; a failing check is remembered for the exit code."""
     if not ok:
         failures.append(name)
-    print(f"{status} {name}: computed {value:.{digits}f}; tex has {tex_patterns}")
+    print(f"{'ok  ' if ok else 'FAIL'} {name}{': ' + detail if detail else ''}")
 
 
-def must_contain(name: str, fragment: str) -> None:
-    ok = re.sub(r"\s+", " ", fragment) in TEX_FLAT
-    if not ok:
-        failures.append(name)
-    print(f"{'ok  ' if ok else 'FAIL'} {name}: looking for {fragment!r}")
+def normalise(tex: str) -> str:
+    """Text without comment lines, whitespace collapsed: LaTeX breaks and
+    wraps lines, a literal can straddle two source lines."""
+    kept = [line for line in tex.split("\n") if not line.lstrip().startswith("%")]
+    return re.sub(r"\s+", " ", "\n".join(kept))
 
 
-# --- ARDL / counterfactual --------------------------------------------------
-ardl = pl.read_csv(TAB / "ardl_summary.csv")
-cf = pl.read_csv(TAB / "counterfactual_daily.csv", try_parse_dates=True)
-by_fuel = cf.group_by("fuel").agg(pl.col("gap_cpl").mean())
-gap_b = by_fuel.filter(pl.col("fuel") == "Benzina")["gap_cpl"][0]
-gap_g = by_fuel.filter(pl.col("fuel") == "Gasolio")["gap_cpl"][0]
-end_b = cf.filter(pl.col("fuel") == "Benzina")["gap_cpl"][-1]
-end_g = cf.filter(pl.col("fuel") == "Gasolio")["gap_cpl"][-1]
-check("mean gap petrol", gap_b, ["17.4"])
-check("mean gap diesel", gap_g, ["21.1"])
-check("end gap petrol", end_b, ["22.4"])
-check("end gap diesel", end_g, ["20.5"])
-rb = ardl.filter(pl.col("fuel") == "Benzina").row(0, named=True)
-rg = ardl.filter(pl.col("fuel") == "Gasolio").row(0, named=True)
-check("petrol backtest RMSE", rb["backtest_rmse_cpl"], ["0.45"])
-check("diesel backtest RMSE", rg["backtest_rmse_cpl"], ["0.85"])
-check("petrol RMSE RW", rb["backtest_rmse_rw_cpl"], ["3.69"])
-check("diesel RMSE RW", rg["backtest_rmse_rw_cpl"], ["5.07"])
-check("petrol order", 28.0, ["(2,8)"])
-check("diesel order", 18.0, ["(1,8)"])
-must_contain("n_fit", "261 daily observations" if "261 daily observations" in TEX else "261")
+def macro(key: str) -> str:
+    return "\\pn" + key[0].upper() + key[1:]
 
-# --- inflation ---------------------------------------------------------------
-infl = pl.read_csv(TAB / "inflation_summary.csv")
-tot = infl.filter(pl.col("fuel") == "TOT carburanti").row(0, named=True)
-pb = infl.filter(pl.col("fuel") == "Benzina").row(0, named=True)
-pg = infl.filter(pl.col("fuel") == "Gasolio").row(0, named=True)
-check("cpi effect total", tot["cpi_effect_pp"], ["$-0.37$"], 2)
-check("petrol mom actual", pb["mom_actual_pct"], ["-2.3\\%", "fell 2.3\\%"], 1)
-check("petrol mom cf", pb["mom_cf_pct"], ["5.3\\%", "+5.3\\%"], 1)
-check("diesel mom actual", pg["mom_actual_pct"], ["1.6\\%", "+1.6\\%"], 1)
-check("diesel mom cf", pg["mom_cf_pct"], ["10.7\\%", "+10.7\\%"], 1)
-sens = pl.read_csv(TAB / "inflation_sensitivity.csv")
-s5050 = sens.filter(pl.col("scenario") == "split 50/50, universe")["cpi_effect_pp"].sum()
-s4555 = sens.filter(pl.col("scenario") == "split 45/55, universe")["cpi_effect_pp"].sum()
-s5545 = sens.filter(pl.col("scenario") == "split 55/45, universe")["cpi_effect_pp"].sum()
-sreg = sens.filter(pl.col("scenario") == "official split, regularity sample")["cpi_effect_pp"].sum()
-check("sens 50/50", s5050, ["-0.39"], 2)
-check("sens 45/55", s4555, ["-0.40"], 2)
-check("sens 55/45", s5545, ["-0.39"], 2)
-check("sens regularity", sreg, ["-0.40"], 2)
-hicp_w = pl.read_csv(ROOT / "data" / "external" / "eurostat_hicp_weights_2026.csv")
-wp = hicp_w.filter(pl.col("item") == "petrol")["weight_permille"][0]
-wg = hicp_w.filter(pl.col("item") == "diesel")["weight_permille"][0]
-check("HICP weight petrol", wp, ["2.339"], 3)
-check("HICP weight diesel", wg, ["2.099"], 3)
-must_contain("HICP validation", "officially published monthly rates of 4.8 and 6.0")
 
-# --- reference day gaps ------------------------------------------------------
-rd = pl.read_csv(TAB / "inflation_days.csv")
-rd = rd.with_columns(date=pl.col("period").cast(pl.String).str.to_date())
-vals = {
-    ("Benzina", dt.date(2026, 10, 1)): "-9.5",
-    ("Benzina", dt.date(2026, 10, 11)): "-19.3",
-    ("Benzina", dt.date(2026, 10, 21)): "-18.9",
-    ("Gasolio", dt.date(2026, 10, 1)): "-11.2",
-    ("Gasolio", dt.date(2026, 10, 11)): "-27.8",
-    ("Gasolio", dt.date(2026, 10, 21)): "-21.7",
-}
-for (fuel, day), frag in vals.items():
-    v = rd.filter((pl.col("fuel") == fuel) & (pl.col("date") == day))["gap_cpl"][0]
-    check(f"refday {fuel} {day}", v, [frag])
+def used_macros(tex: str) -> Counter:
+    return Counter(m.group(0) for m in pn.MACRO.finditer(normalise(tex)))
 
-# --- adoption ------------------------------------------------------------------
-sv = pl.read_csv(TAB / "survival_input.csv")
-panel = pl.read_parquet(TAB / "adoption_panel.parquet",
-                        columns=["date", "fuel", "at_cap"])
-last = panel.filter(pl.col("date") == dt.date(2026, 10, 31))
-sh_b = 100 * last.filter(pl.col("fuel") == "Benzina")["at_cap"].mean()
-sh_g = 100 * last.filter(pl.col("fuel") == "Gasolio")["at_cap"].mean()
-check("final-day petrol share", sh_b, ["81.8\\%"])
-check("final-day diesel share", sh_g, ["50.2\\%"])
-d0 = panel.filter(pl.col("date") == dt.date(2026, 9, 28))
-check("day0 petrol", 100 * d0.filter(pl.col("fuel") == "Benzina")["at_cap"].mean(),
-      ["20.9\\%"])
-check("day0 diesel", 100 * d0.filter(pl.col("fuel") == "Gasolio")["at_cap"].mean(),
-      ["21.4\\%"])
-must_contain("ever shares", "84.4\\% of petrol units and 82.8\\% of diesel")
-must_contain("units", "39{,}425")
-must_contain("events", "32{,}974")
 
-# --- bunching / dispersion (revision outputs) ----------------------------------
-bnd = pl.read_csv(REV / "threshold_boundary_counts.csv")
-v179 = bnd.filter((pl.col("fuel") == "Benzina") & (pl.col("price") == 1.999)
-                  & (pl.col("threshold") == 2.000))["share_pct"][0]
-check("bunching 1.999 share", v179, ["17.9\\%"], 1)
-disp = pl.read_csv(REV / "dispersion_summary.csv")
-dw = {(r["window"], r["fuel"]): r for r in disp.iter_rows(named=True)}
-check("p90p10 petrol pre", dw[("pre_full (1-27 Sep)", "Benzina")]["mean_p90p10"],
-      ["8.1"])
-check("p90p10 petrol post", dw[("post (28 Sep-31 Oct)", "Benzina")]["mean_p90p10"],
-      ["14.0"])
-check("p90p10 diesel pre", dw[("pre_full (1-27 Sep)", "Gasolio")]["mean_p90p10"],
-      ["9.5"])
-check("p90p10 diesel post", dw[("post (28 Sep-31 Oct)", "Gasolio")]["mean_p90p10"],
-      ["15.9"])
-check("adopter gap petrol",
-      abs(dw[("post (28 Sep-31 Oct)", "Benzina")]["adopter_minus_non_gap"]),
-      ["11.5"])
-check("adopter gap diesel",
-      abs(dw[("post (28 Sep-31 Oct)", "Gasolio")]["adopter_minus_non_gap"]),
-      ["11.7"])
+def find_literals(nums: dict[str, pn.Number], texts: dict[str, str]) -> list[tuple[str, str, str]]:
+    """(file, macro, literal) for every registered value still typed in the
+    texts, matched as a value followed by its unit."""
+    hits = []
+    for key, n in nums.items():
+        pattern = pn.literal_pattern(n)
+        if pattern is None:
+            continue
+        for name, tex in texts.items():
+            for m in pattern.finditer(normalise(tex)):
+                hits.append((name, macro(key), m.group(0)))
+    return hits
 
-# --- 28 October episode ---------------------------------------------------------
-dd = pl.read_csv(REV / "definitions_daily_series.csv", try_parse_dates=True)
-dg = dd.filter(pl.col("fuel") == "Gasolio").sort("date")
-m27 = dg.filter(pl.col("date") == dt.date(2026, 10, 27))["mean_gross"][0]
-m28 = dg.filter(pl.col("date") == dt.date(2026, 10, 28))["mean_gross"][0]
-m31 = dg.filter(pl.col("date") == dt.date(2026, 10, 31))["mean_gross"][0]
-check("27 Oct diesel mean", m27, ["2.258"], 3)
-check("28 Oct diesel mean", m28, ["2.258"], 3)
-check("31 Oct diesel mean", m31, ["2.239"], 3)
-check("pass-through c/l", (m27 - m31) * 100, ["1.96"], 2)
 
-# --- dates & framing ------------------------------------------------------------
-# ECM bounds and brand-compliance content (D8/D9)
-ecm = pl.read_csv(TAB / "ecm_bounds.csv")
-fb = ecm.filter(pl.col("fuel") == "Benzina")["F_stat"][0]
-fg = ecm.filter(pl.col("fuel") == "Gasolio")["F_stat"][0]
-check("bounds F petrol", fb, ["1.40"], 2)
-check("bounds F diesel", fg, ["0.92"], 2)
-must_contain("brand Eni level", "2.190")
-must_contain("brand Q8 compliance", "78\\%")
-must_contain("calendar-day recovery", "covers every calendar day")
-# --- discrete-time hazard (D11) -------------------------------------------------
-hz = pl.read_csv(TAB / "hazard_discrete.csv")
-h_pg = hz.filter((pl.col("sample") == "S1_universe")
-                 & (pl.col("variable") == "pre_gap_10c"))["coef"][0]
-h_wp = hz.filter((pl.col("sample") == "S3_white_pumps")
-                 & (pl.col("variable") == "pre_gap_10c"))["coef"][0]
-check("hazard odds universe", __import__("math").exp(h_pg), ["0.41"], 2)
-check("hazard odds white pumps", __import__("math").exp(h_wp), ["0.21"], 2)
-must_contain("hazard table referenced", "tab:hazard-dt")
-must_contain("map pair swapped", "v2_map_adopt7_ben.png")
+def run() -> int:
+    # --------------------------------------------------------------- 1. currency
+    nums = pn.numbers()
+    fresh = pn.render(nums)
+    on_disk = NUMBERS_TEX.read_text() if NUMBERS_TEX.exists() else ""
+    if on_disk != fresh:
+        first = next((i for i, (a, b) in enumerate(zip(on_disk.split("\n"), fresh.split("\n"))) if a != b), None)
+        report(False, "numbers file current",
+               f"paper_numbers.tex differs from the registry (first differing line {first}); "
+               "run: cd adoption && uv run python -I make_numbers_tex.py")
+    else:
+        report(True, "numbers file current", f"{len(nums)} numbers")
 
-for frag in ["25 September", "28 September", "30 days" if "thirty days" not in TEX
-             else "thirty days", "2.261", "2.212", "4.703",
-             "0.45~\\cl", "0.85~\\cl", "eleven of sixteen"]:
-    must_contain(f"contains {frag[:24]}", frag)
 
-print()
-if failures:
-    print(f"{len(failures)} FAILURES: {failures}")
-    sys.exit(1)
-print("all numeric consistency checks passed")
+    # --------------------------------------------- 2. independent recomputation
+    def rows(path: Path) -> list[dict]:
+        with open(path, newline="") as fh:
+            return list(csv.DictReader(fh))
+
+
+    def same(key: str, value: float, digits: int) -> bool:
+        """The macro equals the independently computed value at its precision
+        (and carries its sign, when it is written as a signed number)."""
+        text = nums[key].value
+        if text.startswith("$-") and value >= 0 or text.startswith("$+") and value < 0:
+            return False
+        return text.strip("$+-").replace("{,}", "") == f"{abs(value):.{digits}f}"
+
+
+    cf = [r for r in rows(TAB / "counterfactual_daily.csv") if r["date"] >= "2026-09-28"]
+    for fuel, key in (("Benzina", "gapMeanPetrol"), ("Gasolio", "gapMeanDiesel")):
+        gaps = [-float(r["gap_cpl"]) for r in cf if r["fuel"] == fuel]
+        report(same(key, sum(gaps) / len(gaps), 1), f"recompute {key}", f"mean of {len(gaps)} daily gaps")
+    for fuel, key in (("Benzina", "gapEndPetrol"), ("Gasolio", "gapEndDiesel")):
+        last = [r for r in cf if r["fuel"] == fuel][-1]
+        report(same(key, -float(last["gap_cpl"]), 1), f"recompute {key}", f"gap on {last['date']}")
+    for day, letter in zip(REF_DAYS, "ABC"):
+        for fuel, tag in (("Benzina", "Petrol"), ("Gasolio", "Diesel")):
+            r = next(r for r in cf if r["fuel"] == fuel and r["date"] == day.isoformat())
+            key = f"gapRef{tag}{letter}"
+            report(nums[key].value == f"${float(r['gap_cpl']):+.1f}$", f"recompute {key}", f"gap on {r['date']}")
+
+    sv = rows(TAB / "survival_input.csv")
+    report(same("unitsMicro", len(sv), 0), "recompute unitsMicro", f"{len(sv):,} rows")
+    report(same("unitsAdopting", sum(int(float(r["event"])) for r in sv), 0), "recompute unitsAdopting")
+
+    weights = {r["item"]: float(r["weight_permille"]) for r in rows(ROOT / "data" / "external" / "eurostat_hicp_weights_2026.csv")}
+    infl = {r["fuel"]: r for r in rows(TAB / "inflation_summary.csv")}
+    effect = sum(weights[item] / 1000 * (float(infl[f]["mom_actual_pct"]) - float(infl[f]["mom_cf_pct"]))
+                 for f, item in (("Benzina", "petrol"), ("Gasolio", "diesel")))
+    # weights are per mille, rates are per cent: per mille / 1000 x per cent = percentage points
+    report(same("cpiEffect", effect, 2), "recompute cpiEffect",
+           f"weights x (actual - no-cap) = {effect:+.4f}; TOT row {float(infl['TOT carburanti']['cpi_effect_pp']):+.4f}")
+    report(abs(effect - float(infl["TOT carburanti"]["cpi_effect_pp"])) < 5e-4, "inflation file internally consistent",
+           "petrol and diesel effects add up to the combined row")
+    for key, item in (("weightClassPct", "class"), ("weightPetrolPct", "petrol"), ("weightDieselPct", "diesel")):
+        report(same(key, weights[item] / 10, 3), f"recompute {key}", f"{weights[item]} per mille")
+
+    bt = [r for r in rows(TAB / "backtest_origins.csv") if r["rmse_ardl_cpl"] and r["rmse_rw_cpl"]]
+    wins = sum(float(r["rmse_ardl_cpl"]) < float(r["rmse_rw_cpl"]) for r in bt)
+    report(same("backtestWins", wins, 0) and same("backtestCells", len(bt), 0), "recompute backtest wins",
+           f"{wins} of {len(bt)} scored cells")
+
+    bnd = rows(ROOT / "revision" / "threshold_boundary_counts.csv")
+    r999 = next(r for r in bnd if r["fuel"] == "Benzina" and r["price"] == "1.999")
+    report(same("bunchPetrolPct", 100 * int(r999["n_obs"]) / int(r999["segment_obs"]), 1), "recompute bunchPetrolPct",
+           f"{int(r999['n_obs']):,} of {int(r999['segment_obs']):,}")
+
+    # --------------------------------------------------- 3. macro discipline
+    texts = {"paper.tex": PAPER.read_text()}
+    for path in GENERATED:
+        texts[path.name] = path.read_text() if path.exists() else ""
+    defined = {macro(k) for k in nums}
+    used: Counter = Counter()
+    for name, tex in texts.items():
+        used_in = used_macros(tex)
+        used.update(used_in)
+        undefined = sorted(set(used_in) - defined)
+        report(not undefined, f"macros defined ({name})", ", ".join(undefined) if undefined else f"{len(used_in)} used")
+    unquoted = sorted(defined - set(used))
+    report(not unquoted, "every macro is quoted", ", ".join(unquoted) if unquoted else f"{len(defined)} macros")
+    # generated tables print values read from the outputs, so only the
+    # hand-written source is scanned for typed numbers
+    literals = find_literals(nums, {"paper.tex": texts["paper.tex"]})
+    for name, m, lit in literals:
+        report(False, f"literal left in {name}", f"{lit!r} is typed; use {m}")
+    report(True, "no registered number typed as a literal") if not literals else None
+
+    # ------------------------------------------------------------ 4. structure
+    tex_all = normalise(PAPER.read_text())
+    inputs = re.findall(r"\\input\{([^}]+)\}", tex_all)
+    for name in inputs:
+        report((ADOPTION / f"{name}.tex").exists(), f"input file {name}")
+    for name in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex_all):
+        report((ADOPTION / name).exists(), f"figure {name}")
+    all_tex = normalise(" ".join(t for t in texts.values()))
+    labels = set(re.findall(r"\\label\{([^}]+)\}", all_tex))
+    # cleveref lists several labels in one reference: \cref{a,b}
+    refs = {label.strip() for group in re.findall(r"\\(?:c|C)?ref\{([^}]+)\}", all_tex)
+            for label in group.split(",")}
+    missing = sorted(refs - labels)
+    report(not missing, "cross-references resolve", ", ".join(missing) if missing else f"{len(refs)} references")
+
+
+    print()
+    if failures:
+        print(f"{len(failures)} FAILURES: {failures}")
+        return 1
+    print("numeric gate passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(run())
