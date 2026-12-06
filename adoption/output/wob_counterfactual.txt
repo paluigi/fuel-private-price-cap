@@ -1,0 +1,196 @@
+Counterfactual of the cap (D13). Gaps in cents per litre, actual minus no-cap price.
+
+== range over the cells of each panel, headline window ==
+# A tibble: 4 × 5
+  panel    fuel   range_min range_max n_cells
+  <chr>    <chr>      <dbl>     <dbl>   <int>
+1 all      diesel     -17.0    -13.2       12
+2 all      petrol     -12.8     -7.16      12
+3 selected diesel     -20.6    -12.1       24
+4 selected petrol     -10.7     -3.92      24
+
+== every cell ==
+# A tibble: 164 × 23
+   panel    estimator pre   dating donors window   fuel   series sparsified
+   <chr>    <chr>     <chr> <chr>  <chr>  <chr>    <chr>  <chr>  <lgl>     
+ 1 selected E1        P1    A1     P      headline petrol all    FALSE     
+ 2 selected E1        P1    A1     P      headline diesel all    FALSE     
+ 3 selected E1        P1    A1     P+IE   headline petrol all    FALSE     
+ 4 selected E1        P1    A1     P+IE   headline diesel all    FALSE     
+ 5 selected E1        P1    A2     P      headline petrol all    FALSE     
+ 6 selected E1        P1    A2     P      headline diesel all    FALSE     
+ 7 selected E1        P1    A2     P+IE   headline petrol all    FALSE     
+ 8 selected E1        P1    A2     P+IE   headline diesel all    FALSE     
+ 9 selected E1        P2    A1     P      headline petrol all    FALSE     
+10 selected E1        P2    A1     P      headline diesel all    FALSE     
+   n_pre n_post pre_rmse     H1 H1_weekly     H2    H3 gap_oct01 gap_oct11
+   <int>  <int>    <dbl>  <dbl>     <dbl>  <dbl> <dbl>     <dbl>     <dbl>
+ 1     8      5     3.25  -5.26     -5.07  -6.14    NA     -4.99     -8.09
+ 2     8      5     3.71 -13.9     -13.8  -14.0     NA     -9.91    -16.2 
+ 3     8      5     2.59  -6.23     -6.09  -6.91    NA     -5.60     -8.69
+ 4     8      5     3.05 -15.4     -15.3  -15.6     NA    -11.6     -17.9 
+ 5     8      5     2.73  -7.61     -6.99  -7.24    NA     -7.19     -9.64
+ 6     8      5     2.44 -15.5     -14.5  -13.8     NA    -12.5     -17.3 
+ 7     8      5     2.15  -8.36     -7.64  -7.74    NA     -7.48    -10.2 
+ 8     8      5     1.77 -17.1     -16.1  -15.4     NA    -13.7     -19.5 
+ 9    11      5     3.64  -3.94     -3.75  -4.83    NA     -3.67     -6.78
+10    11      5     4.58 -12.1     -12.0  -12.2     NA     -8.13    -14.4 
+   gap_oct21 gap_nov01 gap_nov11 gap_nov21 effect_weekly_fit
+       <dbl>     <dbl>     <dbl>     <dbl>             <dbl>
+ 1     -5.05        NA        NA        NA                NA
+ 2    -16.2         NA        NA        NA                NA
+ 3     -6.21        NA        NA        NA                NA
+ 4    -17.4         NA        NA        NA                NA
+ 5     -7.55        NA        NA        NA                NA
+ 6    -17.0         NA        NA        NA                NA
+ 7     -8.46        NA        NA        NA                NA
+ 8    -18.6         NA        NA        NA                NA
+ 9     -3.73        NA        NA        NA                NA
+10    -14.4         NA        NA        NA                NA
+# ℹ 154 more rows
+
+== solver check: the package's sparsification round on the primary cell of E2 ==
+# A tibble: 8 × 10
+  solver                       panel    fuel   effect_weekly_fit     H1
+  <chr>                        <chr>    <chr>              <dbl>  <dbl>
+1 Algorithm 1                  selected petrol             -6.13  -6.32
+2 Algorithm 1                  selected diesel            -13.2  -13.3 
+3 package default (sparsified) selected petrol             -6.13  -6.32
+4 package default (sparsified) selected diesel            -13.2  -13.3 
+5 Algorithm 1                  all      petrol            -10.6  -10.6 
+6 Algorithm 1                  all      diesel            -13.5  -13.5 
+7 package default (sparsified) all      petrol            -10.6  -10.6 
+8 package default (sparsified) all      diesel            -13.5  -13.6 
+  H1_weekly     H2 gap_oct01 gap_oct11 gap_oct21
+      <dbl>  <dbl>     <dbl>     <dbl>     <dbl>
+1     -6.13  -7.18     -5.62     -8.92     -6.70
+2    -13.2  -13.5      -9.41    -15.5     -15.8 
+3     -6.13  -7.18     -5.62     -8.92     -6.70
+4    -13.2  -13.5      -9.44    -15.5     -15.8 
+5    -10.6  -11.1      -9.24    -12.5     -11.3 
+6    -13.5  -13.4     -10.0     -15.3     -15.6 
+7    -10.6  -11.1      -9.23    -12.5     -11.3 
+8    -13.5  -13.5     -10.0     -15.3     -15.6 
+
+== ranks of Italy among the placebos ==
+# A tibble: 16 × 9
+   panel    estimator fuel   method            n_placebos share_H1_weekly
+   <chr>    <chr>     <chr>  <chr>                  <int>           <dbl>
+ 1 all      E1        diesel placebo countries         19          0     
+ 2 all      E1        petrol placebo countries         19          0.0526
+ 3 all      E2        diesel placebo countries         19          0     
+ 4 all      E2        petrol placebo countries         19          0     
+ 5 selected E1        diesel placebo countries          5          0     
+ 6 selected E1        petrol placebo countries          5          0.2   
+ 7 selected E2        diesel placebo countries          5          0     
+ 8 selected E2        petrol placebo countries          5          0     
+ 9 all      E1        diesel placebo dates             22         NA     
+10 all      E1        petrol placebo dates             22         NA     
+11 all      E2        diesel placebo dates             22         NA     
+12 all      E2        petrol placebo dates             22         NA     
+13 selected E1        diesel placebo dates             22         NA     
+14 selected E1        petrol placebo dates             22         NA     
+15 selected E2        diesel placebo dates             22         NA     
+16 selected E2        petrol placebo dates             22         NA     
+   rank_H1_weekly share_H2 rank_H2
+            <dbl>    <dbl>   <dbl>
+ 1              1   0            1
+ 2              2   0            1
+ 3              1   0            1
+ 4              1   0            1
+ 5              1   0            1
+ 6              2   0            1
+ 7              1   0            1
+ 8              1   0            1
+ 9             NA   0            1
+10             NA   0            1
+11             NA   0            1
+12             NA   0            1
+13             NA   0.136        4
+14             NA   0.182        5
+15             NA   0.0455       2
+16             NA   0            1
+
+== leave-one-out ==
+# A tibble: 96 × 10
+   panel    estimator fuel   left_out H1_weekly     H2 method        placebo
+   <chr>    <chr>     <chr>  <chr>        <dbl>  <dbl> <chr>         <chr>  
+ 1 selected E1        petrol BE           -5.04  -6.26 leave-one-out <NA>   
+ 2 selected E1        diesel BE          -13.6  -14.0  leave-one-out <NA>   
+ 3 selected E1        petrol FI           -4.48  -5.32 leave-one-out <NA>   
+ 4 selected E1        diesel FI          -13.6  -13.3  leave-one-out <NA>   
+ 5 selected E1        petrol LT           -4.14  -5.31 leave-one-out <NA>   
+ 6 selected E1        diesel LT          -13.3  -13.5  leave-one-out <NA>   
+ 7 selected E1        petrol LU           -5.34  -6.56 leave-one-out <NA>   
+ 8 selected E1        diesel LU          -13.8  -14.3  leave-one-out <NA>   
+ 9 selected E1        petrol NL           -6.35  -7.27 leave-one-out <NA>   
+10 selected E1        diesel NL          -14.9  -15.1  leave-one-out <NA>   
+   placebo_date effect
+   <date>        <dbl>
+ 1 NA               NA
+ 2 NA               NA
+ 3 NA               NA
+ 4 NA               NA
+ 5 NA               NA
+ 6 NA               NA
+ 7 NA               NA
+ 8 NA               NA
+ 9 NA               NA
+10 NA               NA
+# ℹ 86 more rows
+
+== placebo countries ==
+# A tibble: 96 × 10
+   panel    estimator fuel   left_out H1_weekly      H2 method           
+   <chr>    <chr>     <chr>  <chr>        <dbl>   <dbl> <chr>            
+ 1 selected E1        petrol <NA>         0.167 -0.567  placebo countries
+ 2 selected E1        petrol <NA>         2.95   4.12   placebo countries
+ 3 selected E1        petrol <NA>         4.65   4.18   placebo countries
+ 4 selected E1        petrol <NA>        -1.35  -2.10   placebo countries
+ 5 selected E1        petrol <NA>        -6.41  -5.63   placebo countries
+ 6 selected E1        diesel <NA>         1.17  -0.0568 placebo countries
+ 7 selected E1        diesel <NA>         1.27   3.84   placebo countries
+ 8 selected E1        diesel <NA>         2.70   2.58   placebo countries
+ 9 selected E1        diesel <NA>         0.209 -1.20   placebo countries
+10 selected E1        diesel <NA>        -5.35  -5.16   placebo countries
+   placebo placebo_date effect
+   <chr>   <date>        <dbl>
+ 1 BE      NA               NA
+ 2 FI      NA               NA
+ 3 LT      NA               NA
+ 4 LU      NA               NA
+ 5 NL      NA               NA
+ 6 BE      NA               NA
+ 7 FI      NA               NA
+ 8 LT      NA               NA
+ 9 LU      NA               NA
+10 NL      NA               NA
+# ℹ 86 more rows
+
+== placebo dates ==
+# A tibble: 176 × 10
+   panel    estimator fuel   left_out H1_weekly    H2 method        placebo
+   <chr>    <chr>     <chr>  <chr>        <dbl> <dbl> <chr>         <chr>  
+ 1 selected E1        petrol <NA>            NA    NA placebo dates <NA>   
+ 2 selected E1        petrol <NA>            NA    NA placebo dates <NA>   
+ 3 selected E1        petrol <NA>            NA    NA placebo dates <NA>   
+ 4 selected E1        petrol <NA>            NA    NA placebo dates <NA>   
+ 5 selected E1        petrol <NA>            NA    NA placebo dates <NA>   
+ 6 selected E1        petrol <NA>            NA    NA placebo dates <NA>   
+ 7 selected E1        petrol <NA>            NA    NA placebo dates <NA>   
+ 8 selected E1        petrol <NA>            NA    NA placebo dates <NA>   
+ 9 selected E1        petrol <NA>            NA    NA placebo dates <NA>   
+10 selected E1        petrol <NA>            NA    NA placebo dates <NA>   
+   placebo_date effect
+   <date>        <dbl>
+ 1 2026-03-02   -0.862
+ 2 2026-03-09    2.15 
+ 3 2026-03-16    5.28 
+ 4 2026-03-23    8.76 
+ 5 2026-03-30    7.75 
+ 6 2026-04-06    5.43 
+ 7 2026-04-13    1.23 
+ 8 2026-04-20   -2.55 
+ 9 2026-04-27   -4.56 
+10 2026-05-04   -2.86 
+# ℹ 166 more rows

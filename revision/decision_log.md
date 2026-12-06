@@ -281,7 +281,7 @@ September had been computed when this was written.
    weeks T = *m*, …, *m*−49 and the four weeks T = *m*+7, …, *m*+28;
    under A2 the eight Mondays before *m* and *m*, *m*+7, *m*+14, *m*+21.
 5. **All-countries panel.** Every item of the memo that names a donor set
-   is also computed with the 18 countries in place of P: the grid has 12
+   is also computed with the 19 countries in place of P: the grid has 12
    cells on that panel, and leave-one-out, placebo countries, placebo
    dates, the strata and the band variant are computed on it as well. It
    is not part of the range.
@@ -404,3 +404,416 @@ reported (`revision/v3/memos/w1_counterfactual_results.md`, 5 December).
    the methodological notes of the Bulletin's website.
 3. **Checkpoint and next phase.** A checkpoint commit is made, and Phase
    4 (the extended analysis to 30 November) starts.
+
+**D14.2, the check made (6 December 2026).** The Bulletin website
+publishes a methodological note per country
+(`revision/v3/sources/wob_methodology.md`). Finland, Lithuania and the
+Netherlands document the price of Monday; so do Belgium and, on the
+all-countries panel, Austria, Cyprus, Germany, Estonia, Greece, Croatia,
+Latvia and Portugal (12 of 19); France and Slovakia the previous Friday,
+Spain a Tuesday-to-Monday average, Ireland, Luxembourg and Slovenia a
+weekly average, Malta none. The primary dating A1 is therefore four days
+off for four of the five selected donors by documentation, and A2 is
+exact for them. The agent withdraws its recommendation to keep A1 and
+puts the choice to the author: keep A1 (D14.2 stands) or make A2 the
+primary on the documented conventions. Until the author decides, A1 is
+the primary in every table and A2 stands next to it.
+
+## D13 — implementation notes, extended window (6 Dec 2026, written before the first estimate of November)
+
+The counterfactual of the extended window (H3, the November reference
+days) was computed with the grid on 5 December and is reported in the W1
+memo, section 8. The two effects below had not been computed when this was
+written.
+
+11. **November and the cumulative effect** (D13 §7).
+    (a) The cells are those of the grid fitted on the post weeks to 30
+        November; P+IE has no extended window (note 6). A gap of a
+        November day is the gap of that cell.
+    (b) A month's price is the mean of the registry prices of its three
+        reference days (every price; the band series for the band cells).
+        The no-cap price of November is the actual price minus the mean
+        gap of 1, 11 and 21 November.
+    (c) The weights of November are the 2026 weights moved from December
+        2025 to October 2026 with the official indices, the last
+        published for the fuels: w = w2026 × (I_Oct / I_Dec) / (T_Oct / T_Dec).
+    (d) **November effect, month on month:** w_Nov × (g_actual − g_nocap)
+        × 100 points of the all-items rate, with g = P_Nov / P_Oct − 1 on
+        registry prices. It is negative when the cap lowered the rate.
+        The official all-items rate of November is printed next to it.
+        The fuel items have no official index for November, so there is
+        no validation of the registry rates for November and no annual
+        effect.
+    (e) **Cumulative effect, September to November:** w_Nov ×
+        (P_Nov_actual − P_Nov_nocap) / P_Sep × 100 points of the all-items
+        level with September = 100. Since the no-cap price is the actual
+        one minus the gap, it is w_Nov × gap_Nov / P_Sep: the November gap
+        times the November weights, relative to the September price.
+        (Wording corrected on 6 December, after the first computation and
+        before any number was reported: the first version of this item
+        said it equals the October effect plus the November effect, which
+        holds only gap by gap and weight by weight, not for the two
+        published monthly effects.)
+    (f) The variants are those of October: both panels, both estimators,
+        both datings and the band on both panels.
+
+## W2 — The extended window to 30 November (6 Dec 2026, v3 review round; a record, not a decision)
+
+Phase 4 of the plan. No decision of the author is involved; the definitions
+of the two November effects are item 11 above, written before they were
+computed. Results in `revision/v3/memos/w2_extended_window.md`, to be
+signed at Gate D with the station-level results. Results folder:
+`adoption/output/` (the live folder of the new design since 6 December;
+the outputs are rebuilt by the chain of `revision/reproduction_instructions.md`).
+
+**Scripts.** `adoption/build_brand_series.py` (self-service prices by
+brand group, stratum, fuel and day or week), `adoption/R/persistence_november.R`
+(weekly table, excise steps, pass-through), `adoption/make_fig_persistence.py`,
+`revision/v3/w2_crash_lag.R` (Italy against the donors in past falls),
+`revision/v3/w2_tables.R` (the tables of the memo, printed from the
+outputs).
+
+**Definitions used, written with the scripts.** "At the ceiling": a price
+from one cent to just below the cutoff. "Pass-through": the change of a
+group's mean price from the day before an excise step, at 0, 1, 3 and 7
+days, over 1.22 times the change of the excise. "A fall": the donors'
+mean net price down by at least 8 c/l over four weeks, the first Monday of
+each, eight weeks apart, since 2010.
+
+**Results (main-text panel, dating A1).**
+
+- November effect on the all-items rate, month on month: −0.087 points
+  (petrol +0.014, diesel −0.101); cumulative September to November:
+  −0.089 points; official all-items rate of November −0.3 per cent, −0.21
+  without the cap. Monday dating: −0.171 and −0.173. Synthetic DiD: −0.136.
+  Selected panel: +0.011.
+- Gaps on the reference days of November: petrol −3.25, +1.75, +4.80 c/l;
+  diesel −12.75, −9.26, −4.18. Average over 28 September to 30 November
+  (cells fitted on the extended window): petrol −3.08, diesel −11.67.
+- Persistence (roadside self-service stations, petrol): Eni at 1.990 from
+  the first week, 97 per cent of its stations at the ceiling until the week
+  of 2 November, 1.940 from the week of 9 November, 1.900 on 30 November;
+  all stations at the ceiling: 38 per cent in the first week, 74 in the
+  week of 2 November, 3 in the last.
+- Pass-through of a +6.10 c/l step: 0.56 on the day and 1.18 after a week
+  before the cap (4 July, petrol); 0.37 and 0.20 under the cap (6 October,
+  diesel). The step of 24 November was not passed on (−0.02 on the day).
+- The fall of November: Brent −29 per cent from 26 October to 9 November;
+  net price over the five weeks to 30 November: donors −19.2 c/l, Italy
+  −6.4 (petrol); −14.4 and −4.7 (diesel). In the falls of the same size
+  before the cap (five for petrol, six for diesel), Italy's difference to
+  the donors after five weeks lay between +1.0 and +8.9 (petrol) and −9.4
+  and +4.4 (diesel); it is +12.8 and +9.7 in November 2026.
+
+**Findings put to the author at Gate D.**
+
+1. **The ceiling stopped binding in November.** The gaps of the second
+   half of the month are not the effect of a binding ceiling; for petrol
+   the gap is positive from 11 November (+5.1 c/l on 30 November). The memo
+   lists three ways of presenting November and recommends reporting the
+   November and cumulative effects as computed, with that statement.
+2. **The dating matters more in November** (a fall of about four cents a
+   week in the donors' net price): the November effect doubles from A1 to
+   A2. Added to D14.2; the hierarchy is unchanged until the author decides.
+3. **Count corrected.** The all-countries panel has 19 donors, the other
+   euro-area members; "18" in the W1 record, in D14.2 and in the memos was
+   a slip of the agent (see the correction notes in the two files).
+
+**Checks.** The rows of the grid, of the daily path, of the inference and
+of the ranks computed at Gate C are unchanged. Two errors in the
+pass-through script and two in the comparison with past falls were found
+by the agent's checks before any number was reported; both scripts were
+rebuilt and their tables reproduce the source values by hand. The registry
+has 118 entries; the tests pass in the default and the compat mode.
+
+**Not done at this gate.** No inference for November; no station-level
+estimate on the extended window (Phase 5); the exhibits of the paper still
+carry the numbers of the paper of record.
+
+## W5 — implementation notes, station level (6 Dec 2026, written before the estimates of Phase 5)
+
+The author chooses the main-text station-level model at Gate D, after both
+sets of results (duration models, price-level regressions) have been shown;
+no selection criterion is fixed beforehand (D14 of 5 December, point 2).
+These notes fix what is computed, not what is preferred.
+
+1. **Units and adoption.** A unit is a station and a fuel, on self-service
+   prices, roadside and motorway stations alike. A unit adopts on the first
+   day from 28 September on which its price is strictly below the cutoff of
+   the day; a unit that does not adopt by the end of the window is
+   censored there. Two windows: 28 September to 31 October (the headline
+   window) and 28 September to 30 November (the extended window); every
+   model is estimated on both.
+2. **Brand groups** are those of the brand series: Eni, Q8, Api-Ip, Tamoil,
+   Esso, the white pumps (the registry's `Pompe Bianche`: an unbranded
+   station), and every other bandiera together.
+3. **One definition each.** A white pump is a station whose bandiera is
+   `Pompe Bianche`; an independent operator is one with fewer than ten
+   stations (`INDEPENDENT_MAX_STATIONS`). Both live in `adoption/config.py`
+   and no script selects on the literal string.
+4. **Announcing brands**: Eni, Q8 and Api-Ip (`ANNOUNCING_BRANDS`), the
+   three networks at the ceiling in the first week (W2). To be checked
+   against the dated sources of `revision/v3/sources/announcements.md`; a
+   sample excluding Eni alone is estimated next to the sample excluding
+   the three.
+5. **Exposure of a station**: on the eve of the cap (27 September), among
+   the other stations with a self-service price of the same fuel within R
+   kilometres, the share that carry the banner of an announcing brand.
+   R = 3 kilometres is the baseline, 1 and 5 are the alternatives. A
+   station without another station within R has no exposure value. The
+   positions are those of the station-level layer (the 1-km grid cell of
+   the station, EPSG:3035), the banner is the one of the station's static
+   attributes.
+6. **Outcomes of the exposure regressions**: the change of the price since
+   the eve, in cents per litre, and the gap to the cutoff of the day, on
+   28 and 29 September and on the Mondays to 26 October (to 30 November on
+   the extended window).
+7. **Exposure models**: least squares of an outcome on the exposure with
+   a motorway indicator, the price of the eve, the logarithm of the
+   population of the cell, the distance to the nearest other station and
+   region fixed effects; standard errors clustered by operator, and by
+   brand as the alternative. A second version adds brand-group fixed
+   effects; a third interacts the exposure with the brand group.
+8. **Duration models**: Cox with Efron ties on the covariates of the
+   station-level layer (distance to the nearest other station, distance on
+   the first day to the nearest station below the cutoff, population per
+   cell, gap to the cutoff before the cap, number of stations of the
+   operator, fuel, brand group), standard errors clustered by operator;
+   the discrete-time logit hazard with day fixed effects on the same
+   covariates. **Price-level regressions**: a linear probability model of
+   adoption by the end of the window on the same covariates and region
+   fixed effects. The number of units each fit uses is printed from the
+   fit.
+9. **Operator proxy** (appendix only): for a brand group, the operator
+   with the most stations under the banner marks the company-owned
+   stations; the other operators of the banner are dealers.
+
+## W4 — Sources for the framing (6 Dec 2026, v3 review round; a record, not a decision)
+
+`revision/v3/sources/announcements.md`: dated public sources for the
+institutional section, collected in a separate run with web access (told
+not to read `revision/review/` or any `.env` file and to list a source
+only if fetched), then verified by the agent: eight key pages fetched
+again, all carrying the facts quoted; one correction on the re-fetch (the
+diesel level at the extension of 23 October is 2.25 in Il Post as in the
+other reports; the run had read 2.19). Nothing is written in the paper.
+
+**What the sources establish.**
+
+- The government's role: Q8 acts "accogliendo l'invito del governo
+  italiano"; Palazzo Chigi, the Prime Minister and the Minister of
+  Enterprises are on the record before and after the announcements; Q8
+  extends to 31 December after the Prime Minister's visit to Kuwait.
+- The companies that fixed a level: Eni (25 September, from the 28th,
+  1.99 and 2.19 euro per litre, thirty days, "correlato all'agevolazione
+  fiscale sulle accise in vigore"), IP (26 to 27 September, progressive,
+  no figure), Q8 (29 September, from 1 October). Tamoil announced
+  measures without a figure on 1 October, to 31 October. Esso announced
+  nothing: Esso Italiana sold its fuels business to Italiana Petroli in
+  October 2023. IP has been controlled by Socar since 8 May.
+- The fixed ceiling ended on 31 October for IP and Tamoil; Eni and Q8 kept
+  levels they call mobile.
+- No act of the competition authority on the cap. Its decision of 25
+  September 2025 (case I864, 936.7 million euro on Eni, Q8, IP, Esso,
+  Tamoil and Saras) is the antitrust background; the independents
+  announced a complaint.
+- Istat: the manual is reachable and its section 6.2 states the reference
+  days (1st, 11th and 21st of the month) and the products with and without
+  service at the pump. No other Istat material was collected.
+
+**Put to the author at Gate D (W5 memo, section 7).** The diesel level
+communicated after 23 October is 2.25; the cutoff the paper computes from
+the excise is 2.261 (rule D4): keep the rule and footnote the difference,
+or revisit it. The announcing brands are Eni, Q8 and IP, with Tamoil
+announcing measures without a figure.
+
+## W5 — The station level (6 Dec 2026, v3 review round; a record, not a decision)
+
+Phase 5 of the plan, estimated as the W5 notes above fix it. Results in
+`revision/v3/memos/w5_station_level.md` with the outline; the main-text
+model is the author's choice at Gate D.
+
+**Scripts.** `adoption/build_exposure.py` (the exposure of a station,
+the inputs of the exposure regressions, and the shared definitions
+written for the R scripts), `adoption/R/exposure_prices.R`,
+`adoption/R/station_models.R` (both sets of models on both windows),
+`adoption/R/persistence_november.R` (company timing, added),
+`revision/v3/w5_appendix_facts.R` (operator proxy, served minus
+self-service), `revision/v3/w5_tables.R`. The definitions live in
+`adoption/config.py`: `WHITE_PUMP`, `INDEPENDENT_MAX_STATIONS`,
+`ANNOUNCING_BRANDS`, `EXPOSURE_RADII_KM`.
+
+**Results (headline window unless stated).**
+
+- Units: 40,254 station-fuel units, 33,573 adopted by 31 October, 39,080
+  by 30 November. **Corrected on 6 December, after the Gate D report**:
+  this line first said that no unit is dropped for a missing covariate;
+  that was wrong. The units without a region and those without a complete
+  set of the model's covariates are left out of all three models, as in
+  the second version (W0 facts, section 7); under half a per cent of the
+  units. The counts by window are generated in
+  `revision/v3/facts/w5_cox_ph_tables.md`, section 1.
+- Cox, all stations: the gap to the cutoff before the cap −0.437 per
+  10 c/l (0.031); the distance to the nearest other station −0.101 per
+  km (0.010); the stations of the operator +0.006 per 10 (0.001); the
+  motorway indicator +0.195 (0.170). Discrete-time hazard: −0.715 (0.046)
+  and −0.109 (0.010). Price level: −0.086 (0.017) and −0.032 (0.003).
+- Brand groups in the price-level model, against Eni: Q8 −0.015, Api-Ip
+  −0.107, Tamoil −0.158, Esso −0.167, the other brands −0.235, the white
+  pumps −0.393.
+- Exposure (stations outside the announcing brands, 3 km, by operator): no
+  effect on the first day; −1.78 c/l (0.28) for petrol and −1.49 (0.31)
+  for diesel on 5 October; −1.66 (0.24) and −1.98 (0.25) on 26 October;
+  the same order at 1 and 5 km, with brand fixed effects, with clustering
+  by brand and in the other samples.
+- Timing (roadside): Eni has 91 per cent of its stations below the cutoff
+  on the first day; Q8 nine in ten by day 7; Tamoil a half within one day
+  and Api-Ip within nine (petrol) or four (diesel); the white pumps a half
+  in 15 days (petrol) and 20 (diesel).
+- Operator proxy: Q8's company-owned stations have adopted at 97 per cent
+  by day 3, its dealers at 43 per cent (92 per cent by day 14). The served
+  minus self-service margin stays between 13.1 and 13.4 c/l.
+
+**Not done.** The histograms by brand, the event study to the window end
+and the pass-through of 28 October with uncertainty; the registry entries
+of the station level; the text of the paper.
+
+**Addendum of 6 December, after the Gate D report (W5).** The author asked
+what the issue with the Cox model is and whether it is present on October
+alone. The proportional-hazards assumption had not been tested on the new
+data when the report was written; the memo cited the rejection found in
+the second version. `revision/v3/w5_ph_check.R` now runs three checks on
+both windows (tables in `revision/v3/facts/w5_cox_ph_tables.md`; nothing
+is in the paper):
+
+1. The units each window holds and the few the models leave out, with
+   their events (the correction above).
+2. The test of the proportional-hazards assumption of the Cox model
+   (`cox.zph`): rejected on the October window alone, for every sample,
+   and on the extended window. Among the stations outside the announcing
+   brands two covariates pass on October: the distance to the nearest
+   competitor and the population of the cell.
+3. The discrete-time hazard in which every covariate has one coefficient
+   per period (weekly to 31 October, two halves of November). The gap to
+   the cutoff before the cap and the distance to the nearest competitor
+   delay adoption in every period of both windows; the gap's effect fades
+   late in October among the stations outside the announcing brands and is
+   roughly halved in November; the motorway indicator changes sign (motorway
+   stations adopt faster in the first week, more slowly afterwards), so its
+   single coefficient is not a "no difference".
+
+Consequences. (a) The memo's section 7, point 2 is corrected: the
+recommendation for the main text is now the discrete-time hazard with one
+coefficient per period, the same model with one coefficient per covariate
+beside it, the Cox model and the price-level regression in the appendix;
+the choice stays with the author. (b) A model with one coefficient per
+covariate, Cox or discrete-time, is an average over periods whose effects
+differ; this is to be said in the paper wherever such a coefficient is
+quoted. (c) The units the models leave out are to be stated in the paper
+from the generated table.
+
+## D15 — Gate D: the outline and the eight decisions (6 Dec 2026, author)
+
+Answer given at Gate D, after the author's questions of 6 December on the
+Cox model, the dating and the comparison with past falls (W5 memo,
+addendum). The author's words:
+
+> OK, now I understand. My decisions:
+> 1. OK for the outline
+> 2. Cox, discrete time-hazard, and price-level models should exclude
+> motorway stations. Those follow completely different competitive
+> dynamics, and should not be in this analysis. What you showed me about
+> the Cox model with one variable per period in October is highly
+> meaningful (both as one coefficient and one coefficient per period). I
+> would include this in the main text, with two specifications: a) one
+> single coefficient per covariate for the extended window; b) one
+> coefficient for october and another one for november for each
+> covariate. If we can show that certain variables had an impact in
+> October, but no longer in November is a very interesting result.
+> 3. Ok for the way to present November. However remember to also present
+> all results also for Ocotber only
+> 4. OK for A1 as primary, but also present A2 as validation
+> 5. Also add Tamoil
+> 6. keep the rule, use 2.261 for the diesel. In the appendix you can
+> present the alternative results when using 2.25 (I expect no big
+> difference)
+> 7. Dedicate just a sentence or a footnote to the cartel decision, it's
+> not a focus
+> 8. Put one paragraph in the paper, and possibly also a graph that shows
+> that the fall of prices in Italy in November was less strong than
+> comparable countries. While it is hard to prove anything, it is an hint
+> that the cap compressed the prices in October, therefore there was less
+> room to fall in November.
+>
+> Please take note of my decision, commit the work, and move ahead with
+> the next phanse
+
+**Decisions.**
+
+1. The outline of W5 section 6 is signed.
+2. The three station-level models (Cox, discrete-time hazard, linear
+   probability model) are estimated on roadside stations only. The main
+   text carries the model with one coefficient per covariate and the
+   model with one coefficient per period, in two specifications:
+   (a) one coefficient per covariate over the extended window;
+   (b) one coefficient for October and one for November for every
+   covariate.
+3. November is presented as computed, with the statement that the ceiling
+   stopped binding (W2, section 7, option a). Every result is presented
+   for October only as well as for the extended window.
+4. A1 is the primary dating; A2 is presented as a validation.
+5. The announcing brands are Eni, Q8, Api-Ip and Tamoil.
+6. The rule of D4 stays (2.261). The appendix presents the results with
+   2.25.
+7. The competition authority's cartel decision gets a sentence or a
+   footnote.
+8. One paragraph and a figure in the paper on the slower fall of Italian
+   prices in November.
+
+**Implementation notes (the agent's readings, written before the
+estimates; each is put to the author at Gate E).**
+
+- Point 2, the model. The table shown to the author is the discrete-time
+  hazard with one coefficient per period (W5 memo, addendum, table 3);
+  the author's message calls it "the Cox model with one variable per
+  period". The main-text model is therefore the discrete-time hazard, with
+  day and region fixed effects. The Cox model and the price-level
+  regression go to the appendix, on the same sample and windows.
+- Point 2, specification (b). The extended window is cut at the end of
+  October: 28 September to 31 October, and 1 to 30 November. Every
+  covariate has one coefficient in each; the day fixed effects stay; for
+  every covariate the difference of its two coefficients is tested (Wald
+  test on the clustered standard errors). "No longer an impact in
+  November" is read off the November coefficient with its standard error
+  and the result of that test; no threshold is fixed beforehand.
+- Point 2, the sample. A station is roadside or motorway by the type of
+  its latest registry snapshot. The motorway indicator leaves the
+  covariates. The exposure regressions were not named in the decision:
+  they are estimated on roadside stations and on every station, and the
+  draft uses the roadside version, since the author's reason (different
+  competitive dynamics) holds for them too.
+- Point 3. "October only" is the headline window estimated on that window
+  alone (units at risk and events stop on 31 October), as in W5; the
+  extended window is estimated on its own data.
+- Point 5. `ANNOUNCING_BRANDS` gains Tamoil; the exposure of a station,
+  the sample of the stations outside the announcing brands and the
+  regressions by brand group are computed again.
+- Point 6. Alternative ceiling: from 23 October, the day the 2.25 level
+  was communicated, the diesel ceiling is 2.250 on every day on which the
+  rule of D4 gives 2.261; the other steps of D4 stay (2.200 to 5 October,
+  2.261 from 6 to 22 October, 2.212 on the days of the excise cuts). It
+  is built on a separate results folder (`FUEL_DIESEL_ALT=1`) for the
+  station-level models and the exposure regressions, the only results
+  the ceiling enters. The counterfactual and the inflation contribution
+  do not use the ceiling and are not recomputed.
+- Point 7. One sentence in the institutional section, citing the
+  authority's decision of 25 September 2025, and that it issued no act on
+  the cap.
+- Point 8. The figure shows the change of the net price from the Monday
+  before the fall, Italy against the donors, for November 2026 and for
+  the comparable falls since 2010. The author's reading (the cap pressed
+  prices down in October, so there was less room to fall) is presented as
+  an interpretation, with the limits stated in W2, section 7.
+- Point 4. The validation under A2 reports the same quantities as the
+  main text (the gaps, the range, the October and November contributions)
+  in one table of the appendix and in a line of the main text.

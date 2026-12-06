@@ -145,13 +145,19 @@ def test_registry_renders_as_valid_macros() -> None:
     for name, value in definitions:
         assert value == nums[name[0].lower() + name[1:]].value
         assert not re.search(r"[\d]", name)
-    # wins and losses add up to the scored cells
-    assert int(nums["backtestWins"].value) + int(nums["backtestLosses"].value) == int(nums["backtestCells"].value)
-    assert float(nums["dayZeroShareMin"].value) <= min(float(nums["dayZeroSharePetrolPct"].value),
-                                                        float(nums["dayZeroShareDieselPct"].value))
-    # the specification range contains the baseline
-    assert float(nums["gapRangePetrolLo"].value) <= float(nums["gapMeanPetrol"].value) <= float(nums["gapRangePetrolHi"].value)
-    assert float(nums["gapRangeDieselLo"].value) <= float(nums["gapMeanDiesel"].value) <= float(nums["gapRangeDieselHi"].value)
+    # the per-fuel contributions add up to the one of the two together (2 decimals each)
+    assert abs(float(nums["cpiEffectPetrol"].value) + float(nums["cpiEffectDiesel"].value)
+               - float(nums["cpiEffect"].value)) < 0.011
+    # the range of each panel contains the point estimate quoted for it
+    for stem, point in (("gapRange", "gapMean"), ("gapSelectedRange", "gapSelected")):
+        for tag in ("Petrol", "Diesel"):
+            assert float(nums[f"{stem}{tag}Lo"].value) <= float(nums[f"{point}{tag}"].value) <= float(nums[f"{stem}{tag}Hi"].value)
+    assert float(nums["cpiRangeLo"].value) <= float(nums["cpiEffect"].value) <= float(nums["cpiRangeHi"].value)
+    assert float(nums["cpiSelectedRangeLo"].value) <= float(nums["cpiEffectSelected"].value) <= float(nums["cpiSelectedRangeHi"].value)
+    # the no-cap price is above the actual one by the gap, and the placebos counted include Italy
+    assert abs(float(nums["nocapPricePetrol"].value) - float(nums["actPricePetrol"].value)
+               - float(nums["gapMeanPetrol"].value) / 100) < 0.06
+    assert nums["placeboDates"].value == "22"
 
 
 def test_gate_helpers() -> None:

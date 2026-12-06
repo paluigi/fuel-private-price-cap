@@ -1,6 +1,10 @@
 # Inflation contribution of the cap: October 2026 month on month with the
 # price-updated weights, the annual rate, the band variant, and the range
 # over the cells of D13. The official monthly rates are the validation.
+# November 2026: the month-on-month effect and the cumulative effect on
+# the price level since September, on registry prices (no official index
+# of the fuels for November); the cells are those fitted on the extended
+# window (implementation note 11 of revision/decision_log.md).
 #
 # Reference days are the 1st, the 11th and the 21st of a month; a month's
 # price is the mean of its three reference-day prices (every price,
@@ -10,13 +14,18 @@
 # gap is a price below the no-cap path.
 #
 # Weights: the 2026 HICP weights of the items petrol (CP07222) and diesel
-# (CP07221), moved from December 2025 to the month before October with the
-# official indices, w = w2026 x (I_Sep / I_Dec) / (T_Sep / T_Dec), where I
-# is the item's index and T the all-items index (Eurostat `prc_hicp_mir`,
+# (CP07221), moved from December 2025 to the reference month with the
+# official indices, w = w2026 x (I_m / I_Dec) / (T_m / T_Dec), where I is
+# the item's index and T the all-items index (Eurostat `prc_hicp_minr`,
 # index 2025 = 100, and `prc_hicp_iw`; data/external/eurostat_hicp_*.csv).
-# A contribution is a weight times a rate, in points of the all-items
-# rate. `effect` is the actual contribution minus the no-cap one: it is
-# negative when the cap lowered the rate.
+# October's weights are moved to September; November's to October, the
+# last month published for the fuels. A contribution is a weight times a
+# rate, in points of the all-items rate. `effect` is the actual
+# contribution minus the no-cap one: it is negative when the cap lowered
+# the rate.
+#
+# Variants: both panels (selected countries, all countries), both
+# estimators and both datings, and the band variant of DiD on both panels.
 #
 # Inputs (results folder): tables/fuel_daily_prices.csv,
 #          tables/fuel_daily_band.csv, tables/cf_daily.csv, tables/cf_grid.csv
@@ -25,6 +34,9 @@
 #                           tables/inflation_summary.csv   the variants
 #                           tables/inflation_range.csv     every cell of the grid
 #                           tables/inflation_validation.csv registry and official
+#                           tables/inflation_all_items.csv  the all-items rates
+#                           tables/inflation_november.csv   the variants in November
+#                           tables/inflation_range_november.csv  every cell, extended window
 #                           inflation_tables.txt
 #
 # Usage (cwd: adoption/):   Rscript R/inflation_tables.R
@@ -44,17 +56,9 @@ REFERENCE <- c(1, 11, 21)
 DEC <- as.Date("2025-12-01")
 SEP <- as.Date("2026-09-01")
 OCT <- as.Date("2026-10-01")
-# the cells shown as variants (P1, headline window) and the band variant
-VARIANTS <- list(
-  list(label = "DiD, selected countries", panel = "selected", estimator = "E1", dating = "A1",
-       donors = "P", series = "all"),
-  list(label = "Synthetic DiD, selected countries", panel = "selected", estimator = "E2",
-       dating = "A1", donors = "P", series = "all"),
-  list(label = "DiD, all countries", panel = "all", estimator = "E1", dating = "A1",
-       donors = "ALL", series = "all")
-)
-BAND <- list(label = "DiD, selected countries, band variant", panel = "selected",
-             estimator = "E1", dating = "A1", donors = "P", series = "band")
+NOV <- as.Date("2026-11-01")
+LAST <- as.Date("2026-11-30")
+PANEL_LABEL <- c(selected = "selected countries", all = "all countries")
 
 out_dir <- Sys.getenv("FUEL_OUTPUT", "output")
 tables <- file.path(out_dir, "tables")
@@ -113,26 +117,66 @@ official_or_na <- function(hicp, code, unit, month) {
 }
 
 #' The 2026 weights of the two fuels (share of the basket), in December
-#' and moved to October with the official indices
-#' @return a tibble: fuel, weight_dec, weight_oct
-read_weights <- function(hicp) {
+#' and moved to a reference month with the official indices of that month
+#' @param month the reference month
+#' @param name the column of the moved weight
+#' @return a tibble: fuel, weight_dec, `<name>`
+moved_weights <- function(hicp, month, name) {
   read.csv(file.path(external, "eurostat_hicp_weights_2026.csv")) |>
     filter(code %in% CODE) |>
     mutate(fuel = unname(names(CODE)[match(code, CODE)]), weight_dec = weight_permille / 1000) |>
     rowwise() |>
-    mutate(weight_oct = weight_dec * (official(hicp, code, "I25", SEP) / official(hicp, code, "I25", DEC)) /
-             (official(hicp, "TOTAL", "I25", SEP) / official(hicp, "TOTAL", "I25", DEC))) |>
+    mutate("{name}" := weight_dec *
+             (official(hicp, code, "I25", month) / official(hicp, code, "I25", DEC)) /
+             (official(hicp, "TOTAL", "I25", month) / official(hicp, "TOTAL", "I25", DEC))) |>
     ungroup() |>
-    select(fuel, weight_dec, weight_oct)
+    select(fuel, weight_dec, all_of(name))
 }
 
-#' The gaps of a cell on every day of the headline window
-#' @param cell a list: panel, estimator, dating, donors, series (P1 and
-#'   the headline window are implied)
-cell_gaps <- function(cell, cf_daily) {
+#' The weights moved to October, the reference month of the headline
+#' window (w2026 x (I_Sep / I_Dec) / (T_Sep / T_Dec))
+read_weights <- function(hicp) moved_weights(hicp, SEP, "weight_oct")
+
+#' The weights moved to November: the official indices of October are the
+#' last published for the fuels (w2026 x (I_Oct / I_Dec) / (T_Oct / T_Dec))
+read_weights_november <- function(hicp) moved_weights(hicp, OCT, "weight_nov")
+
+#' The cells shown as variants, all on P1 and the headline window: both
+#' panels, both estimators and both datings, and the band variant of DiD
+#' on both panels; each with its label
+#' @return a list of cells: label, panel, estimator, dating, donors, series
+variant_cells <- function() {
+  cells <- bind_rows(
+    tidyr::expand_grid(panel = names(PANEL_LABEL), estimator = c("E1", "E2"),
+                       dating = c("A1", "A2")) |>
+      mutate(series = "all"),
+    tidyr::expand_grid(panel = names(PANEL_LABEL), estimator = "E1", dating = "A1") |>
+      mutate(series = "band")
+  ) |>
+    mutate(donors = if_else(.data$panel == "selected", "P", "ALL"))
+  cells$label <- pmap_chr(
+    cells |> select(panel, estimator, dating, series),
+    function(panel, estimator, dating, series) {
+      paste(c(
+        if (estimator == "E1") "DiD" else "Synthetic DiD",
+        PANEL_LABEL[[panel]],
+        if (dating == "A2") "Monday dating",
+        if (series == "band") "band variant"
+      ), collapse = ", ")
+    }
+  )
+  # one list per cell, named by its columns
+  transpose(cells)
+}
+
+#' The gaps of a cell on every day of a window
+#' @param cell a list: panel, estimator, dating, donors, series (P1 is
+#'   implied)
+#' @param window headline or extended
+cell_gaps <- function(cell, cf_daily, window = "headline") {
   cf_daily |>
     filter(panel == cell$panel, estimator == cell$estimator, pre == "P1", dating == cell$dating,
-           donors == cell$donors, series == cell$series, window == "headline", !sparsified) |>
+           donors == cell$donors, series == cell$series, window == .env$window, !sparsified) |>
     select(date, fuel, gap)
 }
 
@@ -186,15 +230,62 @@ inflation_variant <- function(label, gaps, ref, weights, hicp) {
   )
 }
 
-#' The reference days of September and October: price in force, number of
-#' prices, no-cap price and gap, for a variant
-inflation_days <- function(label, prices, gaps) {
+#' The reference days of a period: price in force, number of prices,
+#' no-cap price and gap, for a variant
+#' @param to the last day of the period
+inflation_days <- function(label, prices, gaps, to = as.Date("2026-10-31")) {
   prices |>
-    filter(on_reference_day(date), date >= SEP, date <= as.Date("2026-10-31")) |>
+    filter(on_reference_day(date), date >= SEP, date <= .env$to) |>
     inner_join(gaps, by = c("date", "fuel")) |>
     mutate(variant = label, nocap_gross = gross - gap / 100) |>
     select(variant, date, fuel, n, gross, nocap_gross, gap) |>
     arrange(variant, date, fuel)
+}
+
+#' One variant in November: the change of October to November with and
+#' without the cap, its contribution to the all-items rate and the
+#' cumulative effect on the price level since September (implementation
+#' note 11)
+#' @param gaps gaps of the cell fitted on the extended window, on the
+#'   November reference days (cents per litre)
+#' @param ref reference-day prices of the series the gaps belong to
+#' @param weights_nov output of `read_weights_november()`
+#' @return a tibble: one row per fuel and the row of the two together
+inflation_november <- function(label, gaps, ref, weights_nov) {
+  price_of <- function(fuel, month) ref$price[ref$fuel == fuel & ref$month == month]
+  rows <- map_dfr(FUELS, function(fuel) {
+    sep <- price_of(fuel, SEP)
+    oct <- price_of(fuel, OCT)
+    nov <- price_of(fuel, NOV)
+    in_november <- format(gaps$date, "%Y-%m") == format(NOV, "%Y-%m")
+    gap <- mean(gaps$gap[gaps$fuel == fuel & on_reference_day(gaps$date) & in_november]) / 100
+    w <- weights_nov$weight_nov[weights_nov$fuel == fuel]
+    mom_a <- nov / oct - 1
+    mom_c <- (nov - gap) / oct - 1
+    cum_a <- nov / sep - 1
+    cum_c <- (nov - gap) / sep - 1
+    tibble(
+      variant = label, fuel = fuel,
+      oct_price = oct, nov_price = nov, nov_nocap_price = nov - gap, gap_cpl = gap * 100,
+      weight_nov = w,
+      mom_actual = mom_a * 100, mom_nocap = mom_c * 100,
+      effect = w * (mom_a - mom_c) * 100,
+      cumulative_actual = cum_a * 100, cumulative_nocap = cum_c * 100,
+      effect_cumulative = w * (cum_a - cum_c) * 100
+    )
+  })
+  bind_rows(
+    rows,
+    rows |>
+      summarise(
+        variant = label, fuel = "petrol and diesel",
+        oct_price = NA_real_, nov_price = NA_real_, nov_nocap_price = NA_real_,
+        gap_cpl = NA_real_, weight_nov = sum(weight_nov),
+        mom_actual = NA_real_, mom_nocap = NA_real_, effect = sum(effect),
+        cumulative_actual = NA_real_, cumulative_nocap = NA_real_,
+        effect_cumulative = sum(effect_cumulative)
+      )
+  )
 }
 
 # ---------------------------------------------------------------- #
@@ -229,6 +320,39 @@ inflation_range <- function(cf_grid, ref, weights) {
     arrange(fuel, panel, effect)
 }
 
+#' The November effect and the cumulative effect of every cell of the grid
+#' fitted on the extended window, from the gaps of the three November
+#' reference days
+inflation_range_november <- function(cf_grid, ref, weights_nov) {
+  cf_grid |>
+    filter(window == "extended", series == "all", !sparsified) |>
+    mutate(gap_ref = (gap_nov01 + gap_nov11 + gap_nov21) / 3 / 100) |>
+    inner_join(ref |> filter(month == OCT) |> select(fuel, price_oct = price), by = "fuel") |>
+    inner_join(ref |> filter(month == SEP) |> select(fuel, price_sep = price), by = "fuel") |>
+    inner_join(weights_nov, by = "fuel") |>
+    mutate(
+      effect_november = weight_nov * gap_ref / price_oct * 100,
+      effect_cumulative = weight_nov * gap_ref / price_sep * 100
+    ) |>
+    select(-price_oct, -price_sep) |>
+    select(panel, estimator, pre, dating, donors, fuel, gap_ref, effect_november,
+           effect_cumulative) |>
+    arrange(fuel, panel, effect_november)
+}
+
+#' The all-items rate of November with and without the cap (no annual
+#' rate: the fuel items have no official index of November)
+all_items_november <- function(november, hicp) {
+  november |>
+    filter(fuel == "petrol and diesel") |>
+    mutate(
+      rate = "month on month (November)",
+      official = official(hicp, "TOTAL", "RCH_M", NOV),
+      nocap = official - effect
+    ) |>
+    select(variant, rate, official, nocap, effect)
+}
+
 #' The all-items rates with and without the cap
 all_items <- function(summary_, hicp) {
   effect <- summary_$effect[summary_$fuel == "petrol and diesel"]
@@ -254,23 +378,40 @@ main <- function() {
   hicp <- read_hicp()
   weights <- read_weights(hicp)
 
-  summary_ <- map_dfr(VARIANTS, function(cell) {
-    inflation_variant(cell$label, cell_gaps(cell, cf_daily), ref, weights, hicp)
+  band_prices <- read_prices(band = TRUE)
+  band_ref <- reference_prices(band_prices)
+  cells <- variant_cells()
+  summary_ <- map_dfr(cells, function(cell) {
+    ref_x <- if (cell$series == "band") band_ref else ref
+    inflation_variant(cell$label, cell_gaps(cell, cf_daily), ref_x, weights, hicp)
   })
-  summary_ <- bind_rows(
-    summary_,
-    inflation_variant(BAND$label, cell_gaps(BAND, cf_daily),
-                      reference_prices(read_prices(band = TRUE)), weights, hicp)
-  )
-  days <- bind_rows(
-    map_dfr(VARIANTS, ~ inflation_days(.x$label, prices, cell_gaps(.x, cf_daily))),
-    inflation_days(BAND$label, read_prices(band = TRUE), cell_gaps(BAND, cf_daily))
-  )
+  days <- map_dfr(cells, function(cell) {
+    prices_x <- if (cell$series == "band") band_prices else prices
+    inflation_days(cell$label, prices_x, cell_gaps(cell, cf_daily))
+  })
   range_ <- inflation_range(cf_grid, ref, weights)
   validation <- inflation_validation(ref, hicp)
   all_items_ <- map_dfr(unique(summary_$variant), function(v) {
     all_items(filter(summary_, variant == v), hicp)
   })
+
+  # ---- November and the cumulative effect since September
+  weights_nov <- read_weights_november(hicp)
+  november <- map_dfr(cells, function(cell) {
+    ref_x <- if (cell$series == "band") band_ref else ref
+    inflation_november(cell$label, cell_gaps(cell, cf_daily, window = "extended"),
+                       ref_x, weights_nov)
+  })
+  days <- bind_rows(
+    days,
+    map_dfr(cells, function(cell) {
+      prices_x <- if (cell$series == "band") band_prices else prices
+      inflation_days(cell$label, prices_x, cell_gaps(cell, cf_daily, window = "extended"),
+                     to = LAST)
+    }) |> filter(date >= NOV)
+  )
+  range_november <- inflation_range_november(cf_grid, ref, weights_nov)
+  all_items_ <- bind_rows(all_items_, all_items_november(november, hicp))
 
   write_table <- function(x, name) write.csv(x, file.path(tables, name), row.names = FALSE)
   write_table(summary_, "inflation_summary.csv")
@@ -278,11 +419,14 @@ main <- function() {
   write_table(range_, "inflation_range.csv")
   write_table(validation, "inflation_validation.csv")
   write_table(all_items_, "inflation_all_items.csv")
-  report(summary_, days, range_, validation, all_items_, weights)
+  write_table(november, "inflation_november.csv")
+  write_table(range_november, "inflation_range_november.csv")
+  report(summary_, days, range_, validation, all_items_, weights, november, range_november)
 }
 
 #' Print the tables to inflation_tables.txt
-report <- function(summary_, days, range_, validation, all_items_, weights) {
+report <- function(summary_, days, range_, validation, all_items_, weights, november,
+                   range_november) {
   sink(file.path(out_dir, "inflation_tables.txt"))
   on.exit(sink())
   show <- function(x, digits = 4) print(x, digits = digits, width = 250, row.names = FALSE)
@@ -300,6 +444,13 @@ report <- function(summary_, days, range_, validation, all_items_, weights) {
   show(range_)
   cat("\n== registry against the official monthly rates ==\n")
   show(validation)
+  cat("\n== November and the cumulative effect since September (registry prices;",
+      "no official index of the fuels for November) ==\n")
+  cat("\n== weights of November ==\n")
+  show(read_weights_november(read_hicp()))
+  show(november)
+  cat("\n== every cell of the grid, extended window ==\n")
+  show(range_november)
 }
 
 if (sys.nframe() == 0L) main()

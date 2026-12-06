@@ -1,0 +1,29 @@
+"window","variable","units","events","share"
+"headline","units in the file",40400,33680,1
+"headline","without a station group",0,0,0
+"headline","without a region",49,29,0.00121287128712871
+"headline","null covariate",97,78,0.0024009900990099
+"headline","pre_gap_vs_cap",89,78,0.0022029702970297
+"headline","nn_dist_km",0,0,0
+"headline","cap_dist_km_d0",97,78,0.0024009900990099
+"headline","pop_cell",0,0,0
+"headline","n_stations_gestore",0,0,0
+"headline","tipo_impianto",0,0,0
+"headline","brand",0,0,0
+"headline","gap and day-0 distance",89,78,0.0022029702970297
+"headline","gap only",0,0,0
+"headline","day-0 distance only",8,0,0.000198019801980198
+"extended","units in the file",40408,39210,1
+"extended","without a station group",0,0,0
+"extended","without a region",49,37,0.00121263116214611
+"extended","null covariate",105,93,0.00259849534745595
+"extended","pre_gap_vs_cap",97,93,0.00240051474955454
+"extended","nn_dist_km",0,0,0
+"extended","cap_dist_km_d0",105,93,0.00259849534745595
+"extended","pop_cell",0,0,0
+"extended","n_stations_gestore",0,0,0
+"extended","tipo_impianto",0,0,0
+"extended","brand",0,0,0
+"extended","gap and day-0 distance",97,93,0.00240051474955454
+"extended","gap only",0,0,0
+"extended","day-0 distance only",8,0,0.000197980597901406

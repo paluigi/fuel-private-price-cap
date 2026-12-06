@@ -1,0 +1,411 @@
+Inflation contribution of the cap, October 2026. Rates in per cent; contributions and effects in points of the all-items rate.
+
+== weights ==
+# A tibble: 2 × 3
+  fuel   weight_dec weight_oct
+  <chr>       <dbl>      <dbl>
+1 diesel     0.0210     0.0266
+2 petrol     0.0234     0.0273
+
+== variants ==
+# A tibble: 30 × 17
+   variant                                          fuel              sep_price
+   <chr>                                            <chr>                 <dbl>
+ 1 DiD, selected countries                          petrol                 2.15
+ 2 DiD, selected countries                          diesel                 2.28
+ 3 DiD, selected countries                          petrol and diesel     NA   
+ 4 DiD, selected countries, Monday dating           petrol                 2.15
+ 5 DiD, selected countries, Monday dating           diesel                 2.28
+ 6 DiD, selected countries, Monday dating           petrol and diesel     NA   
+ 7 Synthetic DiD, selected countries                petrol                 2.15
+ 8 Synthetic DiD, selected countries                diesel                 2.28
+ 9 Synthetic DiD, selected countries                petrol and diesel     NA   
+10 Synthetic DiD, selected countries, Monday dating petrol                 2.15
+   oct_price gap_cpl weight_oct weight_dec mom_actual mom_nocap official_mom
+       <dbl>   <dbl>      <dbl>      <dbl>      <dbl>     <dbl>        <dbl>
+ 1      2.10   -6.04     0.0273     0.0234      -2.24     0.570         -2.5
+ 2      2.31  -14.1      0.0266     0.0210       1.53     7.72           1.7
+ 3     NA      NA        0.0539     0.0444      NA       NA             -0.2
+ 4      2.10   -8.13     0.0273     0.0234      -2.24     1.54          -2.5
+ 5      2.31  -15.6      0.0266     0.0210       1.53     8.38           1.7
+ 6     NA      NA        0.0539     0.0444      NA       NA             -0.2
+ 7      2.10   -7.08     0.0273     0.0234      -2.24     1.05          -2.5
+ 8      2.31  -13.6      0.0266     0.0210       1.53     7.48           1.7
+ 9     NA      NA        0.0539     0.0444      NA       NA             -0.2
+10      2.10   -9.60     0.0273     0.0234      -2.24     2.23          -2.5
+   contribution_actual contribution_nocap  effect yoy_actual yoy_nocap
+                 <dbl>              <dbl>   <dbl>      <dbl>     <dbl>
+ 1             -0.0613             0.0156 -0.0768       19.4      22.8
+ 2              0.0406             0.205  -0.164        37.7      46.1
+ 3             -0.0206             0.221  -0.241        NA        NA  
+ 4             -0.0613             0.0421 -0.103        19.4      24.0
+ 5              0.0406             0.223  -0.182        37.7      47.0
+ 6             -0.0206             0.265  -0.285        NA        NA  
+ 7             -0.0613             0.0288 -0.0900       19.4      23.4
+ 8              0.0406             0.199  -0.158        37.7      45.8
+ 9             -0.0206             0.228  -0.248        NA        NA  
+10             -0.0613             0.0608 -0.122        19.4      24.9
+   official_yoy effect_yoy
+          <dbl>      <dbl>
+ 1         19.4    -0.0938
+ 2         37.7    -0.223 
+ 3         27.1    -0.317 
+ 4         19.4    -0.126 
+ 5         37.7    -0.247 
+ 6         27.1    -0.373 
+ 7         19.4    -0.110 
+ 8         37.7    -0.214 
+ 9         27.1    -0.324 
+10         19.4    -0.149 
+# ℹ 20 more rows
+
+== all items ==
+# A tibble: 30 × 5
+   variant                                          rate           official
+   <chr>                                            <chr>             <dbl>
+ 1 DiD, selected countries                          month on month      1.2
+ 2 DiD, selected countries                          year on year        5.6
+ 3 DiD, selected countries, Monday dating           month on month      1.2
+ 4 DiD, selected countries, Monday dating           year on year        5.6
+ 5 Synthetic DiD, selected countries                month on month      1.2
+ 6 Synthetic DiD, selected countries                year on year        5.6
+ 7 Synthetic DiD, selected countries, Monday dating month on month      1.2
+ 8 Synthetic DiD, selected countries, Monday dating year on year        5.6
+ 9 DiD, all countries                               month on month      1.2
+10 DiD, all countries                               year on year        5.6
+   nocap effect
+   <dbl>  <dbl>
+ 1  1.44 -0.241
+ 2  5.92 -0.317
+ 3  1.49 -0.285
+ 4  5.97 -0.373
+ 5  1.45 -0.248
+ 6  5.92 -0.324
+ 7  1.53 -0.333
+ 8  6.04 -0.435
+ 9  1.48 -0.279
+10  5.96 -0.364
+# ℹ 20 more rows
+
+== reference days ==
+                                          variant       date   fuel     n gross nocap_gross      gap
+                          DiD, selected countries 2026-10-01 diesel 34088 2.324       2.424  -9.9112
+                          DiD, selected countries 2026-10-01 petrol 34109 2.126       2.176  -4.9893
+                          DiD, selected countries 2026-10-11 diesel 34099 2.305       2.467 -16.1978
+                          DiD, selected countries 2026-10-11 petrol 34119 2.091       2.172  -8.0912
+                          DiD, selected countries 2026-10-21 diesel 34017 2.314       2.476 -16.2056
+                          DiD, selected countries 2026-10-21 petrol 34036 2.080       2.130  -5.0459
+           DiD, selected countries, Monday dating 2026-10-01 diesel 34088 2.324       2.449 -12.4917
+           DiD, selected countries, Monday dating 2026-10-01 petrol 34109 2.126       2.198  -7.1893
+           DiD, selected countries, Monday dating 2026-10-11 diesel 34099 2.305       2.478 -17.3212
+           DiD, selected countries, Monday dating 2026-10-11 petrol 34119 2.091       2.187  -9.6425
+           DiD, selected countries, Monday dating 2026-10-21 diesel 34017 2.314       2.484 -17.0342
+           DiD, selected countries, Monday dating 2026-10-21 petrol 34036 2.080       2.155  -7.5532
+                Synthetic DiD, selected countries 2026-10-01 diesel 34088 2.324       2.418  -9.4071
+                Synthetic DiD, selected countries 2026-10-01 petrol 34109 2.126       2.183  -5.6222
+                Synthetic DiD, selected countries 2026-10-11 diesel 34099 2.305       2.460 -15.4999
+                Synthetic DiD, selected countries 2026-10-11 petrol 34119 2.091       2.180  -8.9232
+                Synthetic DiD, selected countries 2026-10-21 diesel 34017 2.314       2.472 -15.7974
+                Synthetic DiD, selected countries 2026-10-21 petrol 34036 2.080       2.146  -6.6955
+ Synthetic DiD, selected countries, Monday dating 2026-10-01 diesel 34088 2.324       2.475 -15.0547
+ Synthetic DiD, selected countries, Monday dating 2026-10-01 petrol 34109 2.126       2.212  -8.5239
+ Synthetic DiD, selected countries, Monday dating 2026-10-11 diesel 34099 2.305       2.503 -19.7988
+ Synthetic DiD, selected countries, Monday dating 2026-10-11 petrol 34119 2.091       2.198 -10.7527
+ Synthetic DiD, selected countries, Monday dating 2026-10-21 diesel 34017 2.314       2.509 -19.4707
+ Synthetic DiD, selected countries, Monday dating 2026-10-21 petrol 34036 2.080       2.175  -9.5160
+                               DiD, all countries 2026-10-01 diesel 34088 2.324       2.431 -10.6879
+                               DiD, all countries 2026-10-01 petrol 34109 2.126       2.197  -7.0047
+                               DiD, all countries 2026-10-11 diesel 34099 2.305       2.470 -16.4547
+                               DiD, all countries 2026-10-11 petrol 34119 2.091       2.196 -10.4754
+                               DiD, all countries 2026-10-21 diesel 34017 2.314       2.481 -16.7158
+                               DiD, all countries 2026-10-21 petrol 34036 2.080       2.162  -8.2033
+                DiD, all countries, Monday dating 2026-10-01 diesel 34088 2.324       2.459 -13.4264
+                DiD, all countries, Monday dating 2026-10-01 petrol 34109 2.126       2.206  -7.9104
+                DiD, all countries, Monday dating 2026-10-11 diesel 34099 2.305       2.485 -18.0094
+                DiD, all countries, Monday dating 2026-10-11 petrol 34119 2.091       2.205 -11.4207
+                DiD, all countries, Monday dating 2026-10-21 diesel 34017 2.314       2.489 -17.4375
+                DiD, all countries, Monday dating 2026-10-21 petrol 34036 2.080       2.187 -10.7609
+                     Synthetic DiD, all countries 2026-10-01 diesel 34088 2.324       2.425 -10.0315
+                     Synthetic DiD, all countries 2026-10-01 petrol 34109 2.126       2.219  -9.2358
+                     Synthetic DiD, all countries 2026-10-11 diesel 34099 2.305       2.458 -15.2745
+                     Synthetic DiD, all countries 2026-10-11 petrol 34119 2.091       2.216 -12.5126
+                     Synthetic DiD, all countries 2026-10-21 diesel 34017 2.314       2.470 -15.5751
+                     Synthetic DiD, all countries 2026-10-21 petrol 34036 2.080       2.192 -11.2716
+      Synthetic DiD, all countries, Monday dating 2026-10-01 diesel 34088 2.324       2.465 -14.0753
+      Synthetic DiD, all countries, Monday dating 2026-10-01 petrol 34109 2.126       2.225  -9.8370
+      Synthetic DiD, all countries, Monday dating 2026-10-11 diesel 34099 2.305       2.490 -18.4916
+      Synthetic DiD, all countries, Monday dating 2026-10-11 petrol 34119 2.091       2.224 -13.3397
+      Synthetic DiD, all countries, Monday dating 2026-10-21 diesel 34017 2.314       2.493 -17.9197
+      Synthetic DiD, all countries, Monday dating 2026-10-21 petrol 34036 2.080       2.215 -13.5812
+            DiD, selected countries, band variant 2026-10-01 diesel 33987 2.326       2.424  -9.8257
+            DiD, selected countries, band variant 2026-10-01 petrol 34088 2.126       2.176  -4.9973
+            DiD, selected countries, band variant 2026-10-11 diesel 34006 2.307       2.468 -16.1220
+            DiD, selected countries, band variant 2026-10-11 petrol 34087 2.090       2.172  -8.1224
+            DiD, selected countries, band variant 2026-10-21 diesel 33923 2.316       2.477 -16.1239
+            DiD, selected countries, band variant 2026-10-21 petrol 34001 2.079       2.130  -5.0724
+                 DiD, all countries, band variant 2026-10-01 diesel 33987 2.326       2.432 -10.6024
+                 DiD, all countries, band variant 2026-10-01 petrol 34088 2.126       2.196  -7.0126
+                 DiD, all countries, band variant 2026-10-11 diesel 34006 2.307       2.470 -16.3789
+                 DiD, all countries, band variant 2026-10-11 petrol 34087 2.090       2.195 -10.5065
+                 DiD, all countries, band variant 2026-10-21 diesel 33923 2.316       2.482 -16.6342
+                 DiD, all countries, band variant 2026-10-21 petrol 34001 2.079       2.161  -8.2298
+                          DiD, selected countries 2026-11-01 diesel 34016 2.296       2.403 -10.6425
+                          DiD, selected countries 2026-11-01 petrol 34037 2.065       2.043   2.2197
+                          DiD, selected countries 2026-11-11 diesel 33931 2.275       2.355  -7.9865
+                          DiD, selected countries 2026-11-11 petrol 33956 2.040       1.971   6.8808
+                          DiD, selected countries 2026-11-21 diesel 33840 2.252       2.259  -0.6774
+                          DiD, selected countries 2026-11-21 petrol 33893 1.997       1.883  11.4074
+           DiD, selected countries, Monday dating 2026-11-01 diesel 34016 2.296       2.434 -13.8099
+           DiD, selected countries, Monday dating 2026-11-01 petrol 34037 2.065       2.089  -2.4143
+           DiD, selected countries, Monday dating 2026-11-11 diesel 33931 2.275       2.381 -10.5920
+           DiD, selected countries, Monday dating 2026-11-11 petrol 33956 2.040       1.995   4.4043
+           DiD, selected countries, Monday dating 2026-11-21 diesel 33840 2.252       2.304  -5.2242
+           DiD, selected countries, Monday dating 2026-11-21 petrol 33893 1.997       1.918   7.9470
+                Synthetic DiD, selected countries 2026-11-01 diesel 34016 2.296       2.422 -12.5621
+                Synthetic DiD, selected countries 2026-11-01 petrol 34037 2.065       2.054   1.0309
+                Synthetic DiD, selected countries 2026-11-11 diesel 33931 2.275       2.376 -10.0494
+                Synthetic DiD, selected countries 2026-11-11 petrol 33956 2.040       1.983   5.6192
+                Synthetic DiD, selected countries 2026-11-21 diesel 33840 2.252       2.279  -2.7391
+                Synthetic DiD, selected countries 2026-11-21 petrol 33893 1.997       1.894  10.3548
+ Synthetic DiD, selected countries, Monday dating 2026-11-01 diesel 34016 2.296       2.468 -17.2234
+ Synthetic DiD, selected countries, Monday dating 2026-11-01 petrol 34037 2.065       2.105  -4.0085
+ Synthetic DiD, selected countries, Monday dating 2026-11-11 diesel 33931 2.275       2.419 -14.3687
+ Synthetic DiD, selected countries, Monday dating 2026-11-11 petrol 33956 2.040       2.015   2.4451
+ Synthetic DiD, selected countries, Monday dating 2026-11-21 diesel 33840 2.252       2.341  -8.8930
+ Synthetic DiD, selected countries, Monday dating 2026-11-21 petrol 33893 1.997       1.935   6.1962
+                               DiD, all countries 2026-11-01 diesel 34016 2.296       2.424 -12.7450
+                               DiD, all countries 2026-11-01 petrol 34037 2.065       2.097  -3.2499
+                               DiD, all countries 2026-11-11 diesel 33931 2.275       2.368  -9.2573
+                               DiD, all countries 2026-11-11 petrol 33956 2.040       2.022   1.7467
+                               DiD, all countries 2026-11-21 diesel 33840 2.252       2.294  -4.1818
+                               DiD, all countries 2026-11-21 petrol 33893 1.997       1.949   4.7982
+                DiD, all countries, Monday dating 2026-11-01 diesel 34016 2.296       2.452 -15.6176
+                DiD, all countries, Monday dating 2026-11-01 petrol 34037 2.065       2.133  -6.7917
+                DiD, all countries, Monday dating 2026-11-11 diesel 33931 2.275       2.405 -12.9312
+                DiD, all countries, Monday dating 2026-11-11 petrol 33956 2.040       2.057  -1.7336
+                DiD, all countries, Monday dating 2026-11-21 diesel 33840 2.252       2.337  -8.4972
+                DiD, all countries, Monday dating 2026-11-21 petrol 33893 1.997       1.982   1.5469
+                     Synthetic DiD, all countries 2026-11-01 diesel 34016 2.296       2.421 -12.4946
+                     Synthetic DiD, all countries 2026-11-01 petrol 34037 2.065       2.133  -6.8631
+                     Synthetic DiD, all countries 2026-11-11 diesel 33931 2.275       2.370  -9.4768
+                     Synthetic DiD, all countries 2026-11-11 petrol 33956 2.040       2.061  -2.1457
+                     Synthetic DiD, all countries 2026-11-21 diesel 33840 2.252       2.301  -4.9242
+                     Synthetic DiD, all countries 2026-11-21 petrol 33893 1.997       1.986   1.1015
+      Synthetic DiD, all countries, Monday dating 2026-11-01 diesel 34016 2.296       2.458 -16.1712
+      Synthetic DiD, all countries, Monday dating 2026-11-01 petrol 34037 2.065       2.156  -9.1388
+      Synthetic DiD, all countries, Monday dating 2026-11-11 diesel 33931 2.275       2.413 -13.7296
+      Synthetic DiD, all countries, Monday dating 2026-11-11 petrol 33956 2.040       2.087  -4.7233
+      Synthetic DiD, all countries, Monday dating 2026-11-21 diesel 33840 2.252       2.345  -9.2945
+      Synthetic DiD, all countries, Monday dating 2026-11-21 petrol 33893 1.997       2.008  -1.1177
+            DiD, selected countries, band variant 2026-11-01 diesel 33931 2.298       2.403 -10.5817
+            DiD, selected countries, band variant 2026-11-01 petrol 34000 2.064       2.042   2.1929
+            DiD, selected countries, band variant 2026-11-11 diesel 33854 2.276       2.356  -7.9515
+            DiD, selected countries, band variant 2026-11-11 petrol 33920 2.039       1.971   6.8465
+            DiD, selected countries, band variant 2026-11-21 diesel 33765 2.253       2.259  -0.6581
+            DiD, selected countries, band variant 2026-11-21 petrol 33848 1.996       1.883  11.3466
+                 DiD, all countries, band variant 2026-11-01 diesel 33931 2.298       2.424 -12.6843
+                 DiD, all countries, band variant 2026-11-01 petrol 34000 2.064       2.097  -3.2767
+                 DiD, all countries, band variant 2026-11-11 diesel 33854 2.276       2.368  -9.2223
+                 DiD, all countries, band variant 2026-11-11 petrol 33920 2.039       2.022   1.7124
+                 DiD, all countries, band variant 2026-11-21 diesel 33765 2.253       2.294  -4.1624
+                 DiD, all countries, band variant 2026-11-21 petrol 33848 1.996       1.949   4.7374
+
+== every cell of the grid ==
+    panel estimator pre dating donors   fuel  gap_ref   effect
+      all        E2  P2     A2    ALL diesel -0.17082 -0.19607
+      all        E2  P1     A2    ALL diesel -0.16829 -0.19316
+      all        E2  P3     A2    ALL diesel -0.16680 -0.19145
+      all        E1  P3     A2    ALL diesel -0.16406 -0.18831
+      all        E1  P1     A2    ALL diesel -0.16291 -0.18699
+      all        E1  P2     A2    ALL diesel -0.15019 -0.17239
+      all        E1  P1     A1    ALL diesel -0.14619 -0.16780
+      all        E2  P2     A1    ALL diesel -0.14312 -0.16428
+      all        E1  P3     A1    ALL diesel -0.14064 -0.16142
+      all        E2  P1     A1    ALL diesel -0.13627 -0.15641
+      all        E2  P3     A1    ALL diesel -0.13621 -0.15634
+      all        E1  P2     A1    ALL diesel -0.13216 -0.15170
+ selected        E2  P2     A1   P+IE diesel -0.20775 -0.23845
+ selected        E2  P2     A2   P+IE diesel -0.20743 -0.23809
+ selected        E2  P3     A2   P+IE diesel -0.20665 -0.23719
+ selected        E2  P1     A2   P+IE diesel -0.20654 -0.23707
+ selected        E2  P3     A1   P+IE diesel -0.20420 -0.23439
+ selected        E2  P1     A1   P+IE diesel -0.20401 -0.23417
+ selected        E2  P2     A2      P diesel -0.18192 -0.20881
+ selected        E2  P1     A2      P diesel -0.18108 -0.20785
+ selected        E2  P3     A2      P diesel -0.18108 -0.20785
+ selected        E1  P1     A2   P+IE diesel -0.17248 -0.19797
+ selected        E1  P3     A2   P+IE diesel -0.17043 -0.19562
+ selected        E1  P2     A2   P+IE diesel -0.16031 -0.18401
+ selected        E1  P1     A1   P+IE diesel -0.15631 -0.17942
+ selected        E1  P1     A2      P diesel -0.15616 -0.17924
+ selected        E1  P3     A2      P diesel -0.15252 -0.17507
+ selected        E1  P3     A1   P+IE diesel -0.14815 -0.17005
+ selected        E1  P2     A1   P+IE diesel -0.14229 -0.16332
+ selected        E1  P2     A2      P diesel -0.14197 -0.16295
+ selected        E1  P1     A1      P diesel -0.14105 -0.16190
+ selected        E1  P1     A1      W diesel -0.14085 -0.16167
+ selected        E2  P2     A1      P diesel -0.13760 -0.15794
+ selected        E2  P1     A1      P diesel -0.13568 -0.15574
+ selected        E2  P1     A1      W diesel -0.13538 -0.15540
+ selected        E2  P3     A1      P diesel -0.13506 -0.15502
+ selected        E1  P3     A1      P diesel -0.13118 -0.15057
+ selected        E1  P2     A1      P diesel -0.12323 -0.14145
+      all        E2  P2     A2    ALL petrol -0.12734 -0.16559
+      all        E2  P1     A2    ALL petrol -0.12253 -0.15934
+      all        E2  P3     A2    ALL petrol -0.12170 -0.15826
+      all        E2  P2     A1    ALL petrol -0.11395 -0.14818
+      all        E2  P1     A1    ALL petrol -0.11007 -0.14313
+      all        E2  P3     A1    ALL petrol -0.10584 -0.13764
+      all        E1  P3     A2    ALL petrol -0.10108 -0.13145
+      all        E1  P1     A2    ALL petrol -0.10031 -0.13044
+      all        E1  P2     A2    ALL petrol -0.09162 -0.11914
+      all        E1  P1     A1    ALL petrol -0.08561 -0.11133
+      all        E1  P3     A1    ALL petrol -0.07932 -0.10315
+      all        E1  P2     A1    ALL petrol -0.07620 -0.09909
+ selected        E2  P2     A2   P+IE petrol -0.10764 -0.13998
+ selected        E2  P1     A2   P+IE petrol -0.10693 -0.13906
+ selected        E2  P3     A2   P+IE petrol -0.10678 -0.13886
+ selected        E2  P1     A1      W petrol -0.10486 -0.13637
+ selected        E2  P2     A1   P+IE petrol -0.09694 -0.12606
+ selected        E2  P3     A2      P petrol -0.09668 -0.12573
+ selected        E2  P1     A2      P petrol -0.09598 -0.12481
+ selected        E2  P2     A2      P petrol -0.09596 -0.12479
+ selected        E2  P1     A1   P+IE petrol -0.09586 -0.12466
+ selected        E1  P1     A2   P+IE petrol -0.08718 -0.11337
+ selected        E2  P3     A1   P+IE petrol -0.08586 -0.11166
+ selected        E1  P3     A2   P+IE petrol -0.08514 -0.11072
+ selected        E1  P1     A2      P petrol -0.08128 -0.10570
+ selected        E1  P2     A2   P+IE petrol -0.07673 -0.09978
+ selected        E1  P1     A1      W petrol -0.07627 -0.09919
+ selected        E1  P3     A2      P petrol -0.07602 -0.09886
+ selected        E2  P2     A1      P petrol -0.07161 -0.09312
+ selected        E2  P1     A1      P petrol -0.07080 -0.09207
+ selected        E2  P3     A1      P petrol -0.07065 -0.09188
+ selected        E1  P1     A1   P+IE petrol -0.06835 -0.08888
+ selected        E1  P2     A2      P petrol -0.06760 -0.08791
+ selected        E1  P1     A1      P petrol -0.06042 -0.07857
+ selected        E1  P3     A1   P+IE petrol -0.05912 -0.07689
+ selected        E1  P2     A1   P+IE petrol -0.05809 -0.07554
+ selected        E1  P2     A1      P petrol -0.04727 -0.06146
+ selected        E1  P3     A1      P petrol -0.04708 -0.06123
+
+== registry against the official monthly rates ==
+# A tibble: 18 × 7
+   month      fuel    days price mom_registry official_mom difference
+   <date>     <chr>  <int> <dbl>        <dbl>        <dbl>      <dbl>
+ 1 2026-02-01 diesel     3  1.75        2.20           2.2    0.00389
+ 2 2026-02-01 petrol     3  1.71        0.123          0.2   -0.0770 
+ 3 2026-03-01 diesel     3  1.97       12.0           11.9    0.130  
+ 4 2026-03-01 petrol     3  1.79        4.71           4.8   -0.0903 
+ 5 2026-04-01 diesel     3  2.16        9.94           9.9    0.0372 
+ 6 2026-04-01 petrol     3  1.82        1.45           1.3    0.153  
+ 7 2026-05-01 diesel     3  2.07       -4.35          -4.4    0.0473 
+ 8 2026-05-01 petrol     3  1.94        6.85           6.9   -0.0482 
+ 9 2026-06-01 diesel     3  2.04       -1.34          -1.4    0.0637 
+10 2026-06-01 petrol     3  1.95        0.460          0.5   -0.0400 
+11 2026-07-01 diesel     3  2.05        0.732          0.7    0.0316 
+12 2026-07-01 petrol     3  1.93       -0.777         -0.8    0.0232 
+13 2026-08-01 diesel     3  2.15        4.89           5.2   -0.309  
+14 2026-08-01 petrol     3  2.05        6.02           6.3   -0.275  
+15 2026-09-01 diesel     3  2.28        5.79           6     -0.213  
+16 2026-09-01 petrol     3  2.15        4.66           4.8   -0.139  
+17 2026-10-01 diesel     3  2.31        1.53           1.7   -0.170  
+18 2026-10-01 petrol     3  2.10       -2.24          -2.5    0.256  
+
+== November and the cumulative effect since September (registry prices; no official index of the fuels for November) ==
+
+== weights of November ==
+# A tibble: 2 × 3
+  fuel   weight_dec weight_nov
+  <chr>       <dbl>      <dbl>
+1 diesel     0.0210     0.0267
+2 petrol     0.0234     0.0263
+# A tibble: 30 × 13
+   variant                                          fuel              oct_price
+   <chr>                                            <chr>                 <dbl>
+ 1 DiD, selected countries                          petrol                 2.10
+ 2 DiD, selected countries                          diesel                 2.31
+ 3 DiD, selected countries                          petrol and diesel     NA   
+ 4 DiD, selected countries, Monday dating           petrol                 2.10
+ 5 DiD, selected countries, Monday dating           diesel                 2.31
+ 6 DiD, selected countries, Monday dating           petrol and diesel     NA   
+ 7 Synthetic DiD, selected countries                petrol                 2.10
+ 8 Synthetic DiD, selected countries                diesel                 2.31
+ 9 Synthetic DiD, selected countries                petrol and diesel     NA   
+10 Synthetic DiD, selected countries, Monday dating petrol                 2.10
+   nov_price nov_nocap_price gap_cpl weight_nov mom_actual mom_nocap  effect
+       <dbl>           <dbl>   <dbl>      <dbl>      <dbl>     <dbl>   <dbl>
+ 1      2.03            1.97    6.84     0.0263      -3.10     -6.36  0.0856
+ 2      2.27            2.34   -6.44     0.0267      -1.73      1.05 -0.0742
+ 3     NA              NA      NA        0.0530      NA        NA     0.0114
+ 4      2.03            2.00    3.31     0.0263      -3.10     -4.68  0.0415
+ 5      2.27            2.37   -9.88     0.0267      -1.73      2.53 -0.114 
+ 6     NA              NA      NA        0.0530      NA        NA    -0.0723
+ 7      2.03            1.98    5.67     0.0263      -3.10     -5.80  0.0710
+ 8      2.27            2.36   -8.45     0.0267      -1.73      1.92 -0.0974
+ 9     NA              NA      NA        0.0530      NA        NA    -0.0264
+10      2.03            2.02    1.54     0.0263      -3.10     -3.84  0.0193
+   cumulative_actual cumulative_nocap effect_cumulative
+               <dbl>            <dbl>             <dbl>
+ 1            -5.28             -8.46           0.0837 
+ 2            -0.230             2.59          -0.0753 
+ 3            NA                NA              0.00839
+ 4            -5.28             -6.82           0.0406 
+ 5            -0.230             4.10          -0.116  
+ 6            NA                NA             -0.0750 
+ 7            -5.28             -7.92           0.0694 
+ 8            -0.230             3.48          -0.0989 
+ 9            NA                NA             -0.0295 
+10            -5.28             -6.00           0.0189 
+# ℹ 20 more rows
+
+== every cell of the grid, extended window ==
+    panel estimator pre dating donors   fuel  gap_ref effect_november effect_cumulative
+      all        E2  P2     A2    ALL diesel -0.13441        -0.15491          -0.15728
+      all        E2  P1     A2    ALL diesel -0.13065        -0.15057          -0.15288
+      all        E2  P3     A2    ALL diesel -0.12935        -0.14907          -0.15135
+      all        E1  P3     A2    ALL diesel -0.12464        -0.14364          -0.14584
+      all        E1  P1     A2    ALL diesel -0.12349        -0.14232          -0.14449
+      all        E1  P2     A2    ALL diesel -0.11077        -0.12766          -0.12961
+      all        E2  P2     A1    ALL diesel -0.09795        -0.11288          -0.11461
+      all        E2  P3     A1    ALL diesel -0.08973        -0.10342          -0.10500
+      all        E2  P1     A1    ALL diesel -0.08965        -0.10332          -0.10490
+      all        E1  P1     A1    ALL diesel -0.08728        -0.10059          -0.10213
+      all        E1  P3     A1    ALL diesel -0.08172        -0.09418          -0.09562
+      all        E1  P2     A1    ALL diesel -0.07325        -0.08442          -0.08571
+ selected        E2  P2     A2      P diesel -0.13739        -0.15834          -0.16076
+ selected        E2  P3     A2      P diesel -0.13536        -0.15599          -0.15838
+ selected        E2  P1     A2      P diesel -0.13495        -0.15553          -0.15791
+ selected        E1  P1     A2      P diesel -0.09875        -0.11381          -0.11555
+ selected        E1  P3     A2      P diesel -0.09512        -0.10962          -0.11130
+ selected        E2  P2     A1      P diesel -0.09137        -0.10531          -0.10692
+ selected        E2  P3     A1      P diesel -0.08648        -0.09966          -0.10119
+ selected        E1  P2     A2      P diesel -0.08457        -0.09746          -0.09895
+ selected        E2  P1     A1      P diesel -0.08450        -0.09739          -0.09888
+ selected        E1  P1     A1      P diesel -0.06435        -0.07417          -0.07530
+ selected        E1  P3     A1      P diesel -0.05449        -0.06280          -0.06376
+ selected        E1  P2     A1      P diesel -0.04654        -0.05364          -0.05446
+      all        E2  P2     A2    ALL petrol -0.05533        -0.06930          -0.06774
+      all        E2  P1     A2    ALL petrol -0.04993        -0.06254          -0.06113
+      all        E2  P3     A2    ALL petrol -0.04540        -0.05687          -0.05559
+      all        E2  P2     A1    ALL petrol -0.02959        -0.03706          -0.03623
+      all        E2  P1     A1    ALL petrol -0.02636        -0.03301          -0.03227
+      all        E1  P3     A2    ALL petrol -0.02403        -0.03010          -0.02942
+      all        E1  P1     A2    ALL petrol -0.02326        -0.02913          -0.02848
+      all        E1  P2     A2    ALL petrol -0.01457        -0.01825          -0.01784
+      all        E2  P3     A1    ALL petrol -0.01053        -0.01319          -0.01289
+      all        E1  P1     A1    ALL petrol  0.01098         0.01376           0.01345
+      all        E1  P3     A1    ALL petrol  0.01727         0.02163           0.02115
+      all        E1  P2     A1    ALL petrol  0.02040         0.02555           0.02497
+ selected        E2  P3     A2      P petrol  0.01309         0.01640           0.01603
+ selected        E2  P2     A2      P petrol  0.01315         0.01647           0.01610
+ selected        E2  P1     A2      P petrol  0.01544         0.01934           0.01891
+ selected        E1  P1     A2      P petrol  0.03312         0.04148           0.04055
+ selected        E1  P3     A2      P petrol  0.03838         0.04807           0.04699
+ selected        E1  P2     A2      P petrol  0.04680         0.05862           0.05730
+ selected        E2  P3     A1      P petrol  0.05596         0.07009           0.06852
+ selected        E2  P2     A1      P petrol  0.05662         0.07091           0.06932
+ selected        E2  P1     A1      P petrol  0.05668         0.07099           0.06940
+ selected        E1  P1     A1      P petrol  0.06836         0.08562           0.08369
+ selected        E1  P2     A1      P petrol  0.08152         0.10209           0.09980
+ selected        E1  P3     A1      P petrol  0.08170         0.10232           0.10003

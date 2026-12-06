@@ -80,7 +80,7 @@ Selected panel. Rows: estimator, pre-period; columns: dating and donor set.
 | Synthetic DiD | 13 Jul–27 Sep (11 weeks) | −13.47 | −20.40 | −18.11 | −20.61 |
 | Synthetic DiD | 24 Aug–27 Sep (5 weeks) | −13.32 | −20.10 | −18.01 | −20.53 |
 
-All-countries panel (18 countries, no screen; robustness, outside the range).
+All-countries panel (19 countries, no screen; robustness, outside the range).
 
 | Estimator | Pre-period | A1 | A2 |
 |---|---|---|---|
@@ -121,8 +121,8 @@ to −20.6).
 |---|---|---|---|
 | Selected countries (five) | DiD | NL −6.35, LU −5.34, BE −5.04, FI −4.48, LT −4.14 | NL −14.89, LU −13.78, BE −13.59, FI −13.57, LT −13.28 |
 | Selected countries (five) | Synthetic DiD | LU −6.28, FI −6.11, BE −5.55, LT −5.55, NL −5.49 | LU −17.87, NL −14.19, BE −13.71, FI −12.19, LT −12.14 |
-| All countries (eighteen) | DiD | from NL −8.46 to ES −7.71 | from MT −15.04 to IE −14.09 |
-| All countries (eighteen) | Synthetic DiD | from MT −10.83 to CY −10.26 | from MT −14.11 to IE −12.95 |
+| All countries (nineteen) | DiD | from NL −8.46 to ES −7.71 | from MT −15.04 to IE −14.09 |
+| All countries (nineteen) | Synthetic DiD | from MT −10.83 to CY −10.26 | from MT −14.11 to IE −12.95 |
 
 **Placebo countries** (each donor treated on 28 September against the
 others; H1 on weekly prices). Selected panel, DiD: petrol +0.17, +2.95,
@@ -307,7 +307,7 @@ H2 here; its gaps are counted positive when Italy is below the path.
 |---|---|---|
 | DiD, main specification | 7.6 / 15.4, range 6.0–9.8 / 13.4–18.0 | 6.14 / 14.03 (primary cell) |
 | Synthetic DiD, main specification | 10.3 / 19.4, range 9.4–11.6 / 13.7–20.7 | 7.18 / 13.46 (primary cell); range of H1 6.3–10.7 / 13.3–20.6 |
-| All 18 countries, all versions | 7.3–12.5 / 12.5–16.2 | H1 7.2–12.8 / 13.2–17.0 |
+| All 19 countries, all versions | 7.3–12.5 / 12.5–16.2 | H1 7.2–12.8 / 13.2–17.0 |
 | Contribution to the October rate | about −0.30 points | −0.241 points (range −0.203 to −0.378) |
 
 Petrol / diesel, c/l. The diesel estimate sits at the bottom of the note's
@@ -417,3 +417,45 @@ Recorded as D14 in `revision/decision_log.md`.
 2. **Dating:** the hierarchy of D13 stands (A1 primary, A2 in the grid);
    the three donors without evidence are checked against the
    methodological notes of the Bulletin's website.
+
+## 13. Amendment of 6 December: the documented conventions
+
+The author asked at Gate C for the three donors without evidence to be
+checked against the Bulletin website. The website publishes a
+methodological note per country with the row "Date of data collection or
+reference period" (`revision/v3/sources/wob_methodology.md`, notes stored
+in `data/external/wob_methods/`). Result:
+
+- Finland, Lithuania and the Netherlands: "Consumer prices on Monday",
+  "Consumer prices on Monday", "Consumer prices effective on Monday".
+- Belgium is documented as "Monday prices". The inference of section 7
+  that Belgium follows A1 is withdrawn: it rested on the co-movement of
+  the Bulletin's value with the series of maximum prices, which says how
+  the average market price follows the maximum, not which day it refers
+  to.
+- Luxembourg is documented as a weekly average of the maximum prices; the
+  data say the Monday's maximum (45 of 45 and 44 of 45 weeks).
+- Of the 19 countries of the all-countries panel, 12 are documented as
+  Monday (Austria, Belgium, Cyprus, Germany, Estonia, Finland, Greece,
+  Croatia, Lithuania, Latvia, the Netherlands, Portugal), two as the
+  previous Friday (France, Slovakia), one as Tuesday to Monday (Spain),
+  three as a weekly average (Ireland, Luxembourg, Slovenia), and Malta
+  does not state a day.
+
+So the primary dating A1 is four days off for 4 of the 5 selected donors
+by documentation and for 12 of the 19 countries of the all-countries
+panel; A2 is exact for them. The recommendation of section 11 to keep A1
+rested on the evidence of Italy and Belgium alone and does not hold. On
+the all-countries panel the primary cell of DiD gives under A2
+−9.85 / −16.21 c/l against −8.10 / −14.61 under A1. The hierarchy of D13
+is unchanged until the author decides (`revision/decision_log.md`, D14.2).
+
+**Results folder from 6 December 2026.** The new design's outputs are in
+`adoption/output/`; the paths `output/rebuild/` above are those of 5
+December. The strata, the band variant and the range are now computed on
+both panels (`R/wob_counterfactual.R`), and the inflation variants cover
+both panels, both datings and the band on each.
+
+**Correction of 6 December (count).** The all-countries panel has 19
+donors, the other euro-area members; several passages above said 18. The
+lists and every computation always had 19 (placebo countries: 19).

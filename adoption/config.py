@@ -77,6 +77,17 @@ FUELS = ("Benzina", "Gasolio")
 VAT = 1.22  # prezzo = (net + excise) * (1 + VAT)
 
 # ---------------------------------------------------------------- #
+# Station level: the definitions every script shares (W5 notes)
+# ---------------------------------------------------------------- #
+WHITE_PUMP = "Pompe Bianche"  # the registry's bandiera of an unbranded station
+INDEPENDENT_MAX_STATIONS = 10  # an operator with fewer stations is an independent
+# the networks at the ceiling in the first week of the cap; the exposure of
+# a station is the local share of their stations
+ANNOUNCING_BRANDS = ("Agip Eni", "Q8", "Api-Ip")
+EXPOSURE_RADII_KM = (3.0, 1.0, 5.0)  # the baseline, then the alternatives
+EXPOSURE_DAY = CAP_DATE - dt.timedelta(days=1)  # the eve of the cap
+
+# ---------------------------------------------------------------- #
 # Compliance ceilings (gross, EUR per litre)
 # ---------------------------------------------------------------- #
 # Announced by Eni on 2026-09-25: 1.99 petrol / 2.19 diesel. The
@@ -219,6 +230,7 @@ INFLATION_DAYS_CSV = OUT_DIR / "tables" / "inflation_days.csv"
 INFLATION_SUMMARY_CSV = OUT_DIR / "tables" / "inflation_summary.csv"
 STATION_STATIC = OUT_DIR / "tables" / "station_covariates.parquet"
 DISTANCES = OUT_DIR / "tables" / "station_day_distances.parquet"
+EXPOSURE = OUT_DIR / "tables" / "station_exposure.parquet"
 ADOPTION_PANEL = OUT_DIR / "tables" / "adoption_panel.parquet"
 SURVIVAL_INPUT = OUT_DIR / "tables" / "survival_input.csv"
 PROV_DISPERSION = OUT_DIR / "tables" / "province_dispersion.csv"

@@ -127,6 +127,61 @@ correction.
   `revision/v3/facts/w0b/d13_product_criterion.md`), so the model is not
   estimated. (2) The dating, above.
 
+## Prices by brand group
+
+- `adoption/build_brand_series.py` aggregates the self-service prices of the
+  effective station-day panel by brand group and station type, by day and
+  by week (`output/tables/brand_day_prices.csv`,
+  `output/tables/brand_week_prices.csv`). The brand group (Eni, Q8, Api-Ip,
+  Tamoil, Esso, the white pumps, every other bandiera together) and the
+  station type (road, motorway) are those of the station's static
+  attributes; a station without them takes those of its latest weekly
+  registry snapshot.
+- A station is **at the ceiling** when its price lies from one cent to just
+  below the cutoff of the day (petrol 2.000; diesel from the excise), and
+  **below the cutoff** when the price is strictly lower than the cutoff
+  (the panel's compliance flag). Both are null before the cap date.
+- `adoption/R/persistence_november.R` prints the weekly table from the
+  week before the cap and the pass-through of every change of the excise
+  in force from 1 July 2026 on (`output/tables/persistence_weekly.csv`,
+  `output/tables/excise_steps.csv`, `output/tables/pass_through_steps.csv`,
+  `output/persistence_november.txt`). The pass-through is the change of a
+  group's mean self-service price since the day before the step, at 0, 1, 3
+  and 7 days, over 1.22 times the change of the excise.
+
+## Station level: exposure and shared definitions
+
+- `adoption/build_exposure.py` reads the station-day panel on the eve of
+  the cap (27 September 2026) and the static attributes
+  (`output/tables/station_covariates.parquet`). The exposure of a station
+  is the share of the other stations with a self-service price of the same
+  fuel within 3 kilometres (1 and 5 in the alternatives) that carry the
+  banner of an announcing brand (`ANNOUNCING_BRANDS` of `config.py`: Agip
+  Eni, Q8, Api-Ip), on the positions of the station layer (the centre of
+  the 1-km cell, EPSG:3035): `output/tables/station_exposure.parquet`.
+- The same script writes the inputs of the exposure regressions
+  (`output/tables/exposure_prices.csv`, `_extended.csv`: one row per
+  station, fuel and day) and the definitions of `config.py` for the R
+  scripts (`output/tables/station_definitions.csv`), with the brand group,
+  the white-pump and independent flags and the station type of every
+  station (`output/tables/station_groups.csv`).
+- `adoption/R/station_models.R` reads the survival input and the
+  person-period file of each window with the station groups.
+
+## The fall of November 2026
+
+- `revision/v3/w2_crash_lag.R` reads the Bulletin's own history
+  (`output/tables/wob_weekly.csv`, from 2005) and compares Italy's change
+  of the net price with the mean change of the 19 donor countries at 4, 5
+  and 8 weeks, for every Monday since 2010 whose donors' change over four
+  weeks is a fall of at least 8 c/l (the first Monday of each, eight weeks
+  apart) and for every Monday since the cap
+  (`revision/v3/facts/w2_crash_lag*.csv`). It is a check on the gaps of the
+  extended window, not an estimate of the cap.
+- `revision/v3/w2_tables.R` prints the tables of
+  `revision/v3/memos/w2_extended_window.md` from the outputs
+  (`revision/v3/facts/w2_memo_tables.md`).
+
 ## Reproducibility anchors
 
 - Seed 20260928 for all bootstrap simulation; R packages in `~/Rlibs`.

@@ -1,0 +1,21 @@
+country,name,note_date,reference_period,reference_period_documented,note_file
+AT,Austria,2018,monday,Consumer prices on Monday,data/external/wob_methods/wob_notes_AT_austria_2018.pdf
+BE,Belgium,2018,monday,Monday prices,data/external/wob_methods/wob_notes_BE_belgium_2018.pdf
+CY,Cyprus,2018,monday,Monday market prices collected by Tuesday 10am,data/external/wob_methods/wob_notes_CY_cyprus_2018.pdf
+DE,Germany,2018,monday,Consumer prices on Monday,data/external/wob_methods/wob_notes_DE_germany_2018.pdf
+EE,Estonia,2018,monday,Consumer prices on Monday,data/external/wob_methods/wob_notes_EE_estonia_2018.pdf
+ES,Spain,2018,tuesday_to_monday,"Since 13th May 2013, weekly prices are calculated as the arithmetic average daily price from Tuesday to Monday (inclusive)",data/external/wob_methods/wob_notes_ES_spain_2018.pdf
+FI,Finland,2026-03-13,monday,Consumer prices on Monday,data/external/wob_methods/wob_notes_FI_finland_2026-03-13.pdf
+FR,France,2018,previous_friday,Average consumer prices on the previous Friday,data/external/wob_methods/wob_notes_FR_france_2018.pdf
+GR,Greece,2018,monday,Consumer prices on each Monday,data/external/wob_methods/wob_notes_GR_greece_2018.pdf
+HR,Croatia,2021,monday,Consumer prices on Monday,data/external/wob_methods/wob_notes_HR_croatia_2021.pdf
+IE,Ireland,2025-10-08,weekly_average,Weekly average consumer prices on Monday.,data/external/wob_methods/wob_notes_IE_ireland_2025-10-08.pdf
+IT,Italy,2014,weekly_average,Weekly average,data/external/wob_methods/wob_notes_IT_italy_2014.pdf
+LT,Lithuania,2021,monday,Consumer prices on Monday,data/external/wob_methods/wob_notes_LT_lithuania_2021.pdf
+LU,Luxembourg,2018,weekly_average,Weekly average consumer prices,data/external/wob_methods/wob_notes_LU_luxembourg_2018.pdf
+LV,Latvia,2018,monday,Consumer prices on Monday,data/external/wob_methods/wob_notes_LV_latvia_2018.pdf
+MT,Malta,2021,not_stated,Reference period 2020-2022,data/external/wob_methods/wob_notes_MT_malta_2021.pdf
+NL,Netherlands,2014,monday,Consumer prices effective on Monday,data/external/wob_methods/wob_notes_NL_netherlands_2014.pdf
+PT,Portugal,2021,monday,National weighted averages of consumer prices are calculated on a daily basis. For the purposes of the weekly Oil Bulletin the Portuguese authorities report the weighted average price for Monday of the week of each petroleum product,data/external/wob_methods/wob_notes_PT_portugal_2021.pdf
+SK,Slovakia,2021,previous_friday,Consumer prices in force on Friday of the previous week,data/external/wob_methods/wob_notes_SK_slovakia_2021.pdf
+SI,Slovenia,2020-10,weekly_average,"Weekly average consumer prices, collected on Friday previous week for the next week's Monday WOB report",data/external/wob_methods/wob_notes_SI_slovenia_2020-10.pdf

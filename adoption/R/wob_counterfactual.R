@@ -24,8 +24,9 @@
 # Outputs (results folder): tables/cf_grid.csv    one row per cell, fuel
 #                             and window: H1, H2, H3, the gaps on the
 #                             reference days; the strata, the band variant
-#                             and the W set follow the cells
-#                           tables/cf_range.csv  the range of D13
+#                             and the W set follow the cells; the strata
+#                             and the band variant are on both panels
+#                           tables/cf_range.csv  the range of each panel
 #                           tables/cf_weekly.csv weekly prices and gaps
 #                           tables/cf_daily.csv  the daily path
 #                           tables/cf_sdid_weights.csv
@@ -70,8 +71,6 @@ PANELS <- list(selected = c("P", "P+IE"), all = "ALL")
 BASE_SET <- c(selected = "P", all = "ALL")
 # headline window only: Ireland's levy rises on 1 November
 HEADLINE_ONLY <- "P+IE"
-# the sets whose cells form the range
-IN_RANGE <- c("P", "P+IE")
 REFERENCE_DAYS <- list(headline = as.Date(c("2026-10-01", "2026-10-11", "2026-10-21")),
                        extended = as.Date(c("2026-11-01", "2026-11-11", "2026-11-21")))
 PLACEBO_DATES <- seq(as.Date("2026-03-02"), as.Date("2026-07-27"), by = 7)
@@ -299,6 +298,13 @@ estimate_cell <- function(cfg, fuel, window, italy_daily, italy_wk, donors, exci
   list(stats = stats, weekly = weekly, daily = daily, weights = weights)
 }
 
+#' The primary cell of a panel: DiD, 8 pre weeks, dating A1, the panel's
+#' base set (the cell the strata, the band variant and the ranks refer to)
+primary_cell <- function(panel) {
+  tibble(panel = panel, estimator = "E1", pre = "P1", dating = "A1",
+         donors = BASE_SET[[panel]])
+}
+
 #' The cells of the grid of D13 on both panels
 grid_cells <- function() {
   tidyr::expand_grid(panel = names(PANELS), estimator = c("E1", "E2"), pre = names(PRE_WEEKS),
@@ -436,24 +442,26 @@ main <- function() {
   daily <- fits |> map("daily") |> list_rbind()
   weights <- fits |> map("weights") |> compact() |> list_rbind()
 
-  # ---- strata, the band variant
-  strata <- map(STRATA, function(s) {
-    italy_s <- read_italy(s, excise)
-    cfg <- tibble(panel = "selected", estimator = "E1", pre = "P1", dating = "A1", donors = "P")
-    map(c("headline", "extended"), ~ run_cell(cfg, .x, italy_s, italy_weekly(italy_s, "A1"),
-                                               excise_fuel, donor_prices, mondays, series = s))
-  }) |> list_flatten() |> list_flatten()
-  strata_daily <- strata |> map("daily") |> list_rbind()
-  strata_stats <- strata |> map("stats") |> list_rbind()
-  italy_band <- read_italy("band", excise)
-  cfg <- tibble(panel = "selected", estimator = "E1", pre = "P1", dating = "A1", donors = "P")
-  band <- map(c("headline", "extended"), ~ run_cell(cfg, .x, italy_band,
-                                                     italy_weekly(italy_band, "A1"),
-                                                     excise_fuel, donor_prices, mondays,
-                                                     series = "band")) |> list_flatten()
-  band_daily <- band |> map("daily") |> list_rbind()
-  grid <- bind_rows(grid, strata_stats, band |> map("stats") |> list_rbind())
-  daily <- bind_rows(daily, strata_daily, band_daily)
+  # ---- strata and the band variant, on both panels (note 5 of the
+  # implementation notes): the primary cell with Italy's series replaced
+  run_variant <- function(panel, series) {
+    italy_x <- read_italy(series, excise)
+    map(c("headline", "extended"), function(w) {
+      run_cell(primary_cell(panel), w, italy_x, italy_weekly(italy_x, "A1"),
+               excise_fuel, donor_prices, mondays, series = series)
+    })
+  }
+  variants <- map(names(BASE_SET), function(panel) {
+    map(c(STRATA, "band"), function(series) run_variant(panel, series))
+  }) |>
+    list_flatten() |>  # panels
+    list_flatten() |>  # series
+    list_flatten()     # windows: one element per fuel fit
+  stopifnot(all(map_lgl(variants, ~ all(c("stats", "daily") %in% names(.x)))))
+  variant_daily <- variants |> map("daily") |> list_rbind()
+  variant_stats <- variants |> map("stats") |> list_rbind()
+  grid <- bind_rows(grid, variant_stats)
+  daily <- bind_rows(daily, variant_daily)
 
   # each stratum's share of the prices, day by day, and the sum of the
   # stratum gaps weighed by it next to the pooled gap
@@ -464,35 +472,43 @@ main <- function() {
     group_by(date, fuel) |>
     mutate(share = n / sum(n)) |>
     ungroup()
-  pooled <- daily |> filter(series == "all", panel == "selected", estimator == "E1",
-                            pre == "P1", dating == "A1", donors == "P", !sparsified)
-  strata_check <- strata_daily |>
+  pooled <- daily |> filter(series == "all", estimator == "E1", pre == "P1", dating == "A1",
+                            donors == BASE_SET[panel], !sparsified)
+  strata_check <- variant_daily |>
+    filter(series %in% STRATA) |>
     inner_join(counts, by = c("date", "fuel", "series" = "stratum")) |>
-    group_by(window, fuel, date) |>
+    group_by(panel, window, fuel, date) |>
     summarise(gap_weighed = sum(gap * share), .groups = "drop") |>
-    inner_join(pooled |> select(window, fuel, date, gap_pooled = gap), by = c("window", "fuel", "date"))
+    inner_join(pooled |> select(panel, window, fuel, date, gap_pooled = gap),
+               by = c("panel", "window", "fuel", "date"))
 
-  # ---- the range
+  # ---- the range of each panel: the smallest and the largest headline
+  # estimate over the cells that form the grid on it
+  in_range <- bind_rows(map(names(PANELS), function(panel) {
+    tibble(panel = panel, donors = PANELS[[panel]])
+  }))
   range_ <- grid |>
-    filter(series == "all", panel == "selected", window == "headline", donors %in% IN_RANGE,
-           !sparsified) |>
-    group_by(fuel) |>
+    filter(series == "all", window == "headline", !sparsified) |>
+    inner_join(in_range, by = c("panel", "donors")) |>
+    group_by(panel, fuel) |>
     summarise(range_min = min(H1), range_max = max(H1), n_cells = n(), .groups = "drop")
 
   # ---- a check on the solver: the package's sparsification round on the
-  # primary cell of E2
-  cfg_e2 <- tibble(panel = "selected", estimator = "E2", pre = "P1", dating = "A1", donors = "P")
-  sparsified <- bind_rows(
-    map_dfr(FUELS, function(fuel) {
-      estimate_cell(cfg_e2, fuel, "headline", italy, italy_wk$A1, donor_prices,
-                    excise_fuel[[fuel]], mondays)$stats
-    }) |> mutate(solver = "Algorithm 1"),
-    map_dfr(FUELS, function(fuel) {
-      estimate_cell(cfg_e2, fuel, "headline", italy, italy_wk$A1, donor_prices,
-                    excise_fuel[[fuel]], mondays, sparsify = TRUE)$stats
-    }) |> mutate(solver = "package default (sparsified)")
-  ) |>
-    select(solver, fuel, effect_weekly_fit, H1, H1_weekly, H2, gap_oct01, gap_oct11, gap_oct21)
+  # primary cell of E2 of each panel
+  sparsified <- map_dfr(names(BASE_SET), function(panel) {
+    cfg_e2 <- primary_cell(panel) |> mutate(estimator = "E2")
+    bind_rows(
+      map_dfr(FUELS, function(fuel) {
+        estimate_cell(cfg_e2, fuel, "headline", italy, italy_wk$A1, donor_prices,
+                      excise_fuel[[fuel]], mondays)$stats
+      }) |> mutate(solver = "Algorithm 1"),
+      map_dfr(FUELS, function(fuel) {
+        estimate_cell(cfg_e2, fuel, "headline", italy, italy_wk$A1, donor_prices,
+                      excise_fuel[[fuel]], mondays, sparsify = TRUE)$stats
+      }) |> mutate(solver = "package default (sparsified)")
+    )
+  }) |>
+    select(solver, panel, fuel, effect_weekly_fit, H1, H1_weekly, H2, gap_oct01, gap_oct11, gap_oct21)
 
   # ---- inference
   inference <- map_dfr(c("E1", "E2"), function(estimator) {
@@ -559,7 +575,7 @@ report <- function(grid, range_, sparsified, inference, ranks) {
   on.exit(sink())
   show <- function(x, digits = 2) print(x, digits = digits, width = 220, row.names = FALSE)
   cat("Counterfactual of the cap (D13). Gaps in cents per litre, actual minus no-cap price.\n")
-  cat("\n== range over the cells of the selected panel, headline window ==\n")
+  cat("\n== range over the cells of each panel, headline window ==\n")
   show(range_)
   cat("\n== every cell ==\n")
   show(grid |> select(-dplyr::any_of(c("gap0"))))

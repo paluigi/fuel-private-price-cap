@@ -5,7 +5,9 @@ istat_borders/
 
 # heavyweight derived panels (regenerable)
 output/tables/*.parquet
-output/tables/adoption_panel.csv
+output/tables/adoption_panel*.csv
+output/tables/adoption_person_period_extended.csv
+output/tables/exposure_prices*.csv
 
 # LaTeX build artifacts
 paper.aux

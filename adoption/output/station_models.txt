@@ -1,0 +1,146 @@
+== Units and events of each fit ==
+   window             set         sample model units events   rows
+ extended    duration_cox            all  base 40250  39080  40250
+ extended    duration_cox  excluding_eni  base 32530  31380  32530
+ extended    duration_cox non_announcing  base 27930  26970  27930
+ extended    duration_cox    white_pumps  base  5164   4744   5164
+ extended    duration_cox            all brand 40250  39080  40250
+ extended    duration_cox  excluding_eni brand 32530  31380  32530
+ extended    duration_cox non_announcing brand 27930  26970  27930
+ extended duration_hazard            all  base 40250  39080 572500
+ extended duration_hazard  excluding_eni  base 32530  31380 560800
+ extended duration_hazard non_announcing  base 27930  26970 440200
+ extended duration_hazard    white_pumps  base  5164   4744 142300
+ extended duration_hazard            all brand 40250  39080 572500
+ extended duration_hazard  excluding_eni brand 32530  31380 560800
+ extended duration_hazard non_announcing brand 27930  26970 440200
+ extended       price_lpm            all  base 40250  39080  40250
+ extended       price_lpm  excluding_eni  base 32530  31380  32530
+ extended       price_lpm non_announcing  base 27930  26970  27930
+ extended       price_lpm    white_pumps  base  5164   4744   5164
+ extended       price_lpm            all brand 40250  39080  40250
+ extended       price_lpm  excluding_eni brand 32530  31380  32530
+ extended       price_lpm non_announcing brand 27930  26970  27930
+ headline    duration_cox            all  base 40250  33570  40250
+ headline    duration_cox  excluding_eni  base 32530  25900  32530
+ headline    duration_cox non_announcing  base 27930  22320  27930
+ headline    duration_cox    white_pumps  base  5164   3015   5164
+ headline    duration_cox            all brand 40250  33570  40250
+ headline    duration_cox  excluding_eni brand 32530  25900  32530
+ headline    duration_cox non_announcing brand 27930  22320  27930
+ headline duration_hazard            all  base 40250  33570 472700
+ headline duration_hazard  excluding_eni  base 32530  25900 461700
+ headline duration_hazard non_announcing  base 27930  22320 356000
+ headline duration_hazard    white_pumps  base  5164   3015 107800
+ headline duration_hazard            all brand 40250  33570 472700
+ headline duration_hazard  excluding_eni brand 32530  25900 461700
+ headline duration_hazard non_announcing brand 27930  22320 356000
+ headline       price_lpm            all  base 40250  33570  40250
+ headline       price_lpm  excluding_eni  base 32530  25900  32530
+ headline       price_lpm non_announcing  base 27930  22320  27930
+ headline       price_lpm    white_pumps  base  5164   3015   5164
+ headline       price_lpm            all brand 40250  33570  40250
+ headline       price_lpm  excluding_eni brand 32530  25900  32530
+ headline       price_lpm non_announcing brand 27930  22320  27930
+
+== Coefficients of the covariates (estimate, standard error) ==
+   window             set         sample estimate_cap_dist_km_d0
+ extended    duration_cox            all               -0.031440
+ extended    duration_cox  excluding_eni               -0.040360
+ extended    duration_cox non_announcing               -0.029730
+ extended    duration_cox    white_pumps               -0.039090
+ extended duration_hazard            all               -0.031400
+ extended duration_hazard  excluding_eni               -0.042210
+ extended duration_hazard non_announcing               -0.027370
+ extended duration_hazard    white_pumps               -0.033880
+ extended       price_lpm            all               -0.004589
+ extended       price_lpm  excluding_eni               -0.005852
+ extended       price_lpm non_announcing               -0.004507
+ extended       price_lpm    white_pumps               -0.008494
+ headline    duration_cox            all               -0.032450
+ headline    duration_cox  excluding_eni               -0.045660
+ headline    duration_cox non_announcing               -0.030200
+ headline    duration_cox    white_pumps               -0.064480
+ headline duration_hazard            all               -0.031800
+ headline duration_hazard  excluding_eni               -0.047470
+ headline duration_hazard non_announcing               -0.026820
+ headline duration_hazard    white_pumps               -0.050950
+ headline       price_lpm            all               -0.012170
+ headline       price_lpm  excluding_eni               -0.015840
+ headline       price_lpm non_announcing               -0.011750
+ headline       price_lpm    white_pumps               -0.016480
+ estimate_chain_10 estimate_nn_dist_km estimate_pop_1000 estimate_pre_gap_10c
+         0.0064820            -0.08459         0.0068790             -0.43000
+         0.0096150            -0.06785         0.0059810             -0.60180
+         0.0136000            -0.10100         0.0104600             -0.41680
+         0.0284500            -0.11840         0.0125500             -0.63360
+         0.0068610            -0.09056         0.0083500             -0.63570
+         0.0098070            -0.07220         0.0054610             -0.72830
+         0.0141200            -0.10710         0.0132200             -0.75250
+         0.0386400            -0.12520         0.0140300             -1.08300
+         0.0001868            -0.01066        -0.0012260             -0.02856
+         0.0001972            -0.01072        -0.0015310             -0.03261
+         0.0004537            -0.01323        -0.0009736             -0.03227
+        -0.0064750            -0.02169        -0.0005802             -0.04177
+         0.0063870            -0.10110         0.0080230             -0.43660
+         0.0095660            -0.07988         0.0069670             -0.63930
+         0.0130600            -0.12110         0.0112700             -0.41720
+         0.0519100            -0.14150        -0.0004887             -0.61960
+         0.0067110            -0.10890         0.0092610             -0.71490
+         0.0097060            -0.08495         0.0057800             -0.84200
+         0.0132600            -0.12830         0.0135600             -0.89350
+         0.0576500            -0.15970         0.0061410             -1.54600
+         0.0012290            -0.03248         0.0010440             -0.08576
+         0.0014200            -0.02955         0.0007317             -0.09357
+         0.0020630            -0.03572         0.0023670             -0.10200
+         0.0029420            -0.02923         0.0021420             -0.10410
+ std_error_cap_dist_km_d0 std_error_chain_10 std_error_nn_dist_km
+                0.0041680          1.022e-03             0.008298
+                0.0043720          8.523e-04             0.008491
+                0.0045120          7.171e-03             0.009064
+                0.0072760          1.339e-02             0.015370
+                0.0040570          1.611e-03             0.008484
+                0.0039990          8.834e-04             0.008269
+                0.0043800          8.541e-03             0.009856
+                0.0084370          2.756e-02             0.016980
+                0.0007680          4.666e-05             0.001701
+                0.0009300          4.202e-05             0.001930
+                0.0008801          4.095e-05             0.002067
+                0.0021730          1.831e-03             0.004651
+                0.0050270          1.034e-03             0.010310
+                0.0053020          1.081e-03             0.010620
+                0.0049810          7.934e-03             0.010490
+                0.0100100          1.233e-02             0.023580
+                0.0047760          1.616e-03             0.010370
+                0.0046230          1.194e-03             0.010330
+                0.0046950          9.511e-03             0.011380
+                0.0118200          3.377e-02             0.025480
+                0.0013460          1.863e-04             0.002897
+                0.0015430          1.526e-04             0.003243
+                0.0015190          5.825e-04             0.003645
+                0.0027180          3.923e-03             0.008635
+ std_error_pop_1000 std_error_pre_gap_10c
+          0.0024180              0.027790
+          0.0026070              0.046670
+          0.0030800              0.042710
+          0.0069320              0.052040
+          0.0025960              0.037280
+          0.0027570              0.062180
+          0.0034480              0.045100
+          0.0070380              0.097480
+          0.0003226              0.007404
+          0.0003949              0.009377
+          0.0003786              0.010310
+          0.0010750              0.010150
+          0.0027040              0.030830
+          0.0030950              0.055900
+          0.0033500              0.045120
+          0.0097890              0.072230
+          0.0028250              0.046320
+          0.0029960              0.076710
+          0.0037510              0.059000
+          0.0092270              0.112500
+          0.0008002              0.016560
+          0.0009432              0.019300
+          0.0010140              0.025640
+          0.0030920              0.025900
