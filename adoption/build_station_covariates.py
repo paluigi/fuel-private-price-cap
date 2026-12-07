@@ -1,12 +1,14 @@
 """Build static station covariates: geography, population, chain size.
 
-Outputs one row per station (id_impianto) with:
+Outputs one row per station (id_impianto), roadside and motorway alike
+(`tipo_impianto` carries the type), with:
 - WGS84 lon/lat and EPSG:3035 x/y (harmonized CRS layer)
 - comune (from MIMIT anagrafica), provincia (from 2026 ISTAT borders,
   point-in-polygon; MIMIT sigle mapped via the skill synonym table),
   regione (from borders)
 - population covariates from the ISTAT 1-km grid (containing cell)
-- gestore chain size (# stations of the same gestore, national)
+- gestore chain size (# stations of the same gestore, national, of either
+  type)
 - bandiera (raw + seven-brand canonical via repo config)
 """
 
@@ -111,8 +113,12 @@ def load_province_shapes():
     return prov, prov_region
 
 
-def build_station_covariates() -> pl.DataFrame:
-    ana = load_anagrafica().filter(pl.col("Tipo Impianto") == config.TIPO_STRADALE)
+def build_station_covariates(compat: bool = config.COMPAT) -> pl.DataFrame:
+    """Static covariates, one row per station. The compat slice holds the
+    roadside stations, in the layout of the second version of the paper."""
+    ana = load_anagrafica()
+    if compat:
+        ana = ana.filter(pl.col("Tipo Impianto") == config.COMPAT_TIPO)
     grid = load_population_grid()
     st = load_stations_laea(ana)
     st = nearest_population_cell(st, grid)
@@ -154,6 +160,7 @@ def build_station_covariates() -> pl.DataFrame:
             "Bandiera": "bandiera",
             "Provincia": "provincia_mimit",
             "Gestore": "gestore",
+            **({} if compat else {"Tipo Impianto": "tipo_impianto"}),
         }
     )
     out = out.join(chain, on="gestore", how="left")
@@ -166,6 +173,11 @@ if __name__ == "__main__":
     n_assigned = cov["provincia_istat"].is_not_null().sum()
     share = n_assigned / cov.height
     print(f"stations: {cov.height}, provincia assigned: {n_assigned} ({share:.1%})")
+    if not config.COMPAT:
+        print(cov.group_by("tipo_impianto").agg(
+            n=pl.len(), n_gestore=pl.col("gestore").n_unique(),
+            provincia_assigned=pl.col("provincia_istat").is_not_null().sum(),
+        ).sort("tipo_impianto"))
     print(
         f"cell snap > 0.71km (likely bad geocode): {(cov['cell_snap_km'] > 0.71).sum()}"
     )

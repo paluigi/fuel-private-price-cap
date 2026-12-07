@@ -1,0 +1,26 @@
+Gate B regression on 2026-12-05 in revision/v3/frozen_gate_b
+01_oil                   exit 0  (0 s)
+02_station_day           exit 0  (7 s)
+03_covariates            exit 0  (3 s)
+04_fuel_daily            exit 0  (12 s)
+05_distances             exit 0  (10 s)
+06_panel                 exit 0  (4 s)
+07_definitions           exit 0  (0 s)
+08_person_period         exit 0  (0 s)
+10_survival              exit 0  (16 s)
+11_panel                 exit 0  (12 s)
+12_event_study           exit 0  (4 s)
+13_revision_samples      exit 0  (25 s)
+14_ardl                  exit 0  (21 s)
+15_spec                  exit 0  (7 s)
+16_uncertainty           exit 0  (33 s)
+17_ecm_bounds            exit 0  (3 s)
+18_hazard                exit 0  (4 s)
+19_decomposition         exit 0  (1 s)
+20_figs_v2               exit 0  (9 s)
+21_numbers               exit 0  (0 s)
+22_tables                exit 0  (0 s)
+23_v2_tables             exit 0  (0 s)
+compare_baseline         exit 0
+45 files compared, 0 differ unexpectedly, 8 as listed, 6 not produced by the chain 
+regression exit 0

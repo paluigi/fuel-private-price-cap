@@ -7,12 +7,17 @@ Two data flows (author instruction D12):
                   per-fuel weights replace the former 50/50 assumption
   prc_hicp_minr - monthly HICP: index, monthly rate of change, annual
                   rate of change (official validation of our
-                  reference-day estimates)
+                  reference-day estimates); the request also carries
+                  the all-items index (COICOP CP00, coded TOTAL in the
+                  flow, item label "all") used to move the December
+                  item weights to the reference month and for the
+                  annual rate
 
 Cached and idempotent: raw JSON responses are stored in data/external/
 and reused unless --refresh. Parsed outputs:
   eurostat_hicp_weights_2026.csv  (per-fuel item weights, per mille)
-  eurostat_hicp_monthly.csv       (all units x months)
+  eurostat_hicp_monthly.csv       (all units x months, fuel items plus
+                                   "all" from 2025-01 on)
 
 Usage (repo root): uv run python -I adoption/download_hicp.py [--refresh]
 """
@@ -31,8 +36,11 @@ import polars as pl
 EXT = Path(__file__).resolve().parent.parent / "data" / "external"
 GEO = "IT"
 CODES = ["CP0722", "CP07221", "CP07222", "CP07223", "CP07224"]
+# TOTAL = COICOP CP00 (all items); it enters the monthly request only, so
+# it never appears in the weights table and the class=children assertion
+# below is unaffected
 LABELS = {"CP0722": "class", "CP07221": "diesel", "CP07222": "petrol",
-          "CP07223": "other fuels", "CP07224": "lubricants"}
+          "CP07223": "other fuels", "CP07224": "lubricants", "TOTAL": "all"}
 BASE = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
 WEIGHT_YEAR = 2026
 
@@ -110,7 +118,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.refresh or not mi_path.exists():
         mi_path.write_text(json.dumps(fetch_json(
             f"{BASE}/prc_hicp_minr?format=JSON&lang=EN&geo={GEO}&{co}"
-            "&sinceTimePeriod=2025-01"
+            "&coicop18=TOTAL&sinceTimePeriod=2025-01"
         )))
     mi = pl.DataFrame(long_table(json.loads(mi_path.read_text())))
     mi = mi.select(

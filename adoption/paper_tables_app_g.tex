@@ -1,0 +1,97 @@
+\begin{table}[htbp]\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The pass-through of the excise steps: all stations}\label{tab:passthrough}
+\begin{tabular}{@{}lllSSSS@{}}
+\toprule
+Day of the step & Fuel & {\shortstack{Gross change\\(c/l)}} & {Day 0} & {Day 1} & {Day 3} & {Day 7} \\
+\midrule
+\multicolumn{7}{l}{\textit{Steps before the cap}} \\
+4 Jul & Diesel & 6.10 & 0.59 & 0.63 & 0.89 & 1.67 \\
+4 Jul & Petrol & 6.10 & 0.56 & 0.59 & 0.79 & 1.18 \\
+28 Jul & Diesel & -17.08 & 0.55 & 0.73 & 0.59 & 0.53 \\
+18 Sep & Diesel & 4.88 & 1.03 & 1.18 & 1.29 & 1.35 \\
+26 Sep & Diesel & 6.10 & 0.50 & 0.55 & -0.35 & -1.61 \\
+\multicolumn{7}{l}{\textit{Steps under the cap}} \\
+6 Oct & Diesel & 6.10 & 0.37 & 0.39 & 0.24 & 0.20 \\
+28 Oct & Diesel & -4.88 & 0.02 & 0.24 & 0.41 & 0.59 \\
+8 Nov & Diesel & 4.88 & 0.08 & 0.31 & {---} & {---} \\
+10 Nov & Diesel & -4.88 & 0.22 & 0.37 & 0.57 & 0.69 \\
+24 Nov & Diesel & 4.88 & -0.02 & -0.07 & -0.16 & {---} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} The change of the mean self-service roadside price since the eve of the step over the gross change of the excise (1.22 times its change). The step of 26 September precedes the cap by two days: its third and seventh day fall under the cap. A horizon that reaches the next step is left out.
+\end{table}
+
+\begin{table*}[htbp]\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Roadside stations priced at the ceiling, by brand group and week (per cent)}\label{tab:persistence}
+\begin{tabular}{@{}lSSSSSSSSSS@{}}
+\toprule
+Brand group & {\shortstack{Week of\\28 Sep}} & {\shortstack{Week of\\5 Oct}} & {\shortstack{Week of\\12 Oct}} & {\shortstack{Week of\\19 Oct}} & {\shortstack{Week of\\26 Oct}} & {\shortstack{Week of\\2 Nov}} & {\shortstack{Week of\\9 Nov}} & {\shortstack{Week of\\16 Nov}} & {\shortstack{Week of\\23 Nov}} & {\shortstack{Week of\\30 Nov}} \\
+\midrule
+\multicolumn{11}{l}{\textit{Petrol}} \\
+Eni & 95 & 97 & 97 & 97 & 98 & 97 & 45 & 3 & 2 & 2 \\
+Q8 & 47 & 92 & 93 & 95 & 95 & 96 & 53 & 6 & 3 & 3 \\
+Api-Ip & 31 & 37 & 41 & 71 & 77 & 79 & 34 & 7 & 4 & 3 \\
+Tamoil & 36 & 55 & 47 & 59 & 71 & 83 & 39 & 5 & 3 & 3 \\
+Esso & 14 & 33 & 39 & 57 & 71 & 78 & 47 & 9 & 3 & 2 \\
+White pumps & 9 & 15 & 18 & 26 & 34 & 35 & 27 & 13 & 7 & 6 \\
+Other brands & 14 & 28 & 35 & 49 & 56 & 53 & 30 & 9 & 4 & 4 \\
+\multicolumn{11}{l}{\textit{Diesel}} \\
+Eni & 95 & 20 & 0 & 0 & 1 & 10 & 17 & 28 & 4 & 0 \\
+Q8 & 29 & 55 & 60 & 61 & 41 & 50 & 25 & 4 & 1 & 1 \\
+Api-Ip & 30 & 10 & 6 & 7 & 4 & 4 & 9 & 9 & 2 & 1 \\
+Tamoil & 35 & 51 & 52 & 47 & 14 & 1 & 1 & 1 & 0 & 1 \\
+Esso & 12 & 17 & 16 & 14 & 5 & 5 & 6 & 4 & 1 & 0 \\
+White pumps & 7 & 9 & 7 & 6 & 2 & 2 & 3 & 2 & 1 & 1 \\
+Other brands & 11 & 10 & 10 & 10 & 4 & 3 & 4 & 2 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} At the ceiling: within one cent below the cutoff. The weeks start on the Monday.
+\end{table*}
+
+\begin{table*}[htbp]\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Inference: the October gap and its placebos, cents per litre}\label{tab:inference}
+\begin{tabular}{@{}lSSSSSSS@{}}
+\toprule
+Panel, estimator, fuel & {Gap} & {\shortstack{Leave-one-out,\\smallest}} & {largest} & {\shortstack{Placebo dates,\\mean}} & {smallest} & {largest} & {\shortstack{Rank among\\the placebo\\countries}} \\
+\midrule
+\multicolumn{8}{l}{\textit{All countries}} \\
+DiD, Petrol & -8.10 & -8.46 & -7.71 & 0.16 & -4.55 & 6.86 & {1 of 20} \\
+DiD, Diesel & -14.61 & -15.04 & -14.09 & 1.52 & -8.45 & 13.54 & {1 of 20} \\
+Synthetic DiD, Petrol & -10.63 & -10.83 & -10.26 & -0.20 & -4.01 & 5.51 & {1 of 20} \\
+Synthetic DiD, Diesel & -13.55 & -14.11 & -12.95 & 0.82 & -7.41 & 9.77 & {1 of 20} \\
+\multicolumn{8}{l}{\textit{Selected countries}} \\
+DiD, Petrol & -5.26 & -6.35 & -4.14 & -0.30 & -7.12 & 8.76 & {1 of 6} \\
+DiD, Diesel & -13.92 & -14.89 & -13.28 & 1.24 & -10.66 & 17.09 & {1 of 6} \\
+Synthetic DiD, Petrol & -6.32 & -6.28 & -5.49 & -0.04 & -7.11 & 6.47 & {1 of 6} \\
+Synthetic DiD, Diesel & -13.28 & -17.87 & -12.14 & 0.72 & -11.98 & 13.73 & {1 of 6} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} The gap is that of the headline window. Leave-one-out drops each donor in turn. The placebo dates put a cap on every Monday from 2 March to 27 July. The rank is that of the four-week gap of Italy among the placebo countries (1 is the largest effect).
+\end{table*}
+
+\begin{table*}[htbp]\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The gap on the reference days, all countries, cents per litre}\label{tab:refdays}
+\begin{tabular}{@{}lSSSSSSSS@{}}
+\toprule
+\multicolumn{1}{c}{}  & \multicolumn{4}{c}{DiD}  & \multicolumn{4}{c}{Synthetic DiD}  \\
+Reference day & {\shortstack{Petrol,\\October}} & {\shortstack{Diesel,\\October}} & {\shortstack{Petrol,\\November}} & {\shortstack{Diesel,\\November}} & {\shortstack{Petrol,\\October}} & {\shortstack{Diesel,\\October}} & {\shortstack{Petrol,\\November}} & {\shortstack{Diesel,\\November}} \\
+\midrule
+1 October & -7.00 & -10.69 & -7.00 & -10.69 & -9.24 & -10.03 & -9.04 & -10.44 \\
+11 October & -10.48 & -16.45 & -10.48 & -16.45 & -12.51 & -15.27 & -12.32 & -15.74 \\
+21 October & -8.20 & -16.72 & -8.20 & -16.72 & -11.27 & -15.58 & -11.01 & -16.03 \\
+1 November & {---} & {---} & -3.25 & -12.75 & {---} & {---} & -6.86 & -12.49 \\
+11 November & {---} & {---} & 1.75 & -9.26 & {---} & {---} & -2.15 & -9.48 \\
+21 November & {---} & {---} & 4.80 & -4.18 & {---} & {---} & 1.10 & -4.92 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} Net prices. The columns of October give the gap of the fit on October (to 31 October); the columns of November that of the fit on the extended window, which also gives the days of October.
+\end{table*}
+

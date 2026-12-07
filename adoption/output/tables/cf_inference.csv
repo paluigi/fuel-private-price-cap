@@ -1,0 +1,369 @@
+"panel","estimator","fuel","left_out","H1_weekly","H2","method","placebo","placebo_date","effect"
+"selected","E1","petrol","BE",-5.03677971242319,-6.2556033870021,"leave-one-out",NA,NA,NA
+"selected","E1","diesel","BE",-13.5890979509128,-14.0366531717155,"leave-one-out",NA,NA,NA
+"selected","E1","petrol","FI",-4.4812535494507,-5.3186606829993,"leave-one-out",NA,NA,NA
+"selected","E1","diesel","FI",-13.5707770149046,-13.2570149619699,"leave-one-out",NA,NA,NA
+"selected","E1","petrol","LT",-4.14096824549233,-5.30692105230968,"leave-one-out",NA,NA,NA
+"selected","E1","diesel","LT",-13.2846272897543,-13.5092678411309,"leave-one-out",NA,NA,NA
+"selected","E1","petrol","LU",-5.34036975422105,-6.56139437533267,"leave-one-out",NA,NA,NA
+"selected","E1","diesel","LU",-13.7822462552586,-14.2652799972864,"leave-one-out",NA,NA,NA
+"selected","E1","petrol","NL",-6.35197248103149,-7.26872012255423,"leave-one-out",NA,NA,NA
+"selected","E1","diesel","NL",-14.8935274963641,-15.0582141221206,"leave-one-out",NA,NA,NA
+"all","E1","petrol","AT",-8.27136805196508,-8.91876697309077,"leave-one-out",NA,NA,NA
+"all","E1","diesel","AT",-14.5288933018896,-14.4659270688164,"leave-one-out",NA,NA,NA
+"all","E1","petrol","BE",-8.1722160388781,-8.84358622354762,"leave-one-out",NA,NA,NA
+"all","E1","diesel","BE",-14.5291333808619,-14.5091788135376,"leave-one-out",NA,NA,NA
+"all","E1","petrol","CY",-7.76798945929283,-8.46392034493825,"leave-one-out",NA,NA,NA
+"all","E1","diesel","CY",-14.2867047341967,-14.1972138101814,"leave-one-out",NA,NA,NA
+"all","E1","petrol","DE",-8.01672854986368,-8.68021660544356,"leave-one-out",NA,NA,NA
+"all","E1","diesel","DE",-14.3689504475468,-14.3094717513557,"leave-one-out",NA,NA,NA
+"all","E1","petrol","EE",-7.90882695967212,-8.5723845402965,"leave-one-out",NA,NA,NA
+"all","E1","diesel","EE",-14.5175068538605,-14.4958312802863,"leave-one-out",NA,NA,NA
+"all","E1","petrol","ES",-7.71103729654286,-8.38833136572966,"leave-one-out",NA,NA,NA
+"all","E1","diesel","ES",-14.4855623814312,-14.4172815674136,"leave-one-out",NA,NA,NA
+"all","E1","petrol","FI",-8.04876578043976,-8.63537673376921,"leave-one-out",NA,NA,NA
+"all","E1","diesel","FI",-14.525062061749,-14.3359258780386,"leave-one-out",NA,NA,NA
+"all","E1","petrol","FR",-7.89878682974184,-8.5749161860526,"leave-one-out",NA,NA,NA
+"all","E1","diesel","FR",-14.5545440842958,-14.5123054252973,"leave-one-out",NA,NA,NA
+"all","E1","petrol","GR",-7.92087937902509,-8.58935631448707,"leave-one-out",NA,NA,NA
+"all","E1","diesel","GR",-14.7562322122861,-14.6905557426541,"leave-one-out",NA,NA,NA
+"all","E1","petrol","HR",-7.94211275752064,-8.57495572309076,"leave-one-out",NA,NA,NA
+"all","E1","diesel","HR",-14.4578337241118,-14.434308735483,"leave-one-out",NA,NA,NA
+"all","E1","petrol","IE",-7.83996598172942,-8.56142468876339,"leave-one-out",NA,NA,NA
+"all","E1","diesel","IE",-14.0886651185117,-13.9896096433432,"leave-one-out",NA,NA,NA
+"all","E1","petrol","LT",-7.97314682400457,-8.6327679269493,"leave-one-out",NA,NA,NA
+"all","E1","diesel","LT",-14.4614732339378,-14.3919820734077,"leave-one-out",NA,NA,NA
+"all","E1","petrol","LU",-8.23968049261095,-8.91153977650996,"leave-one-out",NA,NA,NA
+"all","E1","diesel","LU",-14.5720552262721,-14.5599847747756,"leave-one-out",NA,NA,NA
+"all","E1","petrol","LV",-7.8027893400747,-8.44731728415729,"leave-one-out",NA,NA,NA
+"all","E1","diesel","LV",-14.2323619391718,-14.1771797318105,"leave-one-out",NA,NA,NA
+"all","E1","petrol","MT",-8.37769613529841,-9.11067127864632,"leave-one-out",NA,NA,NA
+"all","E1","diesel","MT",-15.0436045241118,-14.9727354021497,"leave-one-out",NA,NA,NA
+"all","E1","petrol","NL",-8.46448109856883,-9.06872327589254,"leave-one-out",NA,NA,NA
+"all","E1","diesel","NL",-14.8190066131844,-14.7361923580721,"leave-one-out",NA,NA,NA
+"all","E1","petrol","PT",-8.09710851989492,-8.73818699793079,"leave-one-out",NA,NA,NA
+"all","E1","diesel","PT",-14.4973301550975,-14.4823438935685,"leave-one-out",NA,NA,NA
+"all","E1","petrol","SI",-7.83624807974286,-8.48426766753459,"leave-one-out",NA,NA,NA
+"all","E1","diesel","SI",-14.8622311838028,-14.8083648396189,"leave-one-out",NA,NA,NA
+"all","E1","petrol","SK",-8.014286017865,-8.67672818921646,"leave-one-out",NA,NA,NA
+"all","E1","diesel","SK",-14.7011338827386,-14.6586432612283,"leave-one-out",NA,NA,NA
+"selected","E1","petrol",NA,0.167445180502816,-0.566717314812557,"placebo countries","BE",NA,NA
+"selected","E1","petrol",NA,2.94507599536525,4.1179962052015,"placebo countries","FI",NA,NA
+"selected","E1","petrol",NA,4.64650251515711,4.17669435864962,"placebo countries","LT",NA,NA
+"selected","E1","petrol",NA,-1.3505050284865,-2.09567225646538,"placebo countries","LU",NA,NA
+"selected","E1","petrol",NA,-6.40851866253868,-5.63230099257318,"placebo countries","NL",NA,NA
+"selected","E1","diesel",NA,1.17478625263023,-0.0568357643543686,"placebo countries","BE",NA,NA
+"selected","E1","diesel",NA,1.26639093267148,3.84135528437376,"placebo countries","FI",NA,NA
+"selected","E1","diesel",NA,2.69713955842311,2.58009088856877,"placebo countries","LT",NA,NA
+"selected","E1","diesel",NA,0.209044730901404,-1.19996989220845,"placebo countries","LU",NA,NA
+"selected","E1","diesel",NA,-5.34736147462622,-5.1646405163797,"placebo countries","NL",NA,NA
+"all","E1","petrol",NA,-4.85187939460493,-4.58313439267797,"placebo countries","AT",NA,NA
+"all","E1","petrol",NA,-2.96799114595209,-3.15470015135807,"placebo countries","BE",NA,NA
+"all","E1","petrol",NA,4.71231386616804,4.05895154222006,"placebo countries","CY",NA,NA
+"all","E1","petrol",NA,-0.0137288546782843,-0.0506774073810198,"placebo countries","DE",NA,NA
+"all","E1","petrol",NA,2.03640135896143,1.9981318304133,"placebo countries","EE",NA,NA
+"all","E1","petrol",NA,5.79440495841729,5.49514214718314,"placebo countries","ES",NA,NA
+"all","E1","petrol",NA,-0.622436235623809,0.801280154431584,"placebo countries","FI",NA,NA
+"all","E1","petrol",NA,2.2271638276366,1.95003056104719,"placebo countries","FR",NA,NA
+"all","E1","petrol",NA,1.80740539125512,1.67566812079248,"placebo countries","GR",NA,NA
+"all","E1","petrol",NA,1.40397119983952,1.94927935732204,"placebo countries","HR",NA,NA
+"all","E1","petrol",NA,3.34475993987268,2.20636900954215,"placebo countries","IE",NA,NA
+"all","E1","petrol",NA,0.81432393664488,0.850847484009998,"placebo countries","LT",NA,NA
+"all","E1","petrol",NA,-4.2498157668764,-4.44581765764267,"placebo countries","LU",NA,NA
+"all","E1","petrol",NA,4.05111613131225,4.374409697058,"placebo countries","LV",NA,NA
+"all","E1","petrol",NA,-6.87211297793826,-8.22931619823352,"placebo countries","MT",NA,NA
+"all","E1","petrol",NA,-8.52102728007602,-7.43230414591148,"placebo countries","NL",NA,NA
+"all","E1","petrol",NA,-1.54094828527187,-1.1521148646385,"placebo countries","PT",NA,NA
+"all","E1","petrol",NA,3.41540007761734,3.67235241288946,"placebo countries","SI",NA,NA
+"all","E1","petrol",NA,0.0326792532965419,0.0156025009338286,"placebo countries","SK",NA,NA
+"all","E1","diesel",NA,0.239312323155951,0.292421743527549,"placebo countries","AT",NA,NA
+"all","E1","diesel",NA,0.234750822681142,-0.529361406176464,"placebo countries","BE",NA,NA
+"all","E1","diesel",NA,4.84089510932122,5.39797365759177,"placebo countries","CY",NA,NA
+"all","E1","diesel",NA,3.27822655566889,3.26507277528049,"placebo countries","DE",NA,NA
+"all","E1","diesel",NA,0.455654835709058,-0.275758274400869,"placebo countries","EE",NA,NA
+"all","E1","diesel",NA,1.06259981186429,1.21668627018034,"placebo countries","ES",NA,NA
+"all","E1","diesel",NA,0.312105885827096,2.76244436830507,"placebo countries","FI",NA,NA
+"all","E1","diesel",NA,-0.248052542563324,-0.588767029609863,"placebo countries","FR",NA,NA
+"all","E1","diesel",NA,-4.08012697437848,-3.97552305938862,"placebo countries","GR",NA,NA
+"all","E1","diesel",NA,1.58944430093373,0.893170076860883,"placebo countries","HR",NA,NA
+"all","E1","diesel",NA,8.60364780733562,9.34245282751718,"placebo countries","IE",NA,NA
+"all","E1","diesel",NA,1.52029361423958,1.69737665629197,"placebo countries","LT",NA,NA
+"all","E1","diesel",NA,-0.580764240112083,-1.49467466969768,"placebo countries","LU",NA,NA
+"all","E1","diesel",NA,5.87340821479389,5.77862114663971,"placebo countries","LV",NA,NA
+"all","E1","diesel",NA,-9.54020089906626,-9.33693658980577,"placebo countries","MT",NA,NA
+"all","E1","diesel",NA,-5.27284059144652,-4.84261875233118,"placebo countries","NL",NA,NA
+"all","E1","diesel",NA,0.839012112205914,-0.0194979267628155,"placebo countries","PT",NA,NA
+"all","E1","diesel",NA,-6.09410743319484,-6.21389590172153,"placebo countries","SI",NA,NA
+"all","E1","diesel",NA,-3.03325871297488,-3.36918591230017,"placebo countries","SK",NA,NA
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-03-02,-0.861721400695616
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-03-09,2.15045762776488
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-03-16,5.277288297471
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-03-23,8.76194819599391
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-03-30,7.7471090830753
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-04-06,5.42620970533121
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-04-13,1.22753221953724
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-04-20,-2.54907744756575
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-04-27,-4.55676898100506
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-05-04,-2.85939918923239
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-05-11,-1.16576628031311
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-05-18,-1.2688424521774
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-05-25,0.447325419742403
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-06-01,-0.524151048486283
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-06-08,-1.89568430901257
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-06-15,-2.89119149465945
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-06-22,-5.23568369902224
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-06-29,-7.11923385659568
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-07-06,-6.84089790422423
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-07-13,-2.70436441646961
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-07-20,0.123421828022546
+"selected","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-07-27,2.69093435582242
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-03-02,-4.13596222525678
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-03-09,1.16802830218609
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-03-16,4.46078476463474
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-03-23,12.14318123195
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-03-30,14.5664439017254
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-04-06,17.0912195076634
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-04-13,14.9351751856556
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-04-20,10.9911515428022
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-04-27,6.63999176796409
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-05-04,3.32167881946598
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-05-11,0.618137042554796
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-05-18,-4.12795953254387
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-05-25,-3.67072060629185
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-06-01,-5.25932609238653
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-06-08,-5.44575065077792
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-06-15,-5.4603925464929
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-06-22,-8.78262909237256
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-06-29,-10.6627863542403
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-07-06,-9.45835337053532
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-07-13,-4.27919755015018
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-07-20,-0.273404975762908
+"selected","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-07-27,2.86800597615863
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-03-02,1.87874017927808
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-03-09,3.97922573704595
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-03-16,6.03174705888103
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-03-23,6.85974512675536
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-03-30,6.10941117086298
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-04-06,4.22329850189753
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-04-13,1.0442979542444
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-04-20,-1.93129328691796
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-04-27,-3.54743699843823
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-05-04,-2.72405849447486
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-05-11,-1.72671856889957
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-05-18,-0.681883344620334
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-05-25,0.323202125076546
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-06-01,-0.517801770953622
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-06-08,-1.45382509661894
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-06-15,-2.63023464663579
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-06-22,-3.96105124460038
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-06-29,-4.55018945984184
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-07-06,-4.1349450351862
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-07-13,-1.39172398404081
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-07-20,0.3548234818484
+"all","E1","petrol",NA,NA,NA,"placebo dates",NA,2026-07-27,1.92431985073654
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-03-02,2.94393230518203
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-03-09,6.88117804787093
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-03-16,9.13893713530763
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-03-23,12.1378101114046
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-03-30,13.3227931216541
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-04-06,13.5378869649185
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-04-13,11.3852882286832
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-04-20,7.93887161236926
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-04-27,4.29794136062039
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-05-04,1.51475461351191
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-05-11,-1.18006530721686
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-05-18,-4.11446405283229
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-05-25,-4.881359301835
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-06-01,-6.41171206936354
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-06-08,-6.80184358613519
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-06-15,-7.10414302259572
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-06-22,-8.44459263669067
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-06-29,-8.44904083952693
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-07-06,-6.26073213325611
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-07-13,-1.70444405079741
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-07-20,1.59116742383267
+"all","E1","diesel",NA,NA,NA,"placebo dates",NA,2026-07-27,4.0805592056098
+"selected","E2","petrol","BE",-5.5539114973303,-6.79469651930853,"leave-one-out",NA,NA,NA
+"selected","E2","diesel","BE",-13.7052951787425,-14.3276162597972,"leave-one-out",NA,NA,NA
+"selected","E2","petrol","FI",-6.11045860263736,-6.93984389949502,"leave-one-out",NA,NA,NA
+"selected","E2","diesel","FI",-12.1857699546427,-11.9236142866632,"leave-one-out",NA,NA,NA
+"selected","E2","petrol","LT",-5.54909991415066,-6.72688235804172,"leave-one-out",NA,NA,NA
+"selected","E2","diesel","LT",-12.13970586988,-12.4494583668408,"leave-one-out",NA,NA,NA
+"selected","E2","petrol","LU",-6.27747464026349,-7.37116774377701,"leave-one-out",NA,NA,NA
+"selected","E2","diesel","LU",-17.8663997903242,-18.2642858571897,"leave-one-out",NA,NA,NA
+"selected","E2","petrol","NL",-5.49350601814948,-6.39761160700497,"leave-one-out",NA,NA,NA
+"selected","E2","diesel","NL",-14.1896997819507,-14.4454283905441,"leave-one-out",NA,NA,NA
+"all","E2","petrol","AT",-10.6892883899262,-11.1666269530088,"leave-one-out",NA,NA,NA
+"all","E2","diesel","AT",-13.5210616261012,-13.4795643698156,"leave-one-out",NA,NA,NA
+"all","E2","petrol","BE",-10.6915901636662,-11.1848908185346,"leave-one-out",NA,NA,NA
+"all","E2","diesel","BE",-13.5533031660721,-13.5472496637619,"leave-one-out",NA,NA,NA
+"all","E2","petrol","CY",-10.2566945924909,-10.7663309321809,"leave-one-out",NA,NA,NA
+"all","E2","diesel","CY",-13.3148427469283,-13.2393864553373,"leave-one-out",NA,NA,NA
+"all","E2","petrol","DE",-10.5767664296984,-11.0580649078638,"leave-one-out",NA,NA,NA
+"all","E2","diesel","DE",-13.4390222612424,-13.3962313539062,"leave-one-out",NA,NA,NA
+"all","E2","petrol","EE",-10.4729166902457,-10.9504313690972,"leave-one-out",NA,NA,NA
+"all","E2","diesel","EE",-13.8370796215965,-13.8183361474224,"leave-one-out",NA,NA,NA
+"all","E2","petrol","ES",-10.2625570596823,-10.7629217351767,"leave-one-out",NA,NA,NA
+"all","E2","diesel","ES",-13.4685626184443,-13.4201612260577,"leave-one-out",NA,NA,NA
+"all","E2","petrol","FI",-10.6434617206316,-11.0994269796639,"leave-one-out",NA,NA,NA
+"all","E2","diesel","FI",-13.5111865820797,-13.3683225515268,"leave-one-out",NA,NA,NA
+"all","E2","petrol","FR",-10.4948399742564,-11.0045857728921,"leave-one-out",NA,NA,NA
+"all","E2","diesel","FR",-13.4127386871163,-13.3927974770342,"leave-one-out",NA,NA,NA
+"all","E2","petrol","GR",-10.5842409088127,-11.0892316474628,"leave-one-out",NA,NA,NA
+"all","E2","diesel","GR",-13.6963270991739,-13.6454354652019,"leave-one-out",NA,NA,NA
+"all","E2","petrol","HR",-10.7310253692006,-11.1589749591159,"leave-one-out",NA,NA,NA
+"all","E2","diesel","HR",-13.1746350970525,-13.1748473506783,"leave-one-out",NA,NA,NA
+"all","E2","petrol","IE",-10.4530521961551,-11.0195173683907,"leave-one-out",NA,NA,NA
+"all","E2","diesel","IE",-12.9515841317585,-12.8582585473698,"leave-one-out",NA,NA,NA
+"all","E2","petrol","LT",-10.6024345987931,-11.0980239599399,"leave-one-out",NA,NA,NA
+"all","E2","diesel","LT",-13.4758621005036,-13.4298686135173,"leave-one-out",NA,NA,NA
+"all","E2","petrol","LU",-10.6266063813315,-11.1026891786448,"leave-one-out",NA,NA,NA
+"all","E2","diesel","LU",-13.4659641094362,-13.4275461930652,"leave-one-out",NA,NA,NA
+"all","E2","petrol","LV",-10.4851436478779,-10.9662612259402,"leave-one-out",NA,NA,NA
+"all","E2","diesel","LV",-13.2854589343231,-13.254029443739,"leave-one-out",NA,NA,NA
+"all","E2","petrol","MT",-10.8292385392769,-11.3636847343293,"leave-one-out",NA,NA,NA
+"all","E2","diesel","MT",-14.1108413055612,-14.0763165768015,"leave-one-out",NA,NA,NA
+"all","E2","petrol","NL",-10.6109007507007,-11.0910370965768,"leave-one-out",NA,NA,NA
+"all","E2","diesel","NL",-13.5996123075203,-13.544110457903,"leave-one-out",NA,NA,NA
+"all","E2","petrol","PT",-10.6007633401232,-11.0820186463645,"leave-one-out",NA,NA,NA
+"all","E2","diesel","PT",-13.4709600461028,-13.4602125124189,"leave-one-out",NA,NA,NA
+"all","E2","petrol","SI",-10.6016466192205,-11.0278802084734,"leave-one-out",NA,NA,NA
+"all","E2","diesel","SI",-14.1094354702261,-14.0946372393121,"leave-one-out",NA,NA,NA
+"all","E2","petrol","SK",-10.6052459250411,-11.0855663166822,"leave-one-out",NA,NA,NA
+"all","E2","diesel","SK",-13.5962827928662,-13.591488208217,"leave-one-out",NA,NA,NA
+"selected","E2","petrol",NA,2.0118971471004,1.29100148624389,"placebo countries","BE",NA,NA
+"selected","E2","petrol",NA,0.166902946931805,1.30995611471948,"placebo countries","FI",NA,NA
+"selected","E2","petrol",NA,2.27547798793153,1.75441585637833,"placebo countries","LT",NA,NA
+"selected","E2","petrol",NA,-0.617534533747127,-1.38486505879829,"placebo countries","LU",NA,NA
+"selected","E2","petrol",NA,-4.54281969657171,-3.75911528405403,"placebo countries","NL",NA,NA
+"selected","E2","diesel",NA,-1.00074773004237,-2.28229164899237,"placebo countries","BE",NA,NA
+"selected","E2","diesel",NA,3.31876272103827,5.85450898831983,"placebo countries","FI",NA,NA
+"selected","E2","diesel",NA,1.94806232169624,1.80030716604317,"placebo countries","LT",NA,NA
+"selected","E2","diesel",NA,3.58582680228481,2.09084363805876,"placebo countries","LU",NA,NA
+"selected","E2","diesel",NA,-5.86353117669606,-5.67433374610586,"placebo countries","NL",NA,NA
+"all","E2","petrol",NA,-4.26615101375908,-4.16501872108401,"placebo countries","AT",NA,NA
+"all","E2","petrol",NA,-3.45945432835672,-3.63768915289064,"placebo countries","BE",NA,NA
+"all","E2","petrol",NA,4.94024802992208,4.62971952072298,"placebo countries","CY",NA,NA
+"all","E2","petrol",NA,4.61597913559105,4.46978918869003,"placebo countries","DE",NA,NA
+"all","E2","petrol",NA,1.44661645390813,1.53173237585364,"placebo countries","EE",NA,NA
+"all","E2","petrol",NA,3.07988920672013,2.92183632321589,"placebo countries","ES",NA,NA
+"all","E2","petrol",NA,-0.450695187502587,0.662384164743971,"placebo countries","FI",NA,NA
+"all","E2","petrol",NA,0.771889754989084,0.454504385792363,"placebo countries","FR",NA,NA
+"all","E2","petrol",NA,-0.0830822869198792,-0.305109990203941,"placebo countries","GR",NA,NA
+"all","E2","petrol",NA,-1.27409084728441,-0.667484669547958,"placebo countries","HR",NA,NA
+"all","E2","petrol",NA,1.2958873089547,0.502813465443001,"placebo countries","IE",NA,NA
+"all","E2","petrol",NA,-0.325529795759002,-0.51356734824086,"placebo countries","LT",NA,NA
+"all","E2","petrol",NA,-1.78710432853507,-2.3108920407042,"placebo countries","LU",NA,NA
+"all","E2","petrol",NA,2.89578475933572,3.06213489849811,"placebo countries","LV",NA,NA
+"all","E2","petrol",NA,-6.77198476713563,-7.76621994065636,"placebo countries","MT",NA,NA
+"all","E2","petrol",NA,-5.55853862752864,-4.51881868255773,"placebo countries","NL",NA,NA
+"all","E2","petrol",NA,1.78738587168825,1.90603720966841,"placebo countries","PT",NA,NA
+"all","E2","petrol",NA,0.0530117139697324,0.603148861730266,"placebo countries","SI",NA,NA
+"all","E2","petrol",NA,-0.522714879271531,-0.452515187608382,"placebo countries","SK",NA,NA
+"all","E2","diesel",NA,-2.05978999655962,-1.96346580777418,"placebo countries","AT",NA,NA
+"all","E2","diesel",NA,-1.39642183593795,-2.03326552017168,"placebo countries","BE",NA,NA
+"all","E2","diesel",NA,3.38066476205085,3.97822247682873,"placebo countries","CY",NA,NA
+"all","E2","diesel",NA,3.9950298646617,4.1701237162752,"placebo countries","DE",NA,NA
+"all","E2","diesel",NA,-7.15489867850993,-7.68848795108898,"placebo countries","EE",NA,NA
+"all","E2","diesel",NA,0.321019395530522,0.452792836392576,"placebo countries","ES",NA,NA
+"all","E2","diesel",NA,-0.80803421923573,1.59343193210596,"placebo countries","FI",NA,NA
+"all","E2","diesel",NA,1.22611653334247,0.879267031690909,"placebo countries","FR",NA,NA
+"all","E2","diesel",NA,-3.13118817486824,-2.96669603456943,"placebo countries","GR",NA,NA
+"all","E2","diesel",NA,3.40315350664214,2.86551031971998,"placebo countries","HR",NA,NA
+"all","E2","diesel",NA,8.98666227125163,9.75237282869321,"placebo countries","IE",NA,NA
+"all","E2","diesel",NA,0.406311658259467,0.551517457032275,"placebo countries","LT",NA,NA
+"all","E2","diesel",NA,-2.52573840093851,-3.49196002617881,"placebo countries","LU",NA,NA
+"all","E2","diesel",NA,5.56092169740351,5.37390414872536,"placebo countries","LV",NA,NA
+"all","E2","diesel",NA,-3.66417750094829,-3.46488881766885,"placebo countries","MT",NA,NA
+"all","E2","diesel",NA,-3.51153661286423,-3.06175311935259,"placebo countries","NL",NA,NA
+"all","E2","diesel",NA,0.718042442539758,-0.142304206064562,"placebo countries","PT",NA,NA
+"all","E2","diesel",NA,-5.58694798085617,-5.78318800974968,"placebo countries","SI",NA,NA
+"all","E2","diesel",NA,-1.11019945937154,-1.59323582149515,"placebo countries","SK",NA,NA
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-03-02,-3.02113222378162
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-03-09,0.488663170049636
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-03-16,3.22051856585893
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-03-23,5.85206309942388
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-03-30,3.11248275591525
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-04-06,2.79137341131753
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-04-13,-0.539964347147215
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-04-20,-5.20722891729218
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-04-27,-7.11331061245573
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-05-04,-4.48349799317922
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-05-11,2.38325909001737
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-05-18,5.6884623104843
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-05-25,6.33970987358397
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-06-01,-1.80070693570361
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-06-08,-3.20363994620457
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-06-15,-1.92857795406565
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-06-22,-3.74663869983897
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-06-29,-6.21526671092313
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-07-06,-3.53609452810014
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-07-13,-1.44951959671297
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-07-20,5.08265432965273
+"selected","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-07-27,6.46831876113185
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-03-02,-5.88522568936048
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-03-09,1.73397294214598
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-03-16,2.18975244780243
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-03-23,9.95846420936052
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-03-30,9.56019949443705
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-04-06,13.7297132856174
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-04-13,12.4492420719752
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-04-20,10.4462957123763
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-04-27,-4.70552353549019
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-05-04,-7.18452701686626
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-05-11,-3.03397089892559
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-05-18,-4.90415355371231
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-05-25,-2.34938924737321
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-06-01,-1.52685801820878
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-06-08,0.0158399432110851
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-06-15,-2.96350569489999
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-06-22,-8.11329383059516
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-06-29,-11.9826555009345
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-07-06,-9.32368921529594
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-07-13,4.31163368001207
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-07-20,7.37613371683257
+"selected","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-07-27,6.06358091700379
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-03-02,3.30022845350534
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-03-09,4.85277191992764
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-03-16,5.23187321380448
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-03-23,5.51030133501335
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-03-30,3.34757698204444
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-04-06,1.4319227835344
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-04-13,-2.90456602168646
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-04-20,-3.77729131626865
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-04-27,-4.00535683887155
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-05-04,-3.12474432128526
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-05-11,-0.707000653107341
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-05-18,-0.378933408108077
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-05-25,-1.24421827643335
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-06-01,-1.68197386278104
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-06-08,-2.37103212078725
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-06-15,-3.42721256917873
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-06-22,-3.07415173958168
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-06-29,-2.42086671232118
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-07-06,-1.64882138965345
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-07-13,1.07447327906453
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-07-20,0.699505183779193
+"all","E2","petrol",NA,NA,NA,"placebo dates",NA,2026-07-27,0.893421608576393
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-03-02,4.50284421306687
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-03-09,9.76920413015895
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-03-16,3.72687513510577
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-03-23,6.96604903965773
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-03-30,7.90164816404275
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-04-06,9.4473668122568
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-04-13,4.83140988799435
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-04-20,2.27682164560768
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-04-27,-1.68090525491303
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-05-04,-2.79132918437819
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-05-11,-3.34597245627374
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-05-18,-4.88852394772935
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-05-25,-4.32185599337462
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-06-01,-3.18339943156632
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-06-08,-2.48245998668858
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-06-15,-3.03352221116698
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-06-22,-6.15619751099315
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-06-29,-7.40645520778162
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-07-06,-3.6987753244549
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-07-13,3.94191005119294
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-07-20,3.97636387776651
+"all","E2","diesel",NA,NA,NA,"placebo dates",NA,2026-07-27,3.61193804825489

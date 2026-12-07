@@ -71,7 +71,7 @@ def load_series():
 # --------------------------------------------------------------------- F1
 def fig1():
     fd, _ = load_series()
-    d = fd.filter(pl.col("date") <= config.ANALYSIS_TO)
+    d = fd.filter(pl.col("date") <= config.OCTOBER_TO)
     fig = go.Figure()
     for fuel, name, color in (
         ("Benzina", "Petrol", O_BLUE),
@@ -85,7 +85,7 @@ def fig1():
     for x0, x1, lvl in [
         (config.CAP_DATE, config.GASOLIO_TAX_BACK, 2.200),
         (config.GASOLIO_TAX_BACK, config.GASOLIO_TAX_CUT, 2.261),
-        (config.GASOLIO_TAX_CUT, config.ANALYSIS_TO, 2.212),
+        (config.GASOLIO_TAX_CUT, config.OCTOBER_TO, 2.212),
     ]:
         fig.add_shape(type="line", x0=x0, x1=x1, y0=lvl, y1=lvl,
                       line=dict(color=O_VERM, width=1.6, dash="dot"))
@@ -112,8 +112,8 @@ def fig1():
 # --------------------------------------------------------------------- F2
 def fig2():
     fd, oil = load_series()
-    d = fd.filter(pl.col("date") <= config.ANALYSIS_TO)
-    o = oil.filter(pl.col("date") <= config.ANALYSIS_TO)
+    d = fd.filter(pl.col("date") <= config.OCTOBER_TO)
+    o = oil.filter(pl.col("date") <= config.OCTOBER_TO)
     fig = make_subplots(rows=2, cols=1, shared_xaxes=True,
                         vertical_spacing=0.06)
     fig.add_trace(go.Scatter(

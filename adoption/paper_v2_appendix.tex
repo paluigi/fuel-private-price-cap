@@ -2,7 +2,7 @@
 % Sources: output/tables/{ardl,inflation}*_summary/sensitivity.csv,
 % counterfactual_daily.csv, backtest_origins.csv, spec_robustness.csv,
 % spec_range.csv, cf_bands_bootstrap.csv, event_study_coefs.csv,
-% revision/{threshold_boundary_counts,price_endings_*,dispersion_summary}.csv
+% revision/{threshold_boundary_counts,price_endings_*}.csv
 
 % ---------- appendix tables (v2) ----------
 \begin{table}[htbp]
@@ -14,19 +14,19 @@
 Event time & $\hat\beta_k$ & Std.~error \\
 \midrule
 Day -7 & -0.002 & 0.001 \\
-Day -6 & -0.002 & 0.001 \\
+Day -6 & -0.003 & 0.001 \\
 Day -5 & -0.003* & 0.001 \\
 Day -4 & -0.003* & 0.001 \\
-Day -3 & -0.004** & 0.001 \\
+Day -3 & -0.004* & 0.001 \\
 Day -2 & -0.004** & 0.001 \\
 Day +0 & +0.193*** & 0.037 \\
 Day +1 & +0.243*** & 0.037 \\
 Day +2 & +0.277*** & 0.037 \\
-Day +3 & +0.451 & 0.046 \\
-Day +4 & +0.492 & 0.044 \\
-Day +5 & +0.507 & 0.042 \\
-Day +6 & +0.509 & 0.042 \\
-Day +7 & +0.527 & 0.040 \\
+Day +3 & +0.451*** & 0.046 \\
+Day +4 & +0.492*** & 0.044 \\
+Day +5 & +0.507*** & 0.042 \\
+Day +6 & +0.509*** & 0.042 \\
+Day +7 & +0.526*** & 0.040 \\
 \bottomrule
 \end{tabular}
 
@@ -127,22 +127,22 @@ walk.
 \toprule
 Fuel & Ceiling & Price & Obs. & Share \\
 \midrule
-Petrol & 2.0 & 1.998 & 2\,940 & 0.45\% \\
-Petrol & 2.0 & 1.999 & 108\,281 & 16.69\% \\
-Petrol & 2.0 & 2.0 & 143 & 0.02\% \\
-Petrol & 2.0 & 2.001 & 33 & 0.01\% \\
-Diesel & 2.2 & 2.198 & 173 & 0.11\% \\
-Diesel & 2.2 & 2.199 & 10\,310 & 6.35\% \\
+Petrol & 2.0 & 1.998 & 2\,698 & 0.40\% \\
+Petrol & 2.0 & 1.999 & 112\,979 & 16.88\% \\
+Petrol & 2.0 & 2.0 & 146 & 0.02\% \\
+Petrol & 2.0 & 2.001 & 35 & 0.01\% \\
+Diesel & 2.2 & 2.198 & 140 & 0.09\% \\
+Diesel & 2.2 & 2.199 & 10\,104 & 6.43\% \\
 Diesel & 2.2 & 2.2 & 14 & 0.01\% \\
 Diesel & 2.2 & 2.201 & 0 & 0.00\% \\
-Diesel & 2.212 & 2.21 & 107 & 0.13\% \\
+Diesel & 2.261 & 2.259 & 37\,082 & 8.59\% \\
+Diesel & 2.261 & 2.26 & 692 & 0.16\% \\
+Diesel & 2.261 & 2.261 & 260 & 0.06\% \\
+Diesel & 2.261 & 2.262 & 48 & 0.01\% \\
+Diesel & 2.212 & 2.21 & 103 & 0.13\% \\
 Diesel & 2.212 & 2.211 & 0 & 0.00\% \\
 Diesel & 2.212 & 2.212 & 4 & 0.01\% \\
 Diesel & 2.212 & 2.213 & 0 & 0.00\% \\
-Diesel & 2.261 & 2.259 & 34\,332 & 8.46\% \\
-Diesel & 2.261 & 2.26 & 665 & 0.16\% \\
-Diesel & 2.261 & 2.261 & 229 & 0.06\% \\
-Diesel & 2.261 & 2.262 & 44 & 0.01\% \\
 \bottomrule
 \end{tabular}
 
@@ -150,21 +150,21 @@ Diesel & 2.261 & 2.262 & 44 & 0.01\% \\
 \footnotesize Shares within each fuel--ceiling segment; compliance is
 strict, so the ceiling price itself is not compliant. The bunching bin
 (one tenth of a cent below the ceiling: 1.999, 2.199, 2.260, 2.211)
-concentrates up to 17.9\% of petrol observations.
+concentrates up to \pnBunchPetrolPct\% of petrol observations.
 \end{table}
 
 \begin{table}[htbp]
 \centering\small
-\caption{Most frequent price endings before and after the cap (share of observations)}
+\caption{Most frequent prices, to three decimals, before and after the cap (share of the fuel's observations)}
 \label{tab:endings}
-\begin{tabular}{lllll}
+\begin{tabular}{llllll}
 \toprule
-Window & Fuel & \multicolumn{3}{l}{Top endings (cent-decimal: share)} \\
+Window & Fuel & \multicolumn{4}{l}{Most frequent prices (euro per litre: share of the fuel's observations)} \\
 \midrule
-Pre-cap (1--27 Sep) & Petrol & .10: 3.9\% & .15: 3.7\% & .16: 3.5\% \\
-Pre-cap (1--27 Sep) & Diesel & .20: 3.7\% & .17: 2.5\% & .35: 2.5\% \\
-Post-cap (28 Sep--31 Oct) & Petrol & .99: 17.5\% & .00: 11.0\% & .10: 3.0\% \\
-Post-cap (28 Sep--31 Oct) & Diesel & .19: 11.1\% & .25: 7.6\% & .30: 4.5\% \\
+Pre-cap (1--27 Sep) & Petrol & 2.099: 6.4\% & 2.159: 6.1\% & 2.149: 5.8\% & 2.139: 5.2\% \\
+Pre-cap (1--27 Sep) & Diesel & 2.199: 6.4\% & 2.349: 4.1\% & 2.169: 4.0\% & 2.179: 3.8\% \\
+Post-cap (28 Sep--31 Oct) & Petrol & 1.990: 19.8\% & 1.999: 16.9\% & 1.989: 7.8\% & 1.994: 6.6\% \\
+Post-cap (28 Sep--31 Oct) & Diesel & 2.190: 16.4\% & 2.249: 7.8\% & 2.299: 7.7\% & 2.259: 6.6\% \\
 \bottomrule
 \end{tabular}
 \end{table}

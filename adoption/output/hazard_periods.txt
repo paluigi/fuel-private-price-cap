@@ -1,0 +1,314 @@
+== Coefficients by period: estimate (standard error) ==
+   window         sample    spec      covariate            all             p1
+ extended            all oct_nov    pre_gap_10c           <NA>           <NA>
+ extended            all oct_nov     nn_dist_km           <NA>           <NA>
+ extended            all oct_nov cap_dist_km_d0           <NA>           <NA>
+ extended            all oct_nov       pop_1000           <NA>           <NA>
+ extended            all oct_nov       chain_10           <NA>           <NA>
+ extended            all     one    pre_gap_10c -0.653 (0.039)           <NA>
+ extended            all     one     nn_dist_km -0.095 (0.009)           <NA>
+ extended            all     one cap_dist_km_d0 -0.030 (0.004)           <NA>
+ extended            all     one       pop_1000  0.008 (0.003)           <NA>
+ extended            all     one       chain_10  0.007 (0.002)           <NA>
+ extended            all  weekly    pre_gap_10c           <NA> -0.741 (0.071)
+ extended            all  weekly     nn_dist_km           <NA> -0.102 (0.016)
+ extended            all  weekly cap_dist_km_d0           <NA> -0.015 (0.007)
+ extended            all  weekly       pop_1000           <NA>  0.016 (0.004)
+ extended            all  weekly       chain_10           <NA>  0.007 (0.002)
+ extended non_announcing oct_nov    pre_gap_10c           <NA>           <NA>
+ extended non_announcing oct_nov     nn_dist_km           <NA>           <NA>
+ extended non_announcing oct_nov cap_dist_km_d0           <NA>           <NA>
+ extended non_announcing oct_nov       pop_1000           <NA>           <NA>
+ extended non_announcing oct_nov       chain_10           <NA>           <NA>
+ extended non_announcing     one    pre_gap_10c -0.771 (0.044)           <NA>
+ extended non_announcing     one     nn_dist_km -0.109 (0.011)           <NA>
+ extended non_announcing     one cap_dist_km_d0 -0.029 (0.006)           <NA>
+ extended non_announcing     one       pop_1000  0.013 (0.004)           <NA>
+ extended non_announcing     one       chain_10  0.032 (0.009)           <NA>
+ extended non_announcing  weekly    pre_gap_10c           <NA> -0.961 (0.082)
+ extended non_announcing  weekly     nn_dist_km           <NA> -0.133 (0.019)
+ extended non_announcing  weekly cap_dist_km_d0           <NA> -0.005 (0.008)
+ extended non_announcing  weekly       pop_1000           <NA>  0.024 (0.006)
+ extended non_announcing  weekly       chain_10           <NA>  0.031 (0.013)
+ extended    white_pumps oct_nov    pre_gap_10c           <NA>           <NA>
+ extended    white_pumps oct_nov     nn_dist_km           <NA>           <NA>
+ extended    white_pumps oct_nov cap_dist_km_d0           <NA>           <NA>
+ extended    white_pumps oct_nov       pop_1000           <NA>           <NA>
+ extended    white_pumps oct_nov       chain_10           <NA>           <NA>
+ extended    white_pumps     one    pre_gap_10c -1.084 (0.098)           <NA>
+ extended    white_pumps     one     nn_dist_km -0.125 (0.017)           <NA>
+ extended    white_pumps     one cap_dist_km_d0 -0.034 (0.008)           <NA>
+ extended    white_pumps     one       pop_1000  0.014 (0.007)           <NA>
+ extended    white_pumps     one       chain_10  0.039 (0.028)           <NA>
+ extended    white_pumps  weekly    pre_gap_10c           <NA> -1.968 (0.133)
+ extended    white_pumps  weekly     nn_dist_km           <NA> -0.131 (0.046)
+ extended    white_pumps  weekly cap_dist_km_d0           <NA> -0.073 (0.025)
+ extended    white_pumps  weekly       pop_1000           <NA>  0.019 (0.017)
+ extended    white_pumps  weekly       chain_10           <NA>  0.079 (0.043)
+ headline            all     one    pre_gap_10c -0.737 (0.049)           <NA>
+ headline            all     one     nn_dist_km -0.112 (0.010)           <NA>
+ headline            all     one cap_dist_km_d0 -0.031 (0.005)           <NA>
+ headline            all     one       pop_1000  0.009 (0.003)           <NA>
+ headline            all     one       chain_10  0.007 (0.002)           <NA>
+ headline            all  weekly    pre_gap_10c           <NA> -0.733 (0.071)
+ headline            all  weekly     nn_dist_km           <NA> -0.104 (0.016)
+ headline            all  weekly cap_dist_km_d0           <NA> -0.015 (0.007)
+ headline            all  weekly       pop_1000           <NA>  0.015 (0.004)
+ headline            all  weekly       chain_10           <NA>  0.007 (0.002)
+ headline non_announcing     one    pre_gap_10c -0.943 (0.057)           <NA>
+ headline non_announcing     one     nn_dist_km -0.129 (0.014)           <NA>
+ headline non_announcing     one cap_dist_km_d0 -0.029 (0.006)           <NA>
+ headline non_announcing     one       pop_1000  0.014 (0.004)           <NA>
+ headline non_announcing     one       chain_10  0.033 (0.009)           <NA>
+ headline non_announcing  weekly    pre_gap_10c           <NA> -0.943 (0.082)
+ headline non_announcing  weekly     nn_dist_km           <NA> -0.136 (0.019)
+ headline non_announcing  weekly cap_dist_km_d0           <NA> -0.005 (0.007)
+ headline non_announcing  weekly       pop_1000           <NA>  0.023 (0.006)
+ headline non_announcing  weekly       chain_10           <NA>  0.031 (0.013)
+ headline    white_pumps     one    pre_gap_10c -1.549 (0.113)           <NA>
+ headline    white_pumps     one     nn_dist_km -0.160 (0.026)           <NA>
+ headline    white_pumps     one cap_dist_km_d0 -0.051 (0.012)           <NA>
+ headline    white_pumps     one       pop_1000  0.006 (0.009)           <NA>
+ headline    white_pumps     one       chain_10  0.058 (0.034)           <NA>
+ headline    white_pumps  weekly    pre_gap_10c           <NA> -1.885 (0.129)
+ headline    white_pumps  weekly     nn_dist_km           <NA> -0.139 (0.046)
+ headline    white_pumps  weekly cap_dist_km_d0           <NA> -0.069 (0.025)
+ headline    white_pumps  weekly       pop_1000           <NA>  0.018 (0.016)
+ headline    white_pumps  weekly       chain_10           <NA>  0.079 (0.044)
+             p2             p3             p4            oct            nov
+           <NA>           <NA>           <NA> -0.745 (0.049) -0.341 (0.044)
+           <NA>           <NA>           <NA> -0.111 (0.010) -0.059 (0.012)
+           <NA>           <NA>           <NA> -0.031 (0.005) -0.031 (0.006)
+           <NA>           <NA>           <NA>  0.010 (0.003) -0.010 (0.007)
+           <NA>           <NA>           <NA>  0.007 (0.002)  0.014 (0.009)
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+ -0.956 (0.104) -0.551 (0.082) -0.574 (0.061)           <NA>           <NA>
+ -0.113 (0.016) -0.110 (0.029) -0.137 (0.019)           <NA>           <NA>
+ -0.043 (0.007) -0.068 (0.010) -0.050 (0.009)           <NA>           <NA>
+  0.001 (0.006)  0.004 (0.009) -0.005 (0.007)           <NA>           <NA>
+  0.007 (0.004)  0.000 (0.012)  0.006 (0.002)           <NA>           <NA>
+           <NA>           <NA>           <NA> -0.959 (0.058) -0.347 (0.050)
+           <NA>           <NA>           <NA> -0.126 (0.014) -0.079 (0.014)
+           <NA>           <NA>           <NA> -0.029 (0.006) -0.029 (0.006)
+           <NA>           <NA>           <NA>  0.014 (0.004) -0.003 (0.008)
+           <NA>           <NA>           <NA>  0.033 (0.009)  0.016 (0.007)
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+ -1.201 (0.125) -1.055 (0.094) -0.577 (0.072)           <NA>           <NA>
+ -0.116 (0.022) -0.077 (0.031) -0.139 (0.022)           <NA>           <NA>
+ -0.047 (0.010) -0.074 (0.015) -0.058 (0.010)           <NA>           <NA>
+  0.007 (0.008) -0.009 (0.010) -0.004 (0.008)           <NA>           <NA>
+  0.045 (0.015)  0.032 (0.010)  0.023 (0.014)           <NA>           <NA>
+           <NA>           <NA>           <NA> -1.625 (0.119) -0.419 (0.077)
+           <NA>           <NA>           <NA> -0.150 (0.025) -0.102 (0.021)
+           <NA>           <NA>           <NA> -0.054 (0.012) -0.022 (0.009)
+           <NA>           <NA>           <NA>  0.004 (0.009)  0.028 (0.011)
+           <NA>           <NA>           <NA>  0.058 (0.034) -0.070 (0.012)
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+ -2.007 (0.179) -1.285 (0.176) -0.734 (0.106)           <NA>           <NA>
+ -0.154 (0.039) -0.169 (0.060) -0.179 (0.039)           <NA>           <NA>
+ -0.031 (0.017) -0.095 (0.030) -0.049 (0.015)           <NA>           <NA>
+ -0.024 (0.014) -0.032 (0.023)  0.012 (0.013)           <NA>           <NA>
+  0.051 (0.015)  0.035 (0.060) -0.042 (0.067)           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+ -0.948 (0.104) -0.545 (0.082) -0.564 (0.061)           <NA>           <NA>
+ -0.115 (0.016) -0.112 (0.029) -0.140 (0.019)           <NA>           <NA>
+ -0.043 (0.007) -0.068 (0.010) -0.051 (0.009)           <NA>           <NA>
+  0.001 (0.006)  0.004 (0.009) -0.006 (0.007)           <NA>           <NA>
+  0.007 (0.004)  0.000 (0.012)  0.006 (0.002)           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+ -1.186 (0.124) -1.043 (0.094) -0.559 (0.071)           <NA>           <NA>
+ -0.119 (0.022) -0.080 (0.031) -0.143 (0.022)           <NA>           <NA>
+ -0.047 (0.010) -0.075 (0.015) -0.058 (0.010)           <NA>           <NA>
+  0.006 (0.008) -0.010 (0.010) -0.005 (0.008)           <NA>           <NA>
+  0.045 (0.015)  0.033 (0.010)  0.023 (0.014)           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+           <NA>           <NA>           <NA>           <NA>           <NA>
+ -1.921 (0.174) -1.222 (0.172) -0.661 (0.104)           <NA>           <NA>
+ -0.164 (0.040) -0.181 (0.061) -0.191 (0.040)           <NA>           <NA>
+ -0.029 (0.017) -0.092 (0.029) -0.046 (0.015)           <NA>           <NA>
+ -0.020 (0.014) -0.027 (0.023)  0.016 (0.013)           <NA>           <NA>
+  0.048 (0.016)  0.033 (0.062) -0.046 (0.066)           <NA>           <NA>
+             p5             p6
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+ -0.332 (0.049) -0.354 (0.057)
+ -0.061 (0.015) -0.058 (0.017)
+ -0.039 (0.008) -0.020 (0.008)
+ -0.007 (0.007) -0.022 (0.012)
+  0.019 (0.009) -0.002 (0.005)
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+ -0.339 (0.051) -0.355 (0.066)
+ -0.077 (0.018) -0.083 (0.019)
+ -0.037 (0.008) -0.017 (0.008)
+ -0.001 (0.009) -0.011 (0.013)
+  0.020 (0.008)  0.007 (0.008)
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+ -0.403 (0.083) -0.446 (0.090)
+ -0.098 (0.025) -0.109 (0.028)
+ -0.028 (0.011) -0.014 (0.013)
+  0.027 (0.012)  0.025 (0.013)
+ -0.019 (0.010) -0.214 (0.037)
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+           <NA>           <NA>
+
+== Units and rows of each fit; units at risk and events of every period ==
+   window         sample    spec period units   rows at_risk events
+ extended            all oct_nov    oct 39281 554650   39281  32869
+ extended            all oct_nov    nov 39281 554650    6364   5353
+ extended            all     one    all 39281 554650   39281  38222
+ extended            all  weekly     p1 39281 554650   39281  20924
+ extended            all  weekly     p2 39281 554650   18357   6699
+ extended            all  weekly     p3 39281 554650   11656   2618
+ extended            all  weekly     p4 39281 554650    9017   2628
+ extended            all  weekly     p5 39281 554650    6364   3645
+ extended            all  weekly     p6 39281 554650    2669   1708
+ extended non_announcing oct_nov    oct 24547 388313   24547  19619
+ extended non_announcing oct_nov    nov 24547 388313    4895   4121
+ extended non_announcing     one    all 24547 388313   24547  23740
+ extended non_announcing  weekly     p1 24547 388313   24547  11837
+ extended non_announcing  weekly     p2 24547 388313   12710   4244
+ extended non_announcing  weekly     p3 24547 388313    8466   1582
+ extended non_announcing  weekly     p4 24547 388313    6872   1956
+ extended non_announcing  weekly     p5 24547 388313    4895   2691
+ extended non_announcing  weekly     p6 24547 388313    2165   1430
+ extended    white_pumps oct_nov    oct  5160 142198    5160   3013
+ extended    white_pumps oct_nov    nov  5160 142198    2142   1729
+ extended    white_pumps     one    all  5160 142198    5160   4742
+ extended    white_pumps  weekly     p1  5160 142198    5160   1208
+ extended    white_pumps  weekly     p2  5160 142198    3952    897
+ extended    white_pumps  weekly     p3  5160 142198    3055    314
+ extended    white_pumps  weekly     p4  5160 142198    2738    594
+ extended    white_pumps  weekly     p5  5160 142198    2142   1055
+ extended    white_pumps  weekly     p6  5160 142198    1071    674
+ headline            all     one    all 39281 461084   39281  32869
+ headline            all  weekly     p1 39281 461084   39281  20924
+ headline            all  weekly     p2 39281 461084   18357   6699
+ headline            all  weekly     p3 39281 461084   11656   2618
+ headline            all  weekly     p4 39281 461084    9017   2628
+ headline non_announcing     one    all 24547 314624   24547  19619
+ headline non_announcing  weekly     p1 24547 314624   24547  11837
+ headline non_announcing  weekly     p2 24547 314624   12710   4244
+ headline non_announcing  weekly     p3 24547 314624    8466   1582
+ headline non_announcing  weekly     p4 24547 314624    6872   1956
+ headline    white_pumps     one    all  5160 107717    5160   3013
+ headline    white_pumps  weekly     p1  5160 107717    5160   1208
+ headline    white_pumps  weekly     p2  5160 107717    3952    897
+ headline    white_pumps  weekly     p3  5160 107717    3055    314
+ headline    white_pumps  weekly     p4  5160 107717    2738    594
+
+== October against November (October minus November) ==
+   window         sample      covariate difference std_error statistic
+ extended            all    pre_gap_10c -0.4041000  0.063860  -6.32800
+ extended            all     nn_dist_km -0.0516700  0.015190  -3.40100
+ extended            all cap_dist_km_d0  0.0004756  0.006625   0.07179
+ extended            all       pop_1000  0.0199200  0.007624   2.61200
+ extended            all       chain_10 -0.0073270  0.009165  -0.79940
+ extended            all          joint         NA        NA  75.99000
+ extended non_announcing    pre_gap_10c -0.6119000  0.068730  -8.90400
+ extended non_announcing     nn_dist_km -0.0471300  0.017430  -2.70400
+ extended non_announcing cap_dist_km_d0 -0.0001946  0.007599  -0.02561
+ extended non_announcing       pop_1000  0.0172600  0.008923   1.93400
+ extended non_announcing       chain_10  0.0166800  0.009889   1.68600
+ extended non_announcing          joint         NA        NA  99.14000
+ extended    white_pumps    pre_gap_10c -1.2060000  0.109300 -11.03000
+ extended    white_pumps     nn_dist_km -0.0479000  0.030530  -1.56900
+ extended    white_pumps cap_dist_km_d0 -0.0319200  0.013700  -2.33100
+ extended    white_pumps       pop_1000 -0.0239300  0.013660  -1.75100
+ extended    white_pumps       chain_10  0.1276000  0.040040   3.18600
+ extended    white_pumps          joint         NA        NA 237.20000
+   p_value
+ 2.491e-10
+ 6.712e-04
+ 9.428e-01
+ 8.995e-03
+ 4.240e-01
+ 5.782e-15
+ 5.391e-19
+ 6.859e-03
+ 9.796e-01
+ 5.309e-02
+ 9.171e-02
+ 8.004e-20
+ 2.736e-28
+ 1.167e-01
+ 1.978e-02
+ 7.986e-02
+ 1.441e-03
+ 3.070e-49

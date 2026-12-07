@@ -1,0 +1,54 @@
+status                        max abs diff  file
+identical                                   ardl_results.txt
+same (rounding)                   1.74e-14  ardl_summary.csv
+same (rounding)                   4.40e-14  backtest_daily.csv
+same (rounding)                   1.74e-14  backtest_origins.csv
+same (rounding)                   9.99e-15  cf_bands_bootstrap.csv
+same (rounding)                   1.99e-13  counterfactual_daily.csv
+identical                                   cox_model2_coefficients.csv
+same (rounding)                   6.00e-15  ecm_bounds.csv
+identical                                   ecm_bounds.txt
+differs (expected)                          event_study_coefs.csv
+same (rounding)                   2.14e-13  fuel_daily_prices.csv
+identical                                   hazard_baseline.csv
+same (rounding)                   1.33e-13  hazard_discrete.csv
+identical                                   hazard_discrete.txt
+same (rounding)                   9.95e-14  inflation_days.csv
+same (rounding)                   2.04e-14  inflation_sensitivity.csv
+same (rounding)                   2.04e-14  inflation_summary.csv
+same (rounding)                   1.11e-16  nonadopter_competitiveness.csv
+identical                                   oil_fx_daily.csv
+identical                                   oil_fx_daily_ffill.csv
+identical                                   panel_results.txt
+same (rounding)                   9.94e-15  province_dispersion.csv
+identical                                   revision/brand_compliance_28oct.csv
+identical                                   revision/decomposition_6oct.csv
+same (rounding)                   1.20e-14  revision/definitions_daily_series.csv
+identical                                   revision/dispersion_summary.csv
+same (rounding)                   1.46e-12  revision/group_decomposition.csv
+differs (expected)                          revision/price_endings_post.csv
+differs (expected)                          revision/price_endings_pre.csv
+differs (expected)                          revision/threshold_boundary_counts.csv
+identical                                   revision_cox.txt
+identical                                   revision_diagnostics.txt
+identical                                   revision_lpm.txt
+same (rounding)                   4.23e-09  spec_block_tests.csv
+same (rounding)                   1.99e-13  spec_range.csv
+same (rounding)                   9.95e-14  spec_robustness.csv
+identical                                   spec_robustness.txt
+identical                                   survival_input.csv
+identical                                   tex/paper_appendix_lpm.tex
+differs (expected)                          tex/paper_tables.tex
+identical                                   tex/paper_tables_s6.tex
+differs (expected)                          tex/paper_v2_appendix.tex
+differs (expected)                          tex/paper_v2_extra.tex
+differs (expected)                          tex/paper_v2_tables.tex
+identical                                   uncertainty_results.txt
+not produced by the chain                   revision/policy_thresholds.csv
+not produced by the chain                   revision/tax_calendar.csv
+not produced by the chain                   survival_results.txt
+not produced by the chain                   tex/paper_appendix_ardl.tex
+not produced by the chain                   tex/paper_tables_cf.tex
+not produced by the chain                   tex/paper_tables_infl.tex
+
+45 files compared, 0 differ unexpectedly, 8 as listed, 6 not produced by the chain

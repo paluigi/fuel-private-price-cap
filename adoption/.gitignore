@@ -5,7 +5,16 @@ istat_borders/
 
 # heavyweight derived panels (regenerable)
 output/tables/*.parquet
-output/tables/adoption_panel.csv
+output/tables/adoption_panel*.csv
+output/tables/adoption_person_period_extended.csv
+output/tables/exposure_prices*.csv
+# the station-level layer under the alternative diesel ceiling (D15, point
+# 6): the inputs are regenerable (FUEL_DIESEL_ALT=1), the results are committed
+output/alt_diesel_250/tables/*.parquet
+output/alt_diesel_250/tables/*.csv
+!output/alt_diesel_250/tables/hazard_periods*.csv
+!output/alt_diesel_250/tables/station_models.csv
+!output/alt_diesel_250/tables/exposure_results.csv
 
 # LaTeX build artifacts
 paper.aux

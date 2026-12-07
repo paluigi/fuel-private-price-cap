@@ -117,7 +117,7 @@ def main() -> None:
         brent.join(fx, on="date", how="inner")
         .filter(
             (pl.col("date") >= config.SERIES_FROM)
-            & (pl.col("date") <= config.ANALYSIS_TO)
+            & (pl.col("date") <= config.DATA_TO)
         )
         .sort("date")
         .with_columns(brent_eur=pl.col("brent_usd") / pl.col("usd_per_eur"))
@@ -127,7 +127,7 @@ def main() -> None:
     # calendar-day variant: forward-fill onto the daily fuel-price calendar;
     # drop null-value rows first so holidays inherit the last published values
     calendar = pl.date_range(
-        config.SERIES_FROM, config.ANALYSIS_TO, "1d", eager=True
+        config.SERIES_FROM, config.DATA_TO, "1d", eager=True
     ).alias("date").to_frame()
     ffill = (
         calendar.join_asof(

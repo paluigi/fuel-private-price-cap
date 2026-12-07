@@ -1,14 +1,21 @@
 # fuel-private-price-cap
 
-Analysis of the private (self-imposed) price cap announced by Italian oil
-companies in September 2026, effective **2026-09-28** (included), based on
-station-level fuel price data stored in MongoDB.
+Analysis of the price cap announced by Italian oil companies in September
+2026, effective **2026-09-28** (included), based on the MIMIT station-level
+fuel price registry stored in MongoDB.
 
-The pipeline downloads self-service prices (`isSelf = 1`, Benzina / Gasolio,
-from 2026-07-01), weekly station snapshots and the excise history; cleans,
-enriches and aggregates them; and produces CSV tables plus static Plotly
-charts (PNG only) covering cap compliance, price dynamics (gross and net of
-taxes) by market group, Tipo Impianto, region and individual Bandiera.
+This README describes the descriptive pipeline in `src/fuel_price_cap/`.
+The paper's pipeline is in `adoption/` (`adoption/README.md`; run book
+`revision/reproduction_instructions.md`; variable definitions in
+`revision/data_dictionary.md`).
+
+The descriptive pipeline reads Benzina and Gasolio prices from 2026-07-01
+(the cache holds both service types, `is_self`; its tables are on the
+self-service prices), weekly station snapshots and the excise history;
+cleans, enriches and aggregates them; and produces CSV tables plus static
+Plotly charts (PNG only) covering cap compliance, price dynamics (gross and
+net of taxes) by market group, Tipo Impianto, region and individual
+Bandiera.
 
 ## Usage
 
@@ -45,11 +52,13 @@ output/figures/ # all charts (static PNG; no HTML)
 
 | File | Content |
 |---|---|
-| `data/prices_raw.parquet` | prices as downloaded (date ≥ 2026-07-01, `isSelf=1`, Benzina/Gasolio) |
+| `data/prices_raw.parquet` | prices as downloaded (date ≥ 2026-07-01, Benzina/Gasolio, both service types: `is_self`) |
+| `data/prices_archive.parquet` | the January–June 2026 MIMIT archives in the same layout (`adoption/build_archive_prices.py`) |
+| `data/prices_full_2026.parquet` | archive + cache, 2026-01-01 → 2026-11-30 (`adoption/make_prices_full.py`; input of `adoption/`) |
 | `data/prices_clean.parquet` | raw minus 4-sd outliers |
 | `data/prices_enriched.parquet` | clean + station attributes (as-of), region, group, net price |
 | `data/stations.parquet` | all weekly station snapshots |
-| `data/tax.parquet` | excise change dates (EUR per 1000 l) |
+| `data/tax.parquet` | excise change dates (EUR per 1000 l), from the national rates published by the customs agency (Agenzia delle dogane e dei Monopoli) |
 | `data/province_region.csv` | 107 province sigle → province name → region |
 | `data/brand_groups.csv` | the six explicit brand → group mappings |
 
@@ -116,9 +125,9 @@ output/figures/ # all charts (static PNG; no HTML)
 
 ## Methodology
 
-- **Price field**: `prezzo`, EUR/litre, self-service only. Each (date ×
-  fuel × station) appears at most once in the source, so observations are
-  stations.
+- **Price field**: `prezzo`, EUR/litre; the pipeline selects the
+  self-service prices (`is_self`). Each (date × fuel × station) then
+  appears at most once, so observations are stations.
 - **Outliers**: one pass per (date × fuel) cell; observations with
   `|prezzo − mean| > 4 sd` (ddof=1) are dropped. Cells with fewer than 2
   observations are kept untouched. The audit CSV lists every cell with

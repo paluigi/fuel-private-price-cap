@@ -101,6 +101,12 @@ class Pipeline:
             print(f"Saved {config.PRICES_RAW_PATH.name}, stations.parquet, tax.parquet")
 
         prices, stations, tax = frames
+        # the cache holds both service types; this pipeline's tables are on
+        # self-service prices
+        if "is_self" in prices.columns:
+            n_rows = prices.height
+            prices = prices.filter(pl.col("is_self")).drop("is_self")
+            print(f"self-service prices: {prices.height:,} of {n_rows:,} cached rows")
         fuels = prices["fuel"].unique().sort().to_list()
         print(
             f"prices: {prices.height:,} rows | {prices['date'].min()} → "

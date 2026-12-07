@@ -1,0 +1,169 @@
+fuel,group,prezzo,n,n_group,share
+Benzina,Api-Ip,1.999,44515,132310,33.64
+Benzina,Api-Ip,1.99,22186,132310,16.77
+Benzina,Api-Ip,2.03,8920,132310,6.74
+Benzina,Api-Ip,2.02,4415,132310,3.34
+Benzina,Api-Ip,2.099,3903,132310,2.95
+Benzina,Api-Ip,2.01,3807,132310,2.88
+Benzina,Api-Ip,2.199,2809,132310,2.12
+Benzina,Api-Ip,1.989,2472,132310,1.87
+Benzina,Api-Ip,2.059,1947,132310,1.47
+Benzina,Api-Ip,2.029,1840,132310,1.39
+Benzina,Api-Ip,2.079,1625,132310,1.23
+Benzina,Api-Ip,2.019,1585,132310,1.2
+Benzina,Eni,1.99,112146,146341,76.63
+Benzina,Eni,1.995,26788,146341,18.31
+Benzina,Eni,1.989,1488,146341,1.02
+Benzina,Eni,1.999,1152,146341,0.79
+Benzina,Eni,2.005,579,146341,0.4
+Benzina,Eni,2.159,202,146341,0.14
+Benzina,Eni,1.979,191,146341,0.13
+Benzina,Eni,2.149,163,146341,0.11
+Benzina,Eni,1.994,162,146341,0.11
+Benzina,Eni,1.988,140,146341,0.1
+Benzina,Eni,2.099,111,146341,0.08
+Benzina,Eni,1.984,109,146341,0.07
+Benzina,Esso,1.999,20268,73927,27.42
+Benzina,Esso,1.989,9563,73927,12.94
+Benzina,Esso,2.099,5037,73927,6.81
+Benzina,Esso,2.059,3972,73927,5.37
+Benzina,Esso,2.049,3541,73927,4.79
+Benzina,Esso,1.99,3391,73927,4.59
+Benzina,Esso,2.039,2656,73927,3.59
+Benzina,Esso,2.019,2656,73927,3.59
+Benzina,Esso,2.029,2226,73927,3.01
+Benzina,Esso,2.199,1720,73927,2.33
+Benzina,Esso,2.069,1621,73927,2.19
+Benzina,Esso,2.079,1433,73927,1.94
+Benzina,Other brands,1.999,27851,158402,17.58
+Benzina,Other brands,1.989,13500,158402,8.52
+Benzina,Other brands,2.099,12312,158402,7.77
+Benzina,Other brands,1.99,11366,158402,7.18
+Benzina,Other brands,2.199,4445,158402,2.81
+Benzina,Other brands,2.159,3985,158402,2.52
+Benzina,Other brands,2.059,3970,158402,2.51
+Benzina,Other brands,1.997,3949,158402,2.49
+Benzina,Other brands,2.049,3730,158402,2.35
+Benzina,Other brands,1.979,3338,158402,2.11
+Benzina,Other brands,2.039,3289,158402,2.08
+Benzina,Other brands,2.139,3075,158402,1.94
+Benzina,Q8,1.994,48534,100727,48.18
+Benzina,Q8,1.989,28838,100727,28.63
+Benzina,Q8,1.999,7856,100727,7.8
+Benzina,Q8,2.199,1618,100727,1.61
+Benzina,Q8,2.159,1219,100727,1.21
+Benzina,Q8,2.169,1132,100727,1.12
+Benzina,Q8,2.179,1131,100727,1.12
+Benzina,Q8,2.099,996,100727,0.99
+Benzina,Q8,2.149,932,100727,0.93
+Benzina,Q8,2.189,850,100727,0.84
+Benzina,Q8,2.139,839,100727,0.83
+Benzina,Q8,1.99,636,100727,0.63
+Benzina,Tamoil,1.999,25707,54832,46.88
+Benzina,Tamoil,2.099,4785,54832,8.73
+Benzina,Tamoil,2.019,4011,54832,7.32
+Benzina,Tamoil,1.989,3810,54832,6.95
+Benzina,Tamoil,2.039,1382,54832,2.52
+Benzina,Tamoil,2.049,1145,54832,2.09
+Benzina,Tamoil,2.069,1117,54832,2.04
+Benzina,Tamoil,2.029,1099,54832,2.0
+Benzina,Tamoil,2.059,1014,54832,1.85
+Benzina,Tamoil,1.99,874,54832,1.59
+Benzina,Tamoil,2.139,851,54832,1.55
+Benzina,Tamoil,2.149,832,54832,1.52
+Benzina,White pumps,1.999,10863,101146,10.74
+Benzina,White pumps,2.099,8414,101146,8.32
+Benzina,White pumps,1.989,6217,101146,6.15
+Benzina,White pumps,2.199,4247,101146,4.2
+Benzina,White pumps,2.159,3484,101146,3.44
+Benzina,White pumps,2.059,2667,101146,2.64
+Benzina,White pumps,2.139,2576,101146,2.55
+Benzina,White pumps,2.149,2545,101146,2.52
+Benzina,White pumps,2.169,2458,101146,2.43
+Benzina,White pumps,1.979,2047,101146,2.02
+Benzina,White pumps,2.129,2021,101146,2.0
+Benzina,White pumps,1.99,1861,101146,1.84
+Gasolio,Api-Ip,2.19,17299,132238,13.08
+Gasolio,Api-Ip,2.199,15640,132238,11.83
+Gasolio,Api-Ip,2.229,9906,132238,7.49
+Gasolio,Api-Ip,2.239,8041,132238,6.08
+Gasolio,Api-Ip,2.23,6346,132238,4.8
+Gasolio,Api-Ip,2.299,6271,132238,4.74
+Gasolio,Api-Ip,2.249,5609,132238,4.24
+Gasolio,Api-Ip,2.219,5352,132238,4.05
+Gasolio,Api-Ip,2.259,4776,132238,3.61
+Gasolio,Api-Ip,2.25,4361,132238,3.3
+Gasolio,Api-Ip,2.29,3856,132238,2.92
+Gasolio,Api-Ip,2.21,3794,132238,2.87
+Gasolio,Eni,2.19,99119,146246,67.78
+Gasolio,Eni,2.195,23476,146246,16.05
+Gasolio,Eni,2.21,6446,146246,4.41
+Gasolio,Eni,2.25,4317,146246,2.95
+Gasolio,Eni,2.215,1681,146246,1.15
+Gasolio,Eni,2.255,1666,146246,1.14
+Gasolio,Eni,2.2,1617,146246,1.11
+Gasolio,Eni,2.205,1185,146246,0.81
+Gasolio,Eni,2.189,1057,146246,0.72
+Gasolio,Eni,2.199,787,146246,0.54
+Gasolio,Eni,2.299,297,146246,0.2
+Gasolio,Eni,2.399,256,146246,0.18
+Gasolio,Esso,2.299,9457,73835,12.81
+Gasolio,Esso,2.249,9379,73835,12.7
+Gasolio,Esso,2.259,8015,73835,10.86
+Gasolio,Esso,2.199,6098,73835,8.26
+Gasolio,Esso,2.239,3428,73835,4.64
+Gasolio,Esso,2.279,3231,73835,4.38
+Gasolio,Esso,2.269,2777,73835,3.76
+Gasolio,Esso,2.399,2730,73835,3.7
+Gasolio,Esso,2.219,2289,73835,3.1
+Gasolio,Esso,2.229,2119,73835,2.87
+Gasolio,Esso,2.289,2074,73835,2.81
+Gasolio,Esso,2.19,1666,73835,2.26
+Gasolio,Other brands,2.299,19538,157457,12.41
+Gasolio,Other brands,2.249,15490,157457,9.84
+Gasolio,Other brands,2.259,8903,157457,5.65
+Gasolio,Other brands,2.399,7425,157457,4.72
+Gasolio,Other brands,2.199,6990,157457,4.44
+Gasolio,Other brands,2.19,6589,157457,4.18
+Gasolio,Other brands,2.239,4944,157457,3.14
+Gasolio,Other brands,2.269,4613,157457,2.93
+Gasolio,Other brands,2.279,4567,157457,2.9
+Gasolio,Other brands,2.287,4295,157457,2.73
+Gasolio,Other brands,2.289,3959,157457,2.51
+Gasolio,Other brands,2.359,3410,157457,2.17
+Gasolio,Q8,2.254,32231,100764,31.99
+Gasolio,Q8,2.249,18811,100764,18.67
+Gasolio,Q8,2.209,9451,100764,9.38
+Gasolio,Q8,2.199,7597,100764,7.54
+Gasolio,Q8,2.194,6653,100764,6.6
+Gasolio,Q8,2.259,5149,100764,5.11
+Gasolio,Q8,2.189,4151,100764,4.12
+Gasolio,Q8,2.399,2581,100764,2.56
+Gasolio,Q8,2.299,1325,100764,1.31
+Gasolio,Q8,2.359,893,100764,0.89
+Gasolio,Q8,2.379,881,100764,0.87
+Gasolio,Q8,2.389,812,100764,0.81
+Gasolio,Tamoil,2.259,16374,53623,30.54
+Gasolio,Tamoil,2.199,7700,53623,14.36
+Gasolio,Tamoil,2.299,7547,53623,14.07
+Gasolio,Tamoil,2.249,2619,53623,4.88
+Gasolio,Tamoil,2.279,2406,53623,4.49
+Gasolio,Tamoil,2.229,1897,53623,3.54
+Gasolio,Tamoil,2.399,1771,53623,3.3
+Gasolio,Tamoil,2.269,1737,53623,3.24
+Gasolio,Tamoil,2.219,1708,53623,3.19
+Gasolio,Tamoil,2.239,1262,53623,2.35
+Gasolio,Tamoil,2.359,787,53623,1.47
+Gasolio,Tamoil,2.379,700,53623,1.31
+Gasolio,White pumps,2.299,13221,100830,13.11
+Gasolio,White pumps,2.399,5038,100830,5.0
+Gasolio,White pumps,2.249,4966,100830,4.93
+Gasolio,White pumps,2.259,3959,100830,3.93
+Gasolio,White pumps,2.359,3479,100830,3.45
+Gasolio,White pumps,2.349,3235,100830,3.21
+Gasolio,White pumps,2.199,3033,100830,3.01
+Gasolio,White pumps,2.289,2832,100830,2.81
+Gasolio,White pumps,2.279,2494,100830,2.47
+Gasolio,White pumps,2.269,2307,100830,2.29
+Gasolio,White pumps,2.339,2228,100830,2.21
+Gasolio,White pumps,2.189,2226,100830,2.21

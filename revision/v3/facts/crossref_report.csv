@@ -1,0 +1,203 @@
+key,doi,field,bib,crossref,status,severity
+glaeser2003,10.1257/000282803769206188,title,The Misallocation of Housing Under Rent Control,The Misallocation of Housing Under Rent Control,match,error
+glaeser2003,10.1257/000282803769206188,authors,Glaeser and Luttmer,Glaeser and Luttmer,match,error
+glaeser2003,10.1257/000282803769206188,year,2003,2003,match,error
+glaeser2003,10.1257/000282803769206188,pages,1027-1046,1027-1046,match,error
+glaeser2003,10.1257/000282803769206188,volume,93,93,match,error
+glaeser2003,10.1257/000282803769206188,number,4,4,match,error
+glaeser2003,10.1257/000282803769206188,journal,American Economic Review,American Economic Review,match,warning
+knittel2003,10.1257/000282803322655509,title,Price Ceilings as Focal Points for Tacit Collusion: Evidence from Credit Cards,Price Ceilings as Focal Points for Tacit Collusion: Evidence from Credit Cards,match,error
+knittel2003,10.1257/000282803322655509,authors,Knittel and Stango,Knittel and Stango,match,error
+knittel2003,10.1257/000282803322655509,year,2003,"2003, 2004",match,error
+knittel2003,10.1257/000282803322655509,pages,1703-1729,1703-1729,match,error
+knittel2003,10.1257/000282803322655509,volume,93,93,match,error
+knittel2003,10.1257/000282803322655509,number,5,5,match,error
+knittel2003,10.1257/000282803322655509,journal,American Economic Review,American Economic Review,match,warning
+sen2011,10.1093/aler/ahr008,title,Retail Gasoline Price Ceilings and Regulatory Capture: Evidence from Canada,Retail Gasoline Price Ceilings and Regulatory Capture: Evidence from Canada,match,error
+sen2011,10.1093/aler/ahr008,authors,Sen and Clemente and Jonker,Sen and Clemente and Jonker,match,error
+sen2011,10.1093/aler/ahr008,year,2011,2011,match,error
+sen2011,10.1093/aler/ahr008,pages,532-564,532-564,match,error
+sen2011,10.1093/aler/ahr008,volume,13,13,match,error
+sen2011,10.1093/aler/ahr008,number,2,2,match,error
+sen2011,10.1093/aler/ahr008,journal,American Law and Economics Review,American Law and Economics Review,match,warning
+gatsios2026,10.2139/ssrn.6438081,title,The Impact of Price Ceiling Regulation: Evidence from the Retail Gasoline Market,The Impact of Price Ceiling Regulation: Evidence from the Retail Gasoline Market,match,error
+gatsios2026,10.2139/ssrn.6438081,authors,Gatsios and Genakos and Papadokonstantaki,Gatsios and Genakos and Papadokonstantaki,match,error
+gatsios2026,10.2139/ssrn.6438081,year,2026,2026,match,error
+gatsios2026,10.2139/ssrn.6438081,number,2169,,match,error
+gatsios2026,10.2139/ssrn.6438081,journal,,,match,warning
+romans1966,,no doi in the bib,Moral Suasion as an Instrument of Economic Policy,10.4337/9781035307272.00013 (title similarity 0.65),no match,info
+rockoff1984,10.1017/cbo9780511600999,title,Drastic Measures,Drastic Measures,match,error
+rockoff1984,10.1017/cbo9780511600999,authors,Rockoff,Rockoff,match,error
+rockoff1984,10.1017/cbo9780511600999,year,1984,"1984, 2009",match,error
+rockoff1984,10.1017/cbo9780511600999,journal,,,match,warning
+ongena2019,10.1257/mac.20160377,title,The Invisible Hand of the Government: Moral Suasion during the European Sovereign Debt Crisis,The Invisible Hand of the Government: Moral Suasion during the European Sovereign Debt Crisis,match,error
+ongena2019,10.1257/mac.20160377,authors,Ongena and Popov and Van Horen,Ongena and Popov and Van Horen,match,error
+ongena2019,10.1257/mac.20160377,year,2019,2019,match,error
+ongena2019,10.1257/mac.20160377,pages,346-379,346-379,match,error
+ongena2019,10.1257/mac.20160377,volume,11,11,match,error
+ongena2019,10.1257/mac.20160377,number,4,4,match,error
+ongena2019,10.1257/mac.20160377,journal,American Economic Journal: Macroeconomics,American Economic Journal: Macroeconomics,match,warning
+ito2018,10.1257/pol.20160093,title,Moral Suasion and Economic Incentives: Field Experimental Evidence from Energy Demand,Moral Suasion and Economic Incentives: Field Experimental Evidence from Energy Demand,match,error
+ito2018,10.1257/pol.20160093,authors,Ito and Ida and Tanaka,Ito and Ida and Tanaka,match,error
+ito2018,10.1257/pol.20160093,year,2018,2018,match,error
+ito2018,10.1257/pol.20160093,pages,240-267,240-267,match,error
+ito2018,10.1257/pol.20160093,volume,10,10,match,error
+ito2018,10.1257/pol.20160093,number,1,1,match,error
+ito2018,10.1257/pol.20160093,journal,American Economic Journal: Economic Policy,American Economic Journal: Economic Policy,match,warning
+olmstead1985,,no doi in the bib,Rationing without Government: The West Coast Gas Famine of 1920,10.3386/w9612 (title similarity 0.44),no match,info
+erfle1990,10.2307/2937821,title,"Media, Political Pressure, and the Firm: The Case of Petroleum Pricing in the Late 1970s","Media, Political Pressure, and the Firm: The Case of Petroleum Pricing in the Late 1970s",match,error
+erfle1990,10.2307/2937821,authors,Erfle and McMillan,Erfle and McMillan,match,error
+erfle1990,10.2307/2937821,year,1990,"1990, 2006",match,error
+erfle1990,10.2307/2937821,pages,115-134,115,match,error
+erfle1990,10.2307/2937821,volume,105,105,match,error
+erfle1990,10.2307/2937821,number,1,1,match,error
+erfle1990,10.2307/2937821,journal,The Quarterly Journal of Economics,The Quarterly Journal of Economics,match,warning
+erfle1990b,10.1086/269183,title,"Regulation Via Threats: Politics, Media Coverage, and Oil Pricing Decisions","Regulation Via Threats: Politics, Media Coverage, and Oil Pricing Decisions",match,error
+erfle1990b,10.1086/269183,authors,Erfle and McMillan and Grofman,Erfle and McMillan and Grofman,match,error
+erfle1990b,10.1086/269183,year,1990,"1990, 2002",match,error
+erfle1990b,10.1086/269183,pages,48-63,48,match,error
+erfle1990b,10.1086/269183,volume,54,54,match,error
+erfle1990b,10.1086/269183,number,1,1,match,error
+erfle1990b,10.1086/269183,journal,Public Opinion Quarterly,Public Opinion Quarterly,match,warning
+glazer1992,10.2307/2118376,title,Pricing by the Firm Under Regulatory Threat,Pricing by the Firm Under Regulatory Threat,match,error
+glazer1992,10.2307/2118376,authors,Glazer and McMillan,Glazer and McMillan,match,error
+glazer1992,10.2307/2118376,year,1992,"1992, 2006",match,error
+glazer1992,10.2307/2118376,pages,1089-1099,1089-1099,match,error
+glazer1992,10.2307/2118376,volume,107,107,match,error
+glazer1992,10.2307/2118376,number,3,3,match,error
+glazer1992,10.2307/2118376,journal,The Quarterly Journal of Economics,The Quarterly Journal of Economics,match,warning
+stango2003,10.1086/377291,title,Strategic Responses to Regulatory Threat in the Credit Card Market,Strategic Responses to Regulatory Threat in the Credit Card Market,match,error
+stango2003,10.1086/377291,authors,Stango,Stango,match,error
+stango2003,10.1086/377291,year,2003,"2003, 2004",match,error
+stango2003,10.1086/377291,pages,427-452,427-452,match,error
+stango2003,10.1086/377291,volume,46,46,match,error
+stango2003,10.1086/377291,number,2,2,match,error
+stango2003,10.1086/377291,journal,The Journal of Law and Economics,The Journal of Law and Economics,match,warning
+ellison2006,10.1111/j.1756-2171.2006.tb00018.x,title,Coordinating on Lower Prices: Pharmaceutical Pricing under Political Pressure,Coordinating on lower prices: pharmaceutical pricing under political pressure,match,error
+ellison2006,10.1111/j.1756-2171.2006.tb00018.x,authors,Ellison and Wolfram,Ellison and Wolfram,match,error
+ellison2006,10.1111/j.1756-2171.2006.tb00018.x,year,2006,"2006, 2010",match,error
+ellison2006,10.1111/j.1756-2171.2006.tb00018.x,pages,324-340,324-340,match,error
+ellison2006,10.1111/j.1756-2171.2006.tb00018.x,volume,37,37,match,error
+ellison2006,10.1111/j.1756-2171.2006.tb00018.x,number,2,2,match,error
+ellison2006,10.1111/j.1756-2171.2006.tb00018.x,journal,The RAND Journal of Economics,The RAND Journal of Economics,match,warning
+maxwell2000,10.1086/467466,title,Self-Regulation and Social Welfare: The Political Economy of Corporate Environmentalism,Self‐Regulation and Social Welfare: The Political Economy of Corporate Environmentalism,match,error
+maxwell2000,10.1086/467466,authors,Maxwell and Lyon and Hackett,Maxwell and Lyon and Hackett,match,error
+maxwell2000,10.1086/467466,year,2000,"2000, 2005",match,error
+maxwell2000,10.1086/467466,pages,583-618,583-618,match,error
+maxwell2000,10.1086/467466,volume,43,43,match,error
+maxwell2000,10.1086/467466,number,2,2,match,error
+maxwell2000,10.1086/467466,journal,The Journal of Law and Economics,The Journal of Law and Economics,match,warning
+kahneman1986,10.1017/cbo9780511803475.019,no doi in the bib,Fairness as a Constraint on Profit Seeking: Entitlements in the Market,10.1017/cbo9780511803475.019 (title similarity 1.00),proposal,info
+kitzmueller2012,10.1257/jel.50.1.51,title,Economic Perspectives on Corporate Social Responsibility,Economic Perspectives on Corporate Social Responsibility,match,error
+kitzmueller2012,10.1257/jel.50.1.51,authors,Kitzmueller and Shimshack,Kitzmueller and Shimshack,match,error
+kitzmueller2012,10.1257/jel.50.1.51,year,2012,2012,match,error
+kitzmueller2012,10.1257/jel.50.1.51,pages,51-84,51-84,match,error
+kitzmueller2012,10.1257/jel.50.1.51,volume,50,50,match,error
+kitzmueller2012,10.1257/jel.50.1.51,number,1,1,match,error
+kitzmueller2012,10.1257/jel.50.1.51,journal,Journal of Economic Literature,Journal of Economic Literature,match,warning
+benabou2010,10.1111/j.1468-0335.2009.00843.x,title,Individual and Corporate Social Responsibility,Individual and Corporate Social Responsibility,match,error
+benabou2010,10.1111/j.1468-0335.2009.00843.x,authors,Bénabou and Tirole,BÉNABOU and TIROLE,match,error
+benabou2010,10.1111/j.1468-0335.2009.00843.x,year,2010,"2009, 2010",match,error
+benabou2010,10.1111/j.1468-0335.2009.00843.x,pages,1-19,1-19,match,error
+benabou2010,10.1111/j.1468-0335.2009.00843.x,volume,77,77,match,error
+benabou2010,10.1111/j.1468-0335.2009.00843.x,number,305,305,match,error
+benabou2010,10.1111/j.1468-0335.2009.00843.x,journal,Economica,Economica,match,warning
+peltzman1976,10.1086/466865,title,Toward a More General Theory of Regulation,Toward a More General Theory of Regulation,match,error
+peltzman1976,10.1086/466865,authors,Peltzman,Peltzman,match,error
+peltzman1976,10.1086/466865,year,1976,"1976, 2005",match,error
+peltzman1976,10.1086/466865,pages,211-240,211-240,match,error
+peltzman1976,10.1086/466865,volume,19,19,match,error
+peltzman1976,10.1086/466865,number,2,2,match,error
+peltzman1976,10.1086/466865,journal,The Journal of Law and Economics,The Journal of Law and Economics,match,warning
+shleifer1994,10.2307/2118354,title,Politicians and Firms,Politicians and Firms,match,error
+shleifer1994,10.2307/2118354,authors,Shleifer and Vishny,Shleifer and Vishny,match,error
+shleifer1994,10.2307/2118354,year,1994,"1994, 2006",match,error
+shleifer1994,10.2307/2118354,pages,995-1025,995-1025,match,error
+shleifer1994,10.2307/2118354,volume,109,109,match,error
+shleifer1994,10.2307/2118354,number,4,4,match,error
+shleifer1994,10.2307/2118354,journal,The Quarterly Journal of Economics,The Quarterly Journal of Economics,match,warning
+bortolotti2009,10.1093/rfs/hhn077,title,Government Control of Privatized Firms,Government Control of Privatized Firms,match,error
+bortolotti2009,10.1093/rfs/hhn077,authors,Bortolotti and Faccio,Bortolotti and Faccio,match,error
+bortolotti2009,10.1093/rfs/hhn077,year,2009,"2008, 2009",match,error
+bortolotti2009,10.1093/rfs/hhn077,pages,2907-2939,2907-2939,match,error
+bortolotti2009,10.1093/rfs/hhn077,volume,22,22,match,error
+bortolotti2009,10.1093/rfs/hhn077,number,8,8,match,error
+bortolotti2009,10.1093/rfs/hhn077,journal,Review of Financial Studies,Review of Financial Studies,match,warning
+bacon1991,10.1016/0140-9883(91)90022-r,title,Rockets and Feathers: The Asymmetric Speed of Adjustment of {UK} Retail Gasoline Prices to Cost Changes,Rockets and feathers: the asymmetric speed of adjustment of UK retail gasoline prices to cost changes,match,error
+bacon1991,10.1016/0140-9883(91)90022-r,authors,Bacon,Bacon,match,error
+bacon1991,10.1016/0140-9883(91)90022-r,year,1991,"1991, 2002",match,error
+bacon1991,10.1016/0140-9883(91)90022-r,pages,211-218,211-218,match,error
+bacon1991,10.1016/0140-9883(91)90022-r,volume,13,13,match,error
+bacon1991,10.1016/0140-9883(91)90022-r,number,3,3,match,error
+bacon1991,10.1016/0140-9883(91)90022-r,journal,Energy Economics,Energy Economics,match,warning
+peltzman2000,10.1086/262126,title,Prices Rise Faster than They Fall,Prices Rise Faster than They Fall,match,error
+peltzman2000,10.1086/262126,authors,Peltzman,Peltzman,match,error
+peltzman2000,10.1086/262126,year,2000,"2000, 2002",match,error
+peltzman2000,10.1086/262126,pages,466-502,466-502,match,error
+peltzman2000,10.1086/262126,volume,108,108,match,error
+peltzman2000,10.1086/262126,number,3,3,match,error
+peltzman2000,10.1086/262126,journal,Journal of Political Economy,Journal of Political Economy,match,warning
+doyle2008,10.1016/j.jpubeco.2007.05.011,title,\$2.00 Gas! Studying the Effects of a Gas Tax Moratorium,$2.00 Gas! Studying the effects of a gas tax moratorium,match,error
+doyle2008,10.1016/j.jpubeco.2007.05.011,authors,Doyle and Samphantharak,Doyle and Samphantharak,match,error
+doyle2008,10.1016/j.jpubeco.2007.05.011,year,2008,"2007, 2008",match,error
+doyle2008,10.1016/j.jpubeco.2007.05.011,pages,869-884,869-884,match,error
+doyle2008,10.1016/j.jpubeco.2007.05.011,volume,92,92,match,error
+doyle2008,10.1016/j.jpubeco.2007.05.011,number,3-4,3-4,match,error
+doyle2008,10.1016/j.jpubeco.2007.05.011,journal,Journal of Public Economics,Journal of Public Economics,match,warning
+marion2011,10.1016/j.jpubeco.2011.04.003,title,Fuel Tax Incidence and Supply Conditions,Fuel tax incidence and supply conditions,match,error
+marion2011,10.1016/j.jpubeco.2011.04.003,authors,Marion and Muehlegger,Marion and Muehlegger,match,error
+marion2011,10.1016/j.jpubeco.2011.04.003,year,2011,2011,match,error
+marion2011,10.1016/j.jpubeco.2011.04.003,pages,1202-1212,1202-1212,match,error
+marion2011,10.1016/j.jpubeco.2011.04.003,volume,95,95,match,error
+marion2011,10.1016/j.jpubeco.2011.04.003,number,9-10,9-10,match,error
+marion2011,10.1016/j.jpubeco.2011.04.003,journal,Journal of Public Economics,Journal of Public Economics,match,warning
+chouinard2004,10.1016/j.econlet.2003.10.004,title,Incidence of Federal and State Gasoline Taxes,Incidence of federal and state gasoline taxes,match,error
+chouinard2004,10.1016/j.econlet.2003.10.004,authors,Chouinard and Perloff,Chouinard and Perloff,match,error
+chouinard2004,10.1016/j.econlet.2003.10.004,year,2004,"2003, 2004",match,error
+chouinard2004,10.1016/j.econlet.2003.10.004,pages,55-60,55-60,match,error
+chouinard2004,10.1016/j.econlet.2003.10.004,volume,83,83,match,error
+chouinard2004,10.1016/j.econlet.2003.10.004,number,1,1,match,error
+chouinard2004,10.1016/j.econlet.2003.10.004,journal,Economics Letters,Economics Letters,match,warning
+dellavigna2019,10.1093/qje/qjz019,title,Uniform Pricing in {U.S.} Retail Chains,Uniform Pricing in U.S. Retail Chains*,match,error
+dellavigna2019,10.1093/qje/qjz019,authors,DellaVigna and Gentzkow,DellaVigna and Gentzkow,match,error
+dellavigna2019,10.1093/qje/qjz019,year,2019,2019,match,error
+dellavigna2019,10.1093/qje/qjz019,pages,2011-2084,2011-2084,match,error
+dellavigna2019,10.1093/qje/qjz019,volume,134,134,match,error
+dellavigna2019,10.1093/qje/qjz019,number,4,4,match,error
+dellavigna2019,10.1093/qje/qjz019,journal,The Quarterly Journal of Economics,The Quarterly Journal of Economics,match,warning
+byrne2019,10.1257/aer.20170116,title,Learning to Coordinate: A Study in Retail Gasoline,Learning to Coordinate: A Study in Retail Gasoline,match,error
+byrne2019,10.1257/aer.20170116,authors,Byrne and de Roos,Byrne and de Roos,match,error
+byrne2019,10.1257/aer.20170116,year,2019,2019,match,error
+byrne2019,10.1257/aer.20170116,pages,591-619,591-619,match,error
+byrne2019,10.1257/aer.20170116,volume,109,109,match,error
+byrne2019,10.1257/aer.20170116,number,2,2,match,error
+byrne2019,10.1257/aer.20170116,journal,American Economic Review,American Economic Review,match,warning
+arkhangelsky2021,10.1257/aer.20190159,title,Synthetic Difference-in-Differences,Synthetic Difference-in-Differences,match,error
+arkhangelsky2021,10.1257/aer.20190159,authors,Arkhangelsky and Athey and Hirshberg and Imbens and Wager,Arkhangelsky and Athey and Hirshberg and Imbens and Wager,match,error
+arkhangelsky2021,10.1257/aer.20190159,year,2021,2021,match,error
+arkhangelsky2021,10.1257/aer.20190159,pages,4088-4118,4088-4118,match,error
+arkhangelsky2021,10.1257/aer.20190159,volume,111,111,match,error
+arkhangelsky2021,10.1257/aer.20190159,number,12,12,match,error
+arkhangelsky2021,10.1257/aer.20190159,journal,American Economic Review,American Economic Review,match,warning
+cox1972,10.1111/j.2517-6161.1972.tb00899.x,title,Regression Models and Life-Tables,Regression Models and Life-Tables,match,error
+cox1972,10.1111/j.2517-6161.1972.tb00899.x,authors,Cox,Cox,match,error
+cox1972,10.1111/j.2517-6161.1972.tb00899.x,year,1972,"1972, 2018",match,error
+cox1972,10.1111/j.2517-6161.1972.tb00899.x,pages,187-202,187-202,match,error
+cox1972,10.1111/j.2517-6161.1972.tb00899.x,volume,34,34,match,error
+cox1972,10.1111/j.2517-6161.1972.tb00899.x,number,2,2,match,error
+cox1972,10.1111/j.2517-6161.1972.tb00899.x,journal,Journal of the Royal Statistical Society Series B: Statistical Methodology,Journal of the Royal Statistical Society Series B: Statistical Methodology,match,warning
+prentice1978,10.2307/2529588,title,Regression Analysis of Grouped Survival Data with Application to Breast Cancer Data,Regression Analysis of Grouped Survival Data with Application to Breast Cancer Data,match,error
+prentice1978,10.2307/2529588,authors,Prentice and Gloeckler,Prentice and Gloeckler,match,error
+prentice1978,10.2307/2529588,year,1978,"1978, 2006",match,error
+prentice1978,10.2307/2529588,pages,57-67,57,match,error
+prentice1978,10.2307/2529588,volume,34,34,match,error
+prentice1978,10.2307/2529588,number,1,1,match,error
+prentice1978,10.2307/2529588,journal,Biometrics,Biometrics,match,warning
+istat2023,,no doi in the bib,Indici dei prezzi al consumo. {Aspetti} generali e metodologia di rilevazione. {Edizione} 2022,10.13128/aestimum-7595 (title similarity 0.41),no match,info
+eurostat2024,10.2785/055028,doi,Harmonised Index of Consumer Prices ({HICP}) Methodological Manual -- 2024 Edition,resolves to https://op.europa.eu/en/publication-detail/-/publication/399f7471-d646-11ee-b9d9-01aa75ed71a1/language-en,resolves,info
+mimit2026,,no doi in the bib,Carburanti -- Prezzi praticati e anagrafica degli impianti,10.35948/geo/geoinfo/1698_893 (title similarity 0.45),no match,info
+adm2026,,no doi in the bib,Aliquote accisa nazionali,10.3280/mis53-2020oa9851 (title similarity 0.35),no match,info
+ecdgener2026,,no doi in the bib,Weekly Oil Bulletin,10.2165/00128413-199610530-00051 (title similarity 0.32),no match,info
+checherita2023,,no doi in the bib,Update on euro area fiscal policy responses to the energy crisis and high inflation,10.2139/ssrn.4655581 (title similarity 0.46),no match,info
+agcm2023,,no doi in the bib,{IC54} -- {I} prezzi dei carburanti per autotrazione: Dinamiche concorrenziali dall'estrazione alla distribuzione,10.36253/bsgi-6756 (title similarity 0.55),no match,info
+agcm2025,,no doi in the bib,"Sanzione per oltre 936 milioni complessivi a {Eni}, {Esso}, {Ip}, {Q8}, {Saras} e {Tamoil} per intesa restrittiva della concorrenza",10.3280/ed2015-003003 (title similarity 0.38),no match,info

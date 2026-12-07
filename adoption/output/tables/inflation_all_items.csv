@@ -1,0 +1,31 @@
+"variant","rate","official","nocap","effect"
+"DiD, selected countries","month on month",1.2,1.44118537718488,-0.241185377184884
+"DiD, selected countries","year on year",5.6,5.91675054343635,-0.316750543436353
+"DiD, selected countries, Monday dating","month on month",1.2,1.48531280448458,-0.28531280448458
+"DiD, selected countries, Monday dating","year on year",5.6,5.97302234105575,-0.373022341055746
+"Synthetic DiD, selected countries","month on month",1.2,1.44812743156463,-0.248127431564632
+"Synthetic DiD, selected countries","year on year",5.6,5.92438621258522,-0.324386212585223
+"Synthetic DiD, selected countries, Monday dating","month on month",1.2,1.53303478353388,-0.333034783533884
+"Synthetic DiD, selected countries, Monday dating","year on year",5.6,6.03522687472867,-0.435226874728672
+"DiD, all countries","month on month",1.2,1.47920472288353,-0.279204722883532
+"DiD, all countries","year on year",5.6,5.96399637553426,-0.363996375534258
+"DiD, all countries, Monday dating","month on month",1.2,1.51736692090267,-0.317366920902672
+"DiD, all countries, Monday dating","year on year",5.6,6.01323481631755,-0.413234816317551
+"Synthetic DiD, all countries","month on month",1.2,1.49872816763708,-0.298728167637078
+"Synthetic DiD, all countries","year on year",5.6,5.98628295184935,-0.386282951849353
+"Synthetic DiD, all countries, Monday dating","month on month",1.2,1.55187984018375,-0.351879840183752
+"Synthetic DiD, all countries, Monday dating","year on year",5.6,6.05623425579506,-0.456234255795056
+"DiD, selected countries, band variant","month on month",1.2,1.44044136930253,-0.240441369302528
+"DiD, selected countries, band variant","year on year",5.6,5.91568288851157,-0.31568288851157
+"DiD, all countries, band variant","month on month",1.2,1.47845873118148,-0.278458731181478
+"DiD, all countries, band variant","year on year",5.6,5.96293002154577,-0.362930021545768
+"DiD, selected countries","month on month (November)",-0.3,-0.311448039973883,0.0114480399738827
+"DiD, selected countries, Monday dating","month on month (November)",-0.3,-0.227673104144674,-0.072326895855326
+"Synthetic DiD, selected countries","month on month (November)",-0.3,-0.273604582875555,-0.0263954171244452
+"Synthetic DiD, selected countries, Monday dating","month on month (November)",-0.3,-0.163813486723522,-0.136186513276478
+"DiD, all countries","month on month (November)",-0.3,-0.213167604194613,-0.0868323958053867
+"DiD, all countries, Monday dating","month on month (November)",-0.3,-0.128551144490883,-0.171448855509117
+"Synthetic DiD, all countries","month on month (November)",-0.3,-0.163667705940798,-0.136332294059202
+"Synthetic DiD, all countries, Monday dating","month on month (November)",-0.3,-0.0868917673523239,-0.213108232647676
+"DiD, selected countries, band variant","month on month (November)",-0.3,-0.311442750786722,0.0114427507867223
+"DiD, all countries, band variant","month on month (November)",-0.3,-0.213167305737799,-0.0868326942622006

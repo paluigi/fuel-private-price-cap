@@ -1,0 +1,7 @@
+# the frozen tree runs inside the repository: its data links and
+# everything it writes stay out of git
+/data
+/adoption/data
+/adoption/output/
+/revision/
+__pycache__/

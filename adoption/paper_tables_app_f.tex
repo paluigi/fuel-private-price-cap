@@ -1,0 +1,401 @@
+\begin{table}[htbp]\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The units of the station-level models}\label{tab:units}
+\begin{tabular}{@{}lSS@{}}
+\toprule
+Units (a station and a fuel) & {\shortstack{28 September\\to 31 October}} & {\shortstack{28 September\\to 30 November}} \\
+\midrule
+In the input file (roadside and motorway) & {\num{40400}} & {\num{40408}} \\
+Motorway stations & {\num{973}} & {\num{973}} \\
+Roadside, without a region & {\num{49}} & {\num{49}} \\
+Roadside, with a null covariate & {\num{97}} & {\num{105}} \\
+Units the models use & {\num{39281}} & {\num{39281}} \\
+Adopted by the end of the window & {\num{32869}} & {\num{38222}} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} A unit leaves the models at the first step that applies to it; the counts of each row are those left after the step. A null covariate is a missing value of a variable the models use.
+\end{table}
+
+\begin{table*}[htbp]\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Test of the proportional-hazards assumption of the Cox model: p-values}\label{tab:ph}
+\begin{tabular}{@{}lSSSSSSS@{}}
+\toprule
+Sample & {Gap} & {\shortstack{Nearest\\station}} & {Day 0} & {Population} & {Operator} & {Fuel} & {All} \\
+\midrule
+\multicolumn{8}{l}{\textit{October only}} \\
+All stations & {$<0.001$} & {$<0.001$} & {$<0.001$} & 0.230 & {$<0.001$} & {$<0.001$} & {$<0.001$} \\
+Outside the brands & {$<0.001$} & {$<0.001$} & {$<0.001$} & 0.229 & {$<0.001$} & {$<0.001$} & {$<0.001$} \\
+White pumps & {$<0.001$} & 0.003 & 0.313 & 0.368 & 0.599 & {$<0.001$} & {$<0.001$} \\
+\multicolumn{8}{l}{\textit{Extended window}} \\
+All stations & 0.103 & 0.972 & {$<0.001$} & 0.030 & {$<0.001$} & {$<0.001$} & {$<0.001$} \\
+Outside the brands & {$<0.001$} & 0.236 & {$<0.001$} & {$<0.001$} & 0.015 & {$<0.001$} & {$<0.001$} \\
+White pumps & 0.003 & 0.003 & {$<0.001$} & 0.926 & {$<0.001$} & {$<0.001$} & {$<0.001$} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} Scaled Schoenfeld residuals of the Cox model of Table~\ref{tab:models}; a small p-value rejects the assumption that a covariate multiplies the hazard by the same factor on every day. The columns are the covariates of Table~\ref{tab:hazard}, with their names there; day 0: the distance of that day; operator: the stations of the operator.
+\end{table*}
+
+\begin{table*}[htbp]\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The Cox model and the price-level regression, by sample}\label{tab:models}
+\begin{tabular}{@{}lSSSS@{}}
+\toprule
+\multicolumn{1}{c}{}  & \multicolumn{2}{c}{Cox model (log hazard ratio)}  & \multicolumn{2}{c}{Price level (percentage points)}  \\
+ & {\shortstack{October\\only}} & {\shortstack{Extended\\window}} & {\shortstack{October\\only}} & {\shortstack{Extended\\window}} \\
+\midrule
+\multicolumn{5}{l}{\textit{All roadside stations}} \\
+Gap before the cap (per 10 c/l) & -0.440 & -0.434 & -8.56 & -2.62 \\
+ & {(0.032)} & {(0.029)} & {(1.67)} & {(0.68)} \\
+Nearest other station (km) & -0.104 & -0.088 & -3.29 & -1.12 \\
+ & {(0.010)} & {(0.008)} & {(0.29)} & {(0.17)} \\
+Nearest below the cutoff on day 0 (km) & -0.032 & -0.031 & -1.20 & -0.43 \\
+ & {(0.005)} & {(0.004)} & {(0.13)} & {(0.07)} \\
+Population of the cell (thousands) & 0.008 & 0.007 & 0.11 & -0.12 \\
+ & {(0.003)} & {(0.002)} & {(0.08)} & {(0.03)} \\
+Stations of the operator (tens) & 0.006 & 0.007 & 0.12 & 0.02 \\
+ & {(0.001)} & {(0.001)} & {(0.02)} & {(0.00)} \\
+Petrol (the reference: diesel) & -0.056 & 0.008 & 2.23 & 0.53 \\
+ & {(0.019)} & {(0.015)} & {(0.69)} & {(0.14)} \\
+\midrule
+Units & {\num{39281}} & {\num{39281}} & {\num{39281}} & {\num{39281}} \\
+Units that adopted & {\num{32869}} & {\num{38222}} & {\num{32869}} & {\num{38222}} \\
+\multicolumn{5}{l}{\textit{Outside the announcing brands}} \\
+Gap before the cap (per 10 c/l) & -0.408 & -0.406 & -9.85 & -2.80 \\
+ & {(0.047)} & {(0.044)} & {(2.59)} & {(0.90)} \\
+Nearest other station (km) & -0.121 & -0.102 & -3.73 & -1.52 \\
+ & {(0.013)} & {(0.011)} & {(0.41)} & {(0.22)} \\
+Nearest below the cutoff on day 0 (km) & -0.032 & -0.032 & -1.18 & -0.43 \\
+ & {(0.006)} & {(0.006)} & {(0.17)} & {(0.09)} \\
+Population of the cell (thousands) & 0.010 & 0.009 & 0.24 & -0.10 \\
+ & {(0.004)} & {(0.004)} & {(0.11)} & {(0.04)} \\
+Stations of the operator (tens) & 0.024 & 0.024 & 0.28 & 0.04 \\
+ & {(0.003)} & {(0.003)} & {(0.04)} & {(0.01)} \\
+Petrol (the reference: diesel) & -0.062 & 0.032 & 2.96 & 0.84 \\
+ & {(0.017)} & {(0.021)} & {(0.70)} & {(0.20)} \\
+\midrule
+Units & {\num{24547}} & {\num{24547}} & {\num{24547}} & {\num{24547}} \\
+Units that adopted & {\num{19619}} & {\num{23740}} & {\num{19619}} & {\num{23740}} \\
+\multicolumn{5}{l}{\textit{White pumps}} \\
+Gap before the cap (per 10 c/l) & -0.621 & -0.635 & -10.42 & -4.18 \\
+ & {(0.073)} & {(0.052)} & {(2.59)} & {(1.02)} \\
+Nearest other station (km) & -0.142 & -0.118 & -2.92 & -2.17 \\
+ & {(0.024)} & {(0.015)} & {(0.86)} & {(0.46)} \\
+Nearest below the cutoff on day 0 (km) & -0.064 & -0.039 & -1.65 & -0.85 \\
+ & {(0.010)} & {(0.007)} & {(0.27)} & {(0.22)} \\
+Population of the cell (thousands) & 0.000 & 0.013 & 0.21 & -0.06 \\
+ & {(0.010)} & {(0.007)} & {(0.31)} & {(0.11)} \\
+Stations of the operator (tens) & 0.052 & 0.028 & 0.29 & -0.65 \\
+ & {(0.012)} & {(0.013)} & {(0.39)} & {(0.18)} \\
+Petrol (the reference: diesel) & 0.004 & 0.235 & 4.71 & 3.02 \\
+ & {(0.035)} & {(0.037)} & {(1.57)} & {(0.70)} \\
+\midrule
+Units & {\num{5160}} & {\num{5160}} & {\num{5160}} & {\num{5160}} \\
+Units that adopted & {\num{3013}} & {\num{4742}} & {\num{3013}} & {\num{4742}} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} Roadside stations; standard errors clustered by operator in brackets. The Cox model and the regression of the price level (the adoption by the end of the window) have the covariates of the main-text model and the fuel.
+\end{table*}
+
+\begin{table}[htbp]\centering
+\caption{The brand groups with the covariates of the models: difference to Eni}\label{tab:brand}
+\begin{tabular}{@{}lSSSS@{}}
+\toprule
+Brand group & {\shortstack{October\\only}} & {} & {\shortstack{Extended\\window}} & {} \\
+\midrule
+\multicolumn{5}{l}{\textit{Price level (percentage points): difference to Eni}} \\
+Q8 & -2.0 & {(1.5)} & -0.1 & {(0.4)} \\
+Api-Ip & -11.0 & {(1.6)} & -1.4 & {(0.3)} \\
+Tamoil & -13.5 & {(1.8)} & -0.6 & {(0.4)} \\
+Esso & -14.8 & {(1.7)} & -1.4 & {(0.4)} \\
+White pumps & -38.7 & {(1.3)} & -7.0 & {(0.6)} \\
+Other brands & -22.9 & {(1.9)} & -2.7 & {(0.4)} \\
+\multicolumn{5}{l}{\textit{Cox model (log hazard ratio): difference to Eni}} \\
+Q8 & -2.055 & {(0.171)} & -1.981 & {(0.176)} \\
+Api-Ip & -2.516 & {(0.160)} & -2.392 & {(0.155)} \\
+Tamoil & -2.520 & {(0.190)} & -2.343 & {(0.168)} \\
+Esso & -2.739 & {(0.162)} & -2.549 & {(0.156)} \\
+White pumps & -3.268 & {(0.162)} & -2.987 & {(0.150)} \\
+Other brands & -2.889 & {(0.165)} & -2.696 & {(0.155)} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} Every roadside station, the covariates of the main-text model and the fuel included; standard errors clustered by operator in brackets.
+\end{table}
+
+\begin{table*}[htbp]\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{One coefficient per period: the model of the main text on the extended window}\label{tab:weekly}
+\begin{tabular}{@{}lSSSSSS@{}}
+\toprule
+Covariate & {\shortstack{28 Sep\\to 4 Oct}} & {\shortstack{5 Oct\\to 11 Oct}} & {\shortstack{12 Oct\\to 18 Oct}} & {\shortstack{19 Oct\\to 31 Oct}} & {\shortstack{1 Nov\\to 14 Nov}} & {\shortstack{15 Nov\\to 30 Nov}} \\
+\midrule
+\multicolumn{7}{l}{\textit{All roadside stations}} \\
+Gap before the cap (per 10 c/l) & -0.741 & -0.956 & -0.551 & -0.574 & -0.332 & -0.354 \\
+ & {(0.071)} & {(0.104)} & {(0.082)} & {(0.061)} & {(0.049)} & {(0.057)} \\
+Nearest other station (km) & -0.102 & -0.113 & -0.110 & -0.137 & -0.061 & -0.058 \\
+ & {(0.016)} & {(0.016)} & {(0.029)} & {(0.019)} & {(0.015)} & {(0.017)} \\
+Nearest below the cutoff on day 0 (km) & -0.015 & -0.043 & -0.068 & -0.050 & -0.039 & -0.020 \\
+ & {(0.007)} & {(0.007)} & {(0.010)} & {(0.009)} & {(0.008)} & {(0.008)} \\
+Population of the cell (thousands) & 0.016 & 0.001 & 0.004 & -0.005 & -0.007 & -0.022 \\
+ & {(0.004)} & {(0.006)} & {(0.009)} & {(0.007)} & {(0.007)} & {(0.012)} \\
+Stations of the operator (tens) & 0.007 & 0.007 & 0.000 & 0.006 & 0.019 & -0.002 \\
+ & {(0.002)} & {(0.004)} & {(0.012)} & {(0.002)} & {(0.009)} & {(0.005)} \\
+\multicolumn{7}{l}{\textit{Outside the announcing brands}} \\
+Gap before the cap (per 10 c/l) & -0.961 & -1.201 & -1.055 & -0.577 & -0.339 & -0.355 \\
+ & {(0.082)} & {(0.125)} & {(0.094)} & {(0.072)} & {(0.051)} & {(0.066)} \\
+Nearest other station (km) & -0.133 & -0.116 & -0.077 & -0.139 & -0.077 & -0.083 \\
+ & {(0.019)} & {(0.022)} & {(0.031)} & {(0.022)} & {(0.018)} & {(0.019)} \\
+Nearest below the cutoff on day 0 (km) & -0.005 & -0.047 & -0.074 & -0.058 & -0.037 & -0.017 \\
+ & {(0.008)} & {(0.010)} & {(0.015)} & {(0.010)} & {(0.008)} & {(0.008)} \\
+Population of the cell (thousands) & 0.024 & 0.007 & -0.009 & -0.004 & -0.001 & -0.011 \\
+ & {(0.006)} & {(0.008)} & {(0.010)} & {(0.008)} & {(0.009)} & {(0.013)} \\
+Stations of the operator (tens) & 0.031 & 0.045 & 0.032 & 0.023 & 0.020 & 0.007 \\
+ & {(0.013)} & {(0.015)} & {(0.010)} & {(0.014)} & {(0.008)} & {(0.008)} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} Estimate with its standard error in brackets; day and region fixed effects; standard errors clustered by operator. As Table~\ref{tab:hazard}.
+\end{table*}
+
+\begin{table}[htbp]\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The hazard of adopting the ceiling: roadside stations outside the announcing brands}\label{tab:hazard-outside}
+\begin{tabular}{@{}lSSSSSS@{}}
+\toprule
+ & {\shortstack{October\\only}} & {\shortstack{Extended\\window}} & {October} & {November} & {Change} & {p} \\
+\midrule
+\multicolumn{7}{l}{\textit{One coefficient per covariate}} \\
+Gap before the cap (per 10 c/l) & -0.943 & -0.771 &  &  &  &  \\
+ & {(0.057)} & {(0.044)} &  &  &  &  \\
+Nearest other station (km) & -0.129 & -0.109 &  &  &  &  \\
+ & {(0.014)} & {(0.011)} &  &  &  &  \\
+Nearest below the cutoff on day 0 (km) & -0.029 & -0.029 &  &  &  &  \\
+ & {(0.006)} & {(0.006)} &  &  &  &  \\
+Population of the cell (thousands) & 0.014 & 0.013 &  &  &  &  \\
+ & {(0.004)} & {(0.004)} &  &  &  &  \\
+Stations of the operator (tens) & 0.033 & 0.032 &  &  &  &  \\
+ & {(0.009)} & {(0.009)} &  &  &  &  \\
+\multicolumn{7}{l}{\textit{One coefficient for October and one for November}} \\
+Gap before the cap (per 10 c/l) &  &  & -0.959 & -0.347 & -0.612 & {$<0.001$} \\
+ &  &  & {(0.058)} & {(0.050)} & {(0.069)} &  \\
+Nearest other station (km) &  &  & -0.126 & -0.079 & -0.047 & 0.007 \\
+ &  &  & {(0.014)} & {(0.014)} & {(0.017)} &  \\
+Nearest below the cutoff on day 0 (km) &  &  & -0.029 & -0.029 & 0.000 & 0.980 \\
+ &  &  & {(0.006)} & {(0.006)} & {(0.008)} &  \\
+Population of the cell (thousands) &  &  & 0.014 & -0.003 & 0.017 & 0.053 \\
+ &  &  & {(0.004)} & {(0.008)} & {(0.009)} &  \\
+Stations of the operator (tens) &  &  & 0.033 & 0.016 & 0.017 & 0.092 \\
+ &  &  & {(0.009)} & {(0.007)} & {(0.010)} &  \\
+\midrule
+Units & {\num{24547}} & {\num{24547}} & {\num{24547}} & {\num{4895}} &  &  \\
+Rows at risk (station-days) & {\num{314624}} & {\num{388313}} &  &  &  &  \\
+Units that adopted & {\num{19619}} & {\num{23740}} & {\num{19619}} & {\num{4121}} &  &  \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} As Table~\ref{tab:hazard}. Discrete-time logit hazard with day and region fixed effects and the fuel; standard errors clustered by operator in brackets, below the coefficients. A coefficient is a log-odd of adopting on a day for a unit not yet below the cutoff. The windows are 28 September to 31 October (October only) and 28 September to 30 November (extended). The change is the October coefficient minus the November one; the last column its p-value. The joint test of the five differences: $\chi^2 = 99.1$, p < 0.001. Gap before the cap: the mean self-service price of the unit over the week to 27 September minus the cutoff of the first day. Nearest other station: the distance to the nearest other station with a self-service price. Nearest below the cutoff on day 0: the distance to the nearest station already below the cutoff on the first day. Population of the cell: the inhabitants of the census cell of the station. Stations of the operator: the stations run by the same operator. Units: the stations and fuels a fit keeps; rows at risk: station-days; units that adopted: by the end of the window, or in the period. Units at risk in November: those not yet below the cutoff on 31 October.
+\end{table}
+
+\begin{table}[htbp]\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The hazard of adopting the ceiling: white pumps}\label{tab:hazard-white}
+\begin{tabular}{@{}lSSSSSS@{}}
+\toprule
+ & {\shortstack{October\\only}} & {\shortstack{Extended\\window}} & {October} & {November} & {Change} & {p} \\
+\midrule
+\multicolumn{7}{l}{\textit{One coefficient per covariate}} \\
+Gap before the cap (per 10 c/l) & -1.549 & -1.084 &  &  &  &  \\
+ & {(0.113)} & {(0.098)} &  &  &  &  \\
+Nearest other station (km) & -0.160 & -0.125 &  &  &  &  \\
+ & {(0.026)} & {(0.017)} &  &  &  &  \\
+Nearest below the cutoff on day 0 (km) & -0.051 & -0.034 &  &  &  &  \\
+ & {(0.012)} & {(0.008)} &  &  &  &  \\
+Population of the cell (thousands) & 0.006 & 0.014 &  &  &  &  \\
+ & {(0.009)} & {(0.007)} &  &  &  &  \\
+Stations of the operator (tens) & 0.058 & 0.039 &  &  &  &  \\
+ & {(0.034)} & {(0.028)} &  &  &  &  \\
+\multicolumn{7}{l}{\textit{One coefficient for October and one for November}} \\
+Gap before the cap (per 10 c/l) &  &  & -1.625 & -0.419 & -1.206 & {$<0.001$} \\
+ &  &  & {(0.119)} & {(0.077)} & {(0.109)} &  \\
+Nearest other station (km) &  &  & -0.150 & -0.102 & -0.048 & 0.117 \\
+ &  &  & {(0.025)} & {(0.021)} & {(0.031)} &  \\
+Nearest below the cutoff on day 0 (km) &  &  & -0.054 & -0.022 & -0.032 & 0.020 \\
+ &  &  & {(0.012)} & {(0.009)} & {(0.014)} &  \\
+Population of the cell (thousands) &  &  & 0.004 & 0.028 & -0.024 & 0.080 \\
+ &  &  & {(0.009)} & {(0.011)} & {(0.014)} &  \\
+Stations of the operator (tens) &  &  & 0.058 & -0.070 & 0.128 & 0.001 \\
+ &  &  & {(0.034)} & {(0.012)} & {(0.040)} &  \\
+\midrule
+Units & {\num{5160}} & {\num{5160}} & {\num{5160}} & {\num{2142}} &  &  \\
+Rows at risk (station-days) & {\num{107717}} & {\num{142198}} &  &  &  &  \\
+Units that adopted & {\num{3013}} & {\num{4742}} & {\num{3013}} & {\num{1729}} &  &  \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} As Table~\ref{tab:hazard}. Discrete-time logit hazard with day and region fixed effects and the fuel; standard errors clustered by operator in brackets, below the coefficients. A coefficient is a log-odd of adopting on a day for a unit not yet below the cutoff. The windows are 28 September to 31 October (October only) and 28 September to 30 November (extended). The change is the October coefficient minus the November one; the last column its p-value. The joint test of the five differences: $\chi^2 = 237.2$, p < 0.001. Gap before the cap: the mean self-service price of the unit over the week to 27 September minus the cutoff of the first day. Nearest other station: the distance to the nearest other station with a self-service price. Nearest below the cutoff on day 0: the distance to the nearest station already below the cutoff on the first day. Population of the cell: the inhabitants of the census cell of the station. Stations of the operator: the stations run by the same operator. Units: the stations and fuels a fit keeps; rows at risk: station-days; units that adopted: by the end of the window, or in the period. Units at risk in November: those not yet below the cutoff on 31 October.
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{The exposure regressions by day: roadside stations and every station}\label{tab:exposure-all}
+\begin{tabular}{@{}lSSSS@{}}
+\toprule
+Day & {Petrol} & {} & {Diesel} & {} \\
+\midrule
+\multicolumn{5}{l}{\textit{Roadside stations (the main text)}} \\
+28 Sep & -0.19 & {(0.09)} & -0.18 & {(0.16)} \\
+29 Sep & -0.56 & {(0.24)} & -0.47 & {(0.32)} \\
+5 Oct & -1.76 & {(0.34)} & -1.45 & {(0.36)} \\
+12 Oct & -2.08 & {(0.30)} & -1.35 & {(0.25)} \\
+19 Oct & -1.96 & {(0.30)} & -1.47 & {(0.30)} \\
+26 Oct & -1.59 & {(0.27)} & -1.77 & {(0.30)} \\
+2 Nov & -1.59 & {(0.28)} & -2.23 & {(0.34)} \\
+9 Nov & -0.76 & {(0.25)} & -1.61 & {(0.29)} \\
+16 Nov & -1.11 & {(0.27)} & -1.10 & {(0.26)} \\
+23 Nov & -0.73 & {(0.25)} & -0.90 & {(0.23)} \\
+30 Nov & -0.64 & {(0.25)} & -0.72 & {(0.22)} \\
+\multicolumn{5}{l}{\textit{Every station, with an indicator of the motorway station among the controls}} \\
+28 Sep & -0.18 & {(0.10)} & -0.20 & {(0.16)} \\
+29 Sep & -0.51 & {(0.24)} & -0.48 & {(0.32)} \\
+5 Oct & -1.78 & {(0.33)} & -1.37 & {(0.36)} \\
+12 Oct & -2.16 & {(0.29)} & -1.37 & {(0.25)} \\
+19 Oct & -2.04 & {(0.30)} & -1.51 & {(0.29)} \\
+26 Oct & -1.73 & {(0.27)} & -1.84 & {(0.29)} \\
+2 Nov & -1.70 & {(0.28)} & -2.37 & {(0.34)} \\
+9 Nov & -0.90 & {(0.26)} & -1.81 & {(0.28)} \\
+16 Nov & -1.24 & {(0.28)} & -1.34 & {(0.26)} \\
+23 Nov & -0.83 & {(0.27)} & -1.14 & {(0.25)} \\
+30 Nov & -0.79 & {(0.27)} & -0.92 & {(0.24)} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} Stations outside the announcing brands; the change of the price since the eve. As Table~\ref{tab:exposure}.
+\end{table}
+
+\begin{table}[htbp]\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The diesel cutoff of 2.250 instead of 2.261: the model of the main text}\label{tab:diesel-alt}
+\begin{tabular}{@{}lSSSSS@{}}
+\toprule
+Covariate & {October} & {} & {November} & {} & {\shortstack{p of\\the change}} \\
+\midrule
+\multicolumn{6}{l}{\textit{Every roadside station: the rule, 2.261}} \\
+Gap before the cap (per 10 c/l) & -0.745 & {(0.049)} & -0.341 & {(0.044)} & {$<0.001$} \\
+Nearest other station (km) & -0.111 & {(0.010)} & -0.059 & {(0.012)} & {$<0.001$} \\
+Nearest below the cutoff on day 0 (km) & -0.031 & {(0.005)} & -0.031 & {(0.006)} & 0.943 \\
+Population of the cell (thousands) & 0.010 & {(0.003)} & -0.010 & {(0.007)} & 0.009 \\
+Stations of the operator (tens) & 0.007 & {(0.002)} & 0.014 & {(0.009)} & 0.424 \\
+\multicolumn{6}{l}{\textit{Every roadside station: the alternative, 2.250}} \\
+Gap before the cap (per 10 c/l) & -0.746 & {(0.049)} & -0.340 & {(0.043)} & {$<0.001$} \\
+Nearest other station (km) & -0.110 & {(0.011)} & -0.063 & {(0.012)} & 0.002 \\
+Nearest below the cutoff on day 0 (km) & -0.031 & {(0.005)} & -0.032 & {(0.006)} & 0.862 \\
+Population of the cell (thousands) & 0.010 & {(0.003)} & -0.013 & {(0.007)} & 0.002 \\
+Stations of the operator (tens) & 0.007 & {(0.002)} & 0.014 & {(0.009)} & 0.423 \\
+\multicolumn{6}{l}{\textit{Roadside stations outside the announcing brands: the rule, 2.261}} \\
+Gap before the cap (per 10 c/l) & -0.959 & {(0.058)} & -0.347 & {(0.050)} & {$<0.001$} \\
+Nearest other station (km) & -0.126 & {(0.014)} & -0.079 & {(0.014)} & 0.007 \\
+Nearest below the cutoff on day 0 (km) & -0.029 & {(0.006)} & -0.029 & {(0.006)} & 0.980 \\
+Population of the cell (thousands) & 0.014 & {(0.004)} & -0.003 & {(0.008)} & 0.053 \\
+Stations of the operator (tens) & 0.033 & {(0.009)} & 0.016 & {(0.007)} & 0.092 \\
+\multicolumn{6}{l}{\textit{Roadside stations outside the announcing brands: the alternative, 2.250}} \\
+Gap before the cap (per 10 c/l) & -0.961 & {(0.058)} & -0.345 & {(0.049)} & {$<0.001$} \\
+Nearest other station (km) & -0.125 & {(0.014)} & -0.081 & {(0.014)} & 0.011 \\
+Nearest below the cutoff on day 0 (km) & -0.029 & {(0.006)} & -0.029 & {(0.006)} & 0.940 \\
+Population of the cell (thousands) & 0.015 & {(0.004)} & -0.005 & {(0.008)} & 0.021 \\
+Stations of the operator (tens) & 0.033 & {(0.009)} & 0.017 & {(0.007)} & 0.122 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} One coefficient for October and one for November. The alternative cutoff is 2.250 euro per litre on every day from 23 October on which the rule gives 2.261. As Table~\ref{tab:hazard}.
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{The step of 28 October: the pass-through of the diesel cut and the change of the petrol price}\label{tab:pass-october}
+\begin{tabular}{@{}lSSSS@{}}
+\toprule
+Brand group & {Day 0} & {Day 1} & {Day 3} & {Day 7} \\
+\midrule
+\multicolumn{5}{l}{\textit{Diesel: the pass-through of the cut, with its 95 per cent interval}} \\
+All stations & {[0.01, 0.03]} & {[0.13, 0.35]} & {[0.32, 0.51]} & {[0.51, 0.68]} \\
+Eni & {[0.00, 0.00]} & {[0.00, 0.01]} & {[0.00, 0.01]} & {[0.00, 0.02]} \\
+Q8 & {[0.00, 0.01]} & {[0.30, 1.00]} & {[0.56, 0.99]} & {[0.75, 0.97]} \\
+Api-Ip & {[0.00, 0.02]} & {[0.25, 0.46]} & {[0.52, 0.59]} & {[0.63, 0.71]} \\
+Tamoil & {[-0.02, 0.03]} & {[0.15, 0.31]} & {[0.48, 0.92]} & {[0.69, 1.12]} \\
+Esso & {[-0.01, 0.03]} & {[0.12, 0.32]} & {[0.43, 0.58]} & {[0.72, 0.85]} \\
+White pumps & {[0.04, 0.08]} & {[0.14, 0.20]} & {[0.32, 0.41]} & {[0.62, 0.75]} \\
+Other brands & {[0.00, 0.06]} & {[0.11, 0.22]} & {[0.26, 0.38]} & {[0.58, 0.72]} \\
+\multicolumn{5}{l}{\textit{Petrol: the change of the price since the eve, cents per litre}} \\
+All stations & -0.11 & -0.28 & -0.53 & -1.03 \\
+Eni & -0.01 & -0.01 & -0.01 & -0.01 \\
+Q8 & -0.04 & -0.04 & -0.06 & -0.08 \\
+Api-Ip & -0.06 & -0.31 & -0.43 & -0.68 \\
+Tamoil & -0.07 & -0.36 & -0.58 & -1.20 \\
+Esso & -0.26 & -0.57 & -0.92 & -1.51 \\
+White pumps & -0.26 & -0.60 & -1.21 & -2.43 \\
+Other brands & -0.15 & -0.31 & -0.73 & -1.69 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} The cut of the diesel excise is -4.88 cents per litre gross of VAT. Diesel: the mean change of the price since the eve over the gross change of the excise, with its 95 per cent interval (standard errors clustered by operator). Petrol: the mean change since the eve; its excise does not change. Roadside stations, self-service prices.
+\end{table}
+
+\begin{table}[htbp]\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Stations below the cutoff by day: company-owned stations and dealers (per cent)}\label{tab:operator}
+\begin{tabular}{@{}lSSSSSS@{}}
+\toprule
+Brand group & {Day 0} & {Day 7} & {Day 28} & {Day 0} & {Day 7} & {Day 28} \\
+\midrule
+\multicolumn{7}{l}{\textit{Petrol}} \\
+Eni & 99 & 99 & 100 & 89 & 98 & 99 \\
+Q8 & 1 & 100 & 100 & 1 & 79 & 95 \\
+Api-Ip & 44 & 59 & 98 & 1 & 40 & 78 \\
+Tamoil & 1 & 66 & 88 & 1 & 62 & 79 \\
+Esso & 0 & 14 & 90 & 2 & 30 & 74 \\
+\multicolumn{7}{l}{\textit{Diesel}} \\
+Eni & 99 & 99 & 100 & 89 & 99 & 99 \\
+Q8 & 1 & 100 & 100 & 1 & 79 & 95 \\
+Api-Ip & 44 & 52 & 99 & 2 & 42 & 84 \\
+Tamoil & 1 & 66 & 71 & 1 & 61 & 81 \\
+Esso & 0 & 16 & 96 & 2 & 29 & 79 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} Roadside stations, self-service prices. The operator with the most stations under a banner marks the company-owned stations; the other operators of the banner are dealers. The first three columns give the company-owned stations, the last three the dealers.
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{The served price minus the self-service price, cents per litre}\label{tab:margin}
+\begin{tabular}{@{}lSS@{}}
+\toprule
+ & {Diesel} & {Petrol} \\
+\midrule
+\multicolumn{3}{l}{\textit{Roadside stations}} \\
+Week of 21 Sep & 13.2 & 13.1 \\
+Week of 28 Sep & 13.2 & 13.3 \\
+Week of 5 Oct & 13.1 & 13.4 \\
+Week of 12 Oct & 13.1 & 13.4 \\
+Week of 19 Oct & 13.2 & 13.4 \\
+Week of 26 Oct & 13.4 & 13.3 \\
+Week of 2 Nov & 13.4 & 13.1 \\
+Week of 9 Nov & 13.3 & 13.3 \\
+Week of 16 Nov & 13.2 & 13.3 \\
+Week of 23 Nov & 13.2 & 13.3 \\
+Week of 30 Nov & 13.2 & 13.3 \\
+\multicolumn{3}{l}{\textit{Motorway stations}} \\
+Week of 21 Sep & 25.8 & 25.0 \\
+Week of 28 Sep & 26.3 & 26.5 \\
+Week of 5 Oct & 26.8 & 26.7 \\
+Week of 12 Oct & 26.7 & 26.5 \\
+Week of 19 Oct & 26.2 & 26.6 \\
+Week of 26 Oct & 26.0 & 26.6 \\
+Week of 2 Nov & 26.2 & 26.7 \\
+Week of 9 Nov & 26.0 & 26.8 \\
+Week of 16 Nov & 25.9 & 26.9 \\
+Week of 23 Nov & 26.1 & 26.7 \\
+Week of 30 Nov & 26.2 & 26.7 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize\textit{Notes:} Mean over the days of the week, which starts on the Monday; every station of the type.
+\end{table}
+

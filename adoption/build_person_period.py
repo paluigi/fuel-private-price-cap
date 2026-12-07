@@ -1,4 +1,4 @@
-"""Person-period dataset for the discrete-time hazard model (next step).
+"""Person-period dataset for the discrete-time hazard model.
 
 One row per station-fuel unit per day AT RISK: from the cap date (day 0)
 until the day of first compliance (event) or the unit's last observed day
@@ -7,12 +7,17 @@ survival_input.csv (as in the Cox/LPM models), rescaled to the paper's
 readable units: pre-gap per 10 c/l, chain per 10 stations, population per
 1,000 residents.
 
-Output: output/tables/adoption_person_period.parquet
+Built for every station-level window of config.MICRO_WINDOWS; the files of
+a window carry its suffix (adoption_person_period_extended for the
+window to the end of the data).
+
+Output: output/tables/adoption_person_period[suffix].{parquet,csv}
 Run from adoption/: uv run python build_person_period.py
 """
 
 from __future__ import annotations
 
+import datetime as dt
 import sys
 from pathlib import Path
 
@@ -21,17 +26,18 @@ import polars as pl
 sys.path.insert(0, str(Path(__file__).parent))
 import config  # noqa: E402
 
-OUT = config.OUT_DIR / "tables" / "adoption_person_period.parquet"
 
+def build(to: dt.date, suffix: str = "") -> int:
+    def out(name: str, ext: str):
+        return config.OUT_DIR / "tables" / f"{name}{suffix}.{ext}"
 
-def main() -> int:
     panel = pl.read_parquet(
-        config.ADOPTION_PANEL,
+        out("adoption_panel", "parquet"),
         columns=["date", "fuel", "id_impianto", "at_cap", "post", "adopt_date",
                  "days_since_cap"],
     ).filter(pl.col("post"))
     sv = pl.read_csv(
-        config.SURVIVAL_INPUT,
+        out("survival_input", "csv"),
         columns=["id_impianto", "fuel", "nn_dist_km", "cap_dist_km_d0",
                  "pop_cell", "pre_gap_vs_cap", "n_stations_gestore",
                  "bandiera", "gestore", "regione"],
@@ -74,22 +80,25 @@ def main() -> int:
     # day grid per unit, event flag on the terminal day for adopters
     grid = (
         spans.join(
-            pl.int_range(0, 35, eager=True).alias("day").to_frame(),
+            # day 0 is the cap date; the last day is the window end
+            pl.int_range(0, (to - config.CAP_DATE).days + 1, eager=True)
+            .alias("day").to_frame(),
             how="cross",
         )
         .filter(pl.col("day") <= pl.col("end_day"))
         .with_columns(event=(pl.col("adopted") & (pl.col("day") == pl.col("end_day"))))
         .select("id_impianto", "fuel", "day", "event")
+        .sort("id_impianto", "fuel", "day")
     )
 
     pp = grid.join(sv, on=["id_impianto", "fuel"], how="inner")
-    pp.write_parquet(OUT)
+    pp.write_parquet(out("adoption_person_period", "parquet"))
     # CSV twin for the R layer (no R parquet reader in ~/Rlibs)
-    pp.write_csv(OUT.with_suffix(".csv"))
+    pp.write_csv(out("adoption_person_period", "csv"))
     print(
-        f"wrote {OUT}: {pp.height:,} rows, {pp['id_impianto'].n_unique():,} "
-        f"station-days per unit avg {pp.height / pp['id_impianto'].n_unique():.1f}, "
-        f"events {pp['event'].sum():,}"
+        f"wrote {out('adoption_person_period', 'parquet')}: {pp.height:,} rows, "
+        f"{pp['id_impianto'].n_unique():,} station-days per unit avg "
+        f"{pp.height / pp['id_impianto'].n_unique():.1f}, events {pp['event'].sum():,}"
     )
     # sanity: events must equal adopted units
     adopted_units = spans["adopted"].sum()
@@ -101,4 +110,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    for end, tag in config.MICRO_WINDOWS:
+        build(end, tag)

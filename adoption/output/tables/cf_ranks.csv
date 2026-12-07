@@ -1,0 +1,17 @@
+"panel","estimator","fuel","method","n_placebos","share_H1_weekly","rank_H1_weekly","share_H2","rank_H2"
+"all","E1","diesel","placebo countries",19,0,1,0,1
+"all","E1","petrol","placebo countries",19,0.0526315789473684,2,0,1
+"all","E2","diesel","placebo countries",19,0,1,0,1
+"all","E2","petrol","placebo countries",19,0,1,0,1
+"selected","E1","diesel","placebo countries",5,0,1,0,1
+"selected","E1","petrol","placebo countries",5,0.2,2,0,1
+"selected","E2","diesel","placebo countries",5,0,1,0,1
+"selected","E2","petrol","placebo countries",5,0,1,0,1
+"all","E1","diesel","placebo dates",22,NA,NA,0,1
+"all","E1","petrol","placebo dates",22,NA,NA,0,1
+"all","E2","diesel","placebo dates",22,NA,NA,0,1
+"all","E2","petrol","placebo dates",22,NA,NA,0,1
+"selected","E1","diesel","placebo dates",22,NA,NA,0.136363636363636,4
+"selected","E1","petrol","placebo dates",22,NA,NA,0.181818181818182,5
+"selected","E2","diesel","placebo dates",22,NA,NA,0.0454545454545455,2
+"selected","E2","petrol","placebo dates",22,NA,NA,0,1

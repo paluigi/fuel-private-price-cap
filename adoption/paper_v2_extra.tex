@@ -2,7 +2,7 @@
 % Sources: output/tables/{ardl,inflation}*_summary/sensitivity.csv,
 % counterfactual_daily.csv, backtest_origins.csv, spec_robustness.csv,
 % spec_range.csv, cf_bands_bootstrap.csv, event_study_coefs.csv,
-% revision/{threshold_boundary_counts,price_endings_*,dispersion_summary}.csv
+% revision/{threshold_boundary_counts,price_endings_*}.csv
 
 % ---------- D8/D9 tables ----------
 \begin{table}[htbp]
@@ -11,7 +11,7 @@
 \label{tab:brand-28oct}
 \begin{tabular}{lrcccc}
 \toprule
- & & \multicolumn{2}{c}{27 Sep $\to$ 31 Oct} & \multicolumn{2}{c}{Below 2.212 ceiling} \\
+ & & \multicolumn{2}{c}{27 Oct $\to$ 31 Oct} & \multicolumn{2}{c}{Below 2.212 ceiling} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 Group & Stations & $\Delta$ price (c/l) & Level 31 Oct & 28 Oct & 31 Oct \\
 \midrule
@@ -29,8 +29,8 @@ White pumps & 2\,584 & -1.8 & 2.286 & 10\% & 15\% \\
 \footnotesize Mean gross diesel price change from 27 October (last day of
 the 2.261 ceiling) to 31 October, and the share of observations strictly
 below the mechanically adjusted 2.212 ceiling on 28 and 31 October. Eni's
-network was already at the announced nominal level (2.19), hence compliant
-under any ceiling in force.
+network was at the announced nominal level (2.19) on 27 October, hence
+compliant under any ceiling in force.
 \end{table}
 
 \begin{table}[htbp]
@@ -82,12 +82,11 @@ Region fixed effects & Yes & Yes & Yes \\
 \end{tabular}
 
 \medskip
-\footnotesize One row per station--fuel unit per day at risk (463,594
-unit-days; 32,974 adoptions); the event is the first day below the
+\footnotesize One row per station--fuel unit per day at risk (\pnHazardRows{}
+unit-days; \pnHazardEvents{} events); the event is the first day below the
 ceiling. Log-odds; gestore-clustered standard errors suppressed for
-readability (all starred coefficients significant at 0.1\% or better;
-population insignificant everywhere). Day fixed effects absorb the
+readability (\pnHazardSignificance). Day fixed effects absorb the
 baseline hazard, which makes no proportional-hazards assumption
-necessary; the estimated baseline spikes on the 1 October repricing
-wave and the 6 October excise step.
+necessary; the estimated baseline spikes on the \pnHazardPeakDate{}
+repricing wave and the 6 October excise step.
 \end{table}

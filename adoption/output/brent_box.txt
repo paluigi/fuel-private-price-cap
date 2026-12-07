@@ -1,0 +1,16 @@
+Brent model on the pooled series (appendix box). Gaps in cents per litre, actual minus no-cap price.
+
+     fuel     p     q n_fit long_run_elasticity backtest_rmse backtest_rmse_rw
+   <char> <int> <int> <int>               <num>         <num>            <num>
+1: petrol     2     8   261              0.6857         3.563            9.419
+2: diesel     1     8   261              0.2513         4.798            9.593
+   backtest_bias     H1 H1_bias_adjusted     H2     H3 gap_oct01 gap_oct11
+           <num>  <num>            <num>  <num>  <num>     <num>     <num>
+1:         3.389 -17.39           -20.78 -16.41 -17.80    -9.373    -19.24
+2:        -2.727 -21.20           -18.47 -21.08 -16.63   -10.948    -27.87
+   gap_oct21 gap_nov01 gap_nov11 gap_nov21
+       <num>     <num>     <num>     <num>
+1:    -18.86    -22.57   -13.925   -18.666
+2:    -21.92    -20.48    -4.725    -8.955
+
+last day with a Brent quote: 2026-11-23 (later days carry the last quote in the calendar file)

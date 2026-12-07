@@ -1,0 +1,68 @@
+person-period rows: 462693  events: 32945  units: 39376 
+
+===== S1_universe :  462693 rows, 32945 events =====
+GLM estimation, family = binomial, Dep. Var.: event
+Observations: 454,791
+Fixed-effects: day: 34,  bandiera: 252,  regione: 20
+Standard-errors: Clustered (gestore) 
+                Estimate Std. Error    z value   Pr(>|z|)    
+pre_gap_10c    -0.886183   0.081864 -10.825087  < 2.2e-16 ***
+nn_dist_km     -0.072232   0.010991  -6.571746 4.9729e-11 ***
+cap_dist_km_d0 -0.040230   0.004595  -8.754698  < 2.2e-16 ***
+pop_1000       -0.000120   0.004894  -0.024614 9.8036e-01    
+chain_10        0.004256   0.000883   4.820335 1.4332e-06 ***
+fuelGasolio     0.085751   0.026861   3.192404 1.4109e-03 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Log-Likelihood: -85,394.1   Adj. Pseudo R2: 0.272685
+           BIC: 174,826.7     Squared Cor.: 0.263197
+
+===== S2_excl_leaders :  422453 rows, 20423 events =====
+GLM estimation, family = binomial, Dep. Var.: event
+Observations: 414,756
+Fixed-effects: day: 34,  bandiera: 250,  regione: 20
+Standard-errors: Clustered (gestore) 
+                Estimate Std. Error    z value   Pr(>|z|)    
+pre_gap_10c    -1.141913   0.099212 -11.509874  < 2.2e-16 ***
+nn_dist_km     -0.079756   0.010989  -7.258032 3.9276e-13 ***
+cap_dist_km_d0 -0.053214   0.005157 -10.318806  < 2.2e-16 ***
+pop_1000        0.001120   0.003351   0.334185 7.3824e-01    
+chain_10        0.002831   0.001783   1.588137 1.1226e-01    
+fuelGasolio     0.073499   0.035022   2.098637 3.5849e-02 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Log-Likelihood: -69,132.0   Adj. Pseudo R2: 0.143197
+           BIC: 142,248.2     Squared Cor.: 0.081697
+
+===== S3_white_pumps :  108257 rows, 3025 events =====
+GLM estimation, family = binomial, Dep. Var.: event
+Observations: 107,715
+Fixed-effects: day: 34,  regione: 20
+Standard-errors: Clustered (gestore) 
+                Estimate Std. Error    z value   Pr(>|z|)    
+pre_gap_10c    -1.549606   0.112900 -13.725413  < 2.2e-16 ***
+nn_dist_km     -0.160274   0.025462  -6.294582 3.0823e-10 ***
+cap_dist_km_d0 -0.050479   0.011717  -4.308278 1.6453e-05 ***
+pop_1000        0.005930   0.009215   0.643506 5.1990e-01    
+chain_10        0.057541   0.033804   1.702201 8.8718e-02 .  
+fuelGasolio    -0.077255   0.044701  -1.728285 8.3937e-02 .  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Log-Likelihood: -11,187.9   Adj. Pseudo R2: 0.181494
+           BIC:  23,059.4     Squared Cor.: 0.11389 
+
+baseline hazard (universe, first 10 days):
+         sample   day      hazard n_at_risk events
+         <char> <int>       <num>     <int>  <int>
+ 1: S1_universe     0 0.212032710     39376   8349
+ 2: S1_universe     1 0.063493087     31027   1970
+ 3: S1_universe     2 0.046494821     29057   1351
+ 4: S1_universe     3 0.247238865     27706   6850
+ 5: S1_universe     4 0.081942846     20856   1709
+ 6: S1_universe     5 0.032903327     19147    630
+ 7: S1_universe     6 0.004212345     18517     78
+ 8: S1_universe     7 0.050707739     18439    935
+ 9: S1_universe     8 0.160134826     17504   2803
+10: S1_universe     9 0.066526087     14701    978
+
+Done.

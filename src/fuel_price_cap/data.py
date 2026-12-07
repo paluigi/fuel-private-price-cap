@@ -11,25 +11,29 @@ from pymongo.collection import Collection
 
 from fuel_price_cap import config
 
+# projection shared by the pipeline and by the refresh of the parquet cache
+# (adoption/mongo_refresh_incremental.py)
+PRICES_PROJECT: dict[str, Any] = {
+    "_id": 0,
+    "idImpianto": 1,
+    "date": 1,
+    "descCarburante": 1,
+    "isSelf": 1,
+    "prezzo": 1,
+    "dtComu": 1,
+}
+
+# Both service types are fetched: a station has one self-service and one
+# served price per fuel. Consumers that analyse self-service prices only
+# filter on ``is_self``.
 _PRICES_PIPELINE: list[dict[str, Any]] = [
     {
         "$match": {
             "date": {"$gte": config.PRICES_FROM.isoformat()},
-            "isSelf": 1,
             "descCarburante": {"$in": list(config.FUELS)},
         }
     },
-    {
-        "$project": {
-            "_id": 0,
-            "idImpianto": 1,
-            "date": 1,
-            "descCarburante": 1,
-            "isSelf": 1,
-            "prezzo": 1,
-            "dtComu": 1,
-        }
-    },
+    {"$project": PRICES_PROJECT},
 ]
 
 _STATIONS_PIPELINE: list[dict[str, Any]] = [
@@ -101,6 +105,11 @@ class FuelDataRepository:
             pl.col("idImpianto").cast(pl.Int64).alias("id_impianto"),
             pl.col("date").str.to_date("%Y-%m-%d"),
             pl.col("descCarburante").alias("fuel"),
+            # isSelf is 1 for the self-service price; any other value is a
+            # served price
+            (pl.col("isSelf").cast(pl.Int64, strict=False) == 1)
+            .fill_null(False)
+            .alias("is_self"),
             pl.col("prezzo").cast(pl.Float64),
             pl.col("dtComu").cast(pl.String).alias("dt_comu"),
         ).sort("date", "id_impianto")
