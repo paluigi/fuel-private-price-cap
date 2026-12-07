@@ -1,0 +1,1026 @@
+== Base model: roadside stations outside the announcing brands, 3 km, clustered by operator.
+   Coefficient on the exposure, standard error, units.
+   window   fuel       date outcome estimate std_error    n      r2
+ headline diesel 2026-09-28  change  -0.1825   0.16230 7506 0.02429
+ headline diesel 2026-09-29  change  -0.4741   0.32330 7506 0.05916
+ headline diesel 2026-10-05  change  -1.4530   0.36260 7506 0.14040
+ headline diesel 2026-10-12  change  -1.3520   0.25300 7506 0.23820
+ headline diesel 2026-10-19  change  -1.4750   0.29510 7483 0.29130
+ headline diesel 2026-10-26  change  -1.7690   0.29560 7474 0.33470
+ headline petrol 2026-09-28  change  -0.1882   0.09281 7543 0.01724
+ headline petrol 2026-09-29  change  -0.5572   0.23950 7543 0.04721
+ headline petrol 2026-10-05  change  -1.7610   0.34060 7543 0.06955
+ headline petrol 2026-10-12  change  -2.0790   0.29910 7543 0.12190
+ headline petrol 2026-10-19  change  -1.9620   0.29660 7519 0.18940
+ headline petrol 2026-10-26  change  -1.5920   0.27320 7510 0.21320
+ headline diesel 2026-09-28     gap  -0.1825   0.16230 7506 0.88940
+ headline diesel 2026-09-29     gap  -0.4741   0.32330 7506 0.71910
+ headline diesel 2026-10-05     gap  -1.4530   0.36260 7506 0.52030
+ headline diesel 2026-10-12     gap  -1.3520   0.25300 7506 0.60860
+ headline diesel 2026-10-19     gap  -1.4750   0.29510 7483 0.58040
+ headline diesel 2026-10-26     gap  -1.7690   0.29560 7474 0.57610
+ headline petrol 2026-09-28     gap  -0.1882   0.09281 7543 0.90440
+ headline petrol 2026-09-29     gap  -0.5572   0.23950 7543 0.70630
+ headline petrol 2026-10-05     gap  -1.7610   0.34060 7543 0.48210
+ headline petrol 2026-10-12     gap  -2.0790   0.29910 7543 0.50530
+ headline petrol 2026-10-19     gap  -1.9620   0.29660 7519 0.51310
+ headline petrol 2026-10-26     gap  -1.5920   0.27320 7510 0.51280
+ extended diesel 2026-09-28  change  -0.1825   0.16230 7506 0.02429
+ extended diesel 2026-09-29  change  -0.4741   0.32330 7506 0.05916
+ extended diesel 2026-10-05  change  -1.4530   0.36260 7506 0.14040
+ extended diesel 2026-10-12  change  -1.3520   0.25300 7506 0.23820
+ extended diesel 2026-10-19  change  -1.4750   0.29510 7483 0.29130
+ extended diesel 2026-10-26  change  -1.7690   0.29560 7474 0.33470
+ extended diesel 2026-11-02  change  -2.2340   0.34210 7463 0.26590
+ extended diesel 2026-11-09  change  -1.6150   0.28550 7444 0.28930
+ extended diesel 2026-11-16  change  -1.1040   0.25550 7429 0.36650
+ extended diesel 2026-11-23  change  -0.8959   0.23370 7410 0.41700
+ extended diesel 2026-11-30  change  -0.7222   0.22470 7389 0.42910
+ extended petrol 2026-09-28  change  -0.1882   0.09281 7543 0.01724
+ extended petrol 2026-09-29  change  -0.5572   0.23950 7543 0.04721
+ extended petrol 2026-10-05  change  -1.7610   0.34060 7543 0.06955
+ extended petrol 2026-10-12  change  -2.0790   0.29910 7543 0.12190
+ extended petrol 2026-10-19  change  -1.9620   0.29660 7519 0.18940
+ extended petrol 2026-10-26  change  -1.5920   0.27320 7510 0.21320
+ extended petrol 2026-11-02  change  -1.5880   0.27960 7499 0.18030
+ extended petrol 2026-11-09  change  -0.7586   0.24680 7481 0.28100
+ extended petrol 2026-11-16  change  -1.1140   0.26700 7467 0.28320
+ extended petrol 2026-11-23  change  -0.7251   0.25440 7456 0.32200
+ extended petrol 2026-11-30  change  -0.6370   0.25190 7441 0.33850
+ extended diesel 2026-09-28     gap  -0.1825   0.16230 7506 0.88940
+ extended diesel 2026-09-29     gap  -0.4741   0.32330 7506 0.71910
+ extended diesel 2026-10-05     gap  -1.4530   0.36260 7506 0.52030
+ extended diesel 2026-10-12     gap  -1.3520   0.25300 7506 0.60860
+ extended diesel 2026-10-19     gap  -1.4750   0.29510 7483 0.58040
+ extended diesel 2026-10-26     gap  -1.7690   0.29560 7474 0.57610
+ extended diesel 2026-11-02     gap  -2.2340   0.34210 7463 0.50710
+ extended diesel 2026-11-09     gap  -1.6150   0.28550 7444 0.52260
+ extended diesel 2026-11-16     gap  -1.1040   0.25550 7429 0.54040
+ extended diesel 2026-11-23     gap  -0.8959   0.23370 7410 0.55820
+ extended diesel 2026-11-30     gap  -0.7222   0.22470 7389 0.55470
+ extended petrol 2026-09-28     gap  -0.1882   0.09281 7543 0.90440
+ extended petrol 2026-09-29     gap  -0.5572   0.23950 7543 0.70630
+ extended petrol 2026-10-05     gap  -1.7610   0.34060 7543 0.48210
+ extended petrol 2026-10-12     gap  -2.0790   0.29910 7543 0.50530
+ extended petrol 2026-10-19     gap  -1.9620   0.29660 7519 0.51310
+ extended petrol 2026-10-26     gap  -1.5920   0.27320 7510 0.51280
+ extended petrol 2026-11-02     gap  -1.5880   0.27960 7499 0.46880
+ extended petrol 2026-11-09     gap  -0.7586   0.24680 7481 0.46930
+ extended petrol 2026-11-16     gap  -1.1140   0.26700 7467 0.41710
+ extended petrol 2026-11-23     gap  -0.7251   0.25440 7456 0.39300
+ extended petrol 2026-11-30     gap  -0.6370   0.25190 7441 0.37360
+
+== Base model within each brand group (roadside) ==
+   window   fuel       date outcome        brand estimate std_error    n
+ headline diesel 2026-09-28  change         Esso  0.06890    0.2219 1771
+ headline diesel 2026-09-28  change Other brands -0.38060    0.2540 3600
+ headline diesel 2026-09-28  change  White pumps -0.19570    0.2932 2135
+ headline diesel 2026-09-29  change         Esso  0.11080    0.5035 1771
+ headline diesel 2026-09-29  change Other brands -0.71970    0.4382 3600
+ headline diesel 2026-09-29  change  White pumps -0.07756    0.3561 2135
+ headline diesel 2026-10-05  change         Esso -0.33030    0.6220 1771
+ headline diesel 2026-10-05  change Other brands -1.62200    0.5396 3600
+ headline diesel 2026-10-05  change  White pumps -1.02000    0.5202 2135
+ headline diesel 2026-10-12  change         Esso -1.20800    0.5613 1771
+ headline diesel 2026-10-12  change Other brands -1.33200    0.3564 3600
+ headline diesel 2026-10-12  change  White pumps -1.19400    0.4653 2135
+ headline diesel 2026-10-19  change         Esso -0.88230    0.5004 1766
+ headline diesel 2026-10-19  change Other brands -1.33600    0.4145 3588
+ headline diesel 2026-10-19  change  White pumps -1.29900    0.4827 2129
+ headline diesel 2026-10-26  change         Esso -0.77060    0.4688 1761
+ headline diesel 2026-10-26  change Other brands -1.54800    0.4200 3584
+ headline diesel 2026-10-26  change  White pumps -1.65900    0.5319 2129
+ headline petrol 2026-09-28  change         Esso  0.01020    0.1076 1776
+ headline petrol 2026-09-28  change Other brands -0.18550    0.1406 3626
+ headline petrol 2026-09-28  change  White pumps -0.44260    0.2327 2141
+ headline petrol 2026-09-29  change         Esso  0.10970    0.3976 1776
+ headline petrol 2026-09-29  change Other brands -0.58280    0.3105 3626
+ headline petrol 2026-09-29  change  White pumps -0.50760    0.2646 2141
+ headline petrol 2026-10-05  change         Esso -0.86690    0.5794 1776
+ headline petrol 2026-10-05  change Other brands -1.50400    0.5139 3626
+ headline petrol 2026-10-05  change  White pumps -1.74400    0.4490 2141
+ headline petrol 2026-10-12  change         Esso -1.95800    0.5263 1776
+ headline petrol 2026-10-12  change Other brands -1.70400    0.4583 3626
+ headline petrol 2026-10-12  change  White pumps -2.13900    0.4451 2141
+ headline petrol 2026-10-19  change         Esso -1.90800    0.4731 1770
+ headline petrol 2026-10-19  change Other brands -1.87300    0.4230 3614
+ headline petrol 2026-10-19  change  White pumps -1.74400    0.5336 2135
+ headline petrol 2026-10-26  change         Esso -1.62700    0.4617 1765
+ headline petrol 2026-10-26  change Other brands -1.58800    0.3826 3610
+ headline petrol 2026-10-26  change  White pumps -1.40700    0.5486 2135
+ headline diesel 2026-09-28     gap         Esso  0.06890    0.2219 1771
+ headline diesel 2026-09-28     gap Other brands -0.38060    0.2540 3600
+ headline diesel 2026-09-28     gap  White pumps -0.19570    0.2932 2135
+ headline diesel 2026-09-29     gap         Esso  0.11080    0.5035 1771
+ headline diesel 2026-09-29     gap Other brands -0.71970    0.4382 3600
+ headline diesel 2026-09-29     gap  White pumps -0.07756    0.3561 2135
+ headline diesel 2026-10-05     gap         Esso -0.33030    0.6220 1771
+ headline diesel 2026-10-05     gap Other brands -1.62200    0.5396 3600
+ headline diesel 2026-10-05     gap  White pumps -1.02000    0.5202 2135
+ headline diesel 2026-10-12     gap         Esso -1.20800    0.5613 1771
+ headline diesel 2026-10-12     gap Other brands -1.33200    0.3564 3600
+ headline diesel 2026-10-12     gap  White pumps -1.19400    0.4653 2135
+ headline diesel 2026-10-19     gap         Esso -0.88230    0.5004 1766
+ headline diesel 2026-10-19     gap Other brands -1.33600    0.4145 3588
+ headline diesel 2026-10-19     gap  White pumps -1.29900    0.4827 2129
+ headline diesel 2026-10-26     gap         Esso -0.77060    0.4688 1761
+ headline diesel 2026-10-26     gap Other brands -1.54800    0.4200 3584
+ headline diesel 2026-10-26     gap  White pumps -1.65900    0.5319 2129
+ headline petrol 2026-09-28     gap         Esso  0.01020    0.1076 1776
+ headline petrol 2026-09-28     gap Other brands -0.18550    0.1406 3626
+ headline petrol 2026-09-28     gap  White pumps -0.44260    0.2327 2141
+ headline petrol 2026-09-29     gap         Esso  0.10970    0.3976 1776
+ headline petrol 2026-09-29     gap Other brands -0.58280    0.3105 3626
+ headline petrol 2026-09-29     gap  White pumps -0.50760    0.2646 2141
+ headline petrol 2026-10-05     gap         Esso -0.86690    0.5794 1776
+ headline petrol 2026-10-05     gap Other brands -1.50400    0.5139 3626
+ headline petrol 2026-10-05     gap  White pumps -1.74400    0.4490 2141
+ headline petrol 2026-10-12     gap         Esso -1.95800    0.5263 1776
+ headline petrol 2026-10-12     gap Other brands -1.70400    0.4583 3626
+ headline petrol 2026-10-12     gap  White pumps -2.13900    0.4451 2141
+ headline petrol 2026-10-19     gap         Esso -1.90800    0.4731 1770
+ headline petrol 2026-10-19     gap Other brands -1.87300    0.4230 3614
+ headline petrol 2026-10-19     gap  White pumps -1.74400    0.5336 2135
+ headline petrol 2026-10-26     gap         Esso -1.62700    0.4617 1765
+ headline petrol 2026-10-26     gap Other brands -1.58800    0.3826 3610
+ headline petrol 2026-10-26     gap  White pumps -1.40700    0.5486 2135
+ headline diesel 2026-09-28  change         Esso  0.06890    0.2219 1771
+ headline diesel 2026-09-28  change Other brands -0.38060    0.2540 3600
+ headline diesel 2026-09-28  change  White pumps -0.19570    0.2932 2135
+ headline diesel 2026-09-29  change         Esso  0.11080    0.5035 1771
+ headline diesel 2026-09-29  change Other brands -0.71970    0.4382 3600
+ headline diesel 2026-09-29  change  White pumps -0.07756    0.3561 2135
+ headline diesel 2026-10-05  change         Esso -0.33030    0.6220 1771
+ headline diesel 2026-10-05  change Other brands -1.62200    0.5396 3600
+ headline diesel 2026-10-05  change  White pumps -1.02000    0.5202 2135
+ headline diesel 2026-10-12  change         Esso -1.20800    0.5613 1771
+ headline diesel 2026-10-12  change Other brands -1.33200    0.3564 3600
+ headline diesel 2026-10-12  change  White pumps -1.19400    0.4653 2135
+ headline diesel 2026-10-19  change         Esso -0.88230    0.5004 1766
+ headline diesel 2026-10-19  change Other brands -1.33600    0.4145 3588
+ headline diesel 2026-10-19  change  White pumps -1.29900    0.4827 2129
+ headline diesel 2026-10-26  change         Esso -0.77060    0.4688 1761
+ headline diesel 2026-10-26  change Other brands -1.54800    0.4200 3584
+ headline diesel 2026-10-26  change  White pumps -1.65900    0.5319 2129
+ headline petrol 2026-09-28  change         Esso  0.01020    0.1076 1776
+ headline petrol 2026-09-28  change Other brands -0.18550    0.1406 3626
+ headline petrol 2026-09-28  change  White pumps -0.44260    0.2327 2141
+ headline petrol 2026-09-29  change         Esso  0.10970    0.3976 1776
+ headline petrol 2026-09-29  change Other brands -0.58280    0.3105 3626
+ headline petrol 2026-09-29  change  White pumps -0.50760    0.2646 2141
+ headline petrol 2026-10-05  change         Esso -0.86690    0.5794 1776
+ headline petrol 2026-10-05  change Other brands -1.50400    0.5139 3626
+ headline petrol 2026-10-05  change  White pumps -1.74400    0.4490 2141
+ headline petrol 2026-10-12  change         Esso -1.95800    0.5263 1776
+ headline petrol 2026-10-12  change Other brands -1.70400    0.4583 3626
+ headline petrol 2026-10-12  change  White pumps -2.13900    0.4451 2141
+ headline petrol 2026-10-19  change         Esso -1.90800    0.4731 1770
+ headline petrol 2026-10-19  change Other brands -1.87300    0.4230 3614
+ headline petrol 2026-10-19  change  White pumps -1.74400    0.5336 2135
+ headline petrol 2026-10-26  change         Esso -1.62700    0.4617 1765
+ headline petrol 2026-10-26  change Other brands -1.58800    0.3826 3610
+ headline petrol 2026-10-26  change  White pumps -1.40700    0.5486 2135
+ headline diesel 2026-09-28     gap         Esso  0.06890    0.2219 1771
+ headline diesel 2026-09-28     gap Other brands -0.38060    0.2540 3600
+ headline diesel 2026-09-28     gap  White pumps -0.19570    0.2932 2135
+ headline diesel 2026-09-29     gap         Esso  0.11080    0.5035 1771
+ headline diesel 2026-09-29     gap Other brands -0.71970    0.4382 3600
+ headline diesel 2026-09-29     gap  White pumps -0.07756    0.3561 2135
+ headline diesel 2026-10-05     gap         Esso -0.33030    0.6220 1771
+ headline diesel 2026-10-05     gap Other brands -1.62200    0.5396 3600
+ headline diesel 2026-10-05     gap  White pumps -1.02000    0.5202 2135
+ headline diesel 2026-10-12     gap         Esso -1.20800    0.5613 1771
+ headline diesel 2026-10-12     gap Other brands -1.33200    0.3564 3600
+ headline diesel 2026-10-12     gap  White pumps -1.19400    0.4653 2135
+ headline diesel 2026-10-19     gap         Esso -0.88230    0.5004 1766
+ headline diesel 2026-10-19     gap Other brands -1.33600    0.4145 3588
+ headline diesel 2026-10-19     gap  White pumps -1.29900    0.4827 2129
+ headline diesel 2026-10-26     gap         Esso -0.77060    0.4688 1761
+ headline diesel 2026-10-26     gap Other brands -1.54800    0.4200 3584
+ headline diesel 2026-10-26     gap  White pumps -1.65900    0.5319 2129
+ headline petrol 2026-09-28     gap         Esso  0.01020    0.1076 1776
+ headline petrol 2026-09-28     gap Other brands -0.18550    0.1406 3626
+ headline petrol 2026-09-28     gap  White pumps -0.44260    0.2327 2141
+ headline petrol 2026-09-29     gap         Esso  0.10970    0.3976 1776
+ headline petrol 2026-09-29     gap Other brands -0.58280    0.3105 3626
+ headline petrol 2026-09-29     gap  White pumps -0.50760    0.2646 2141
+ headline petrol 2026-10-05     gap         Esso -0.86690    0.5794 1776
+ headline petrol 2026-10-05     gap Other brands -1.50400    0.5139 3626
+ headline petrol 2026-10-05     gap  White pumps -1.74400    0.4490 2141
+ headline petrol 2026-10-12     gap         Esso -1.95800    0.5263 1776
+ headline petrol 2026-10-12     gap Other brands -1.70400    0.4583 3626
+ headline petrol 2026-10-12     gap  White pumps -2.13900    0.4451 2141
+ headline petrol 2026-10-19     gap         Esso -1.90800    0.4731 1770
+ headline petrol 2026-10-19     gap Other brands -1.87300    0.4230 3614
+ headline petrol 2026-10-19     gap  White pumps -1.74400    0.5336 2135
+ headline petrol 2026-10-26     gap         Esso -1.62700    0.4617 1765
+ headline petrol 2026-10-26     gap Other brands -1.58800    0.3826 3610
+ headline petrol 2026-10-26     gap  White pumps -1.40700    0.5486 2135
+ headline diesel 2026-09-28  change         Esso  0.06890    0.2219 1771
+ headline diesel 2026-09-28  change Other brands -0.38060    0.2540 3600
+ headline diesel 2026-09-28  change  White pumps -0.19570    0.2932 2135
+ headline diesel 2026-09-29  change         Esso  0.11080    0.5035 1771
+ headline diesel 2026-09-29  change Other brands -0.71970    0.4382 3600
+ headline diesel 2026-09-29  change  White pumps -0.07756    0.3561 2135
+ headline diesel 2026-10-05  change         Esso -0.33030    0.6220 1771
+ headline diesel 2026-10-05  change Other brands -1.62200    0.5396 3600
+ headline diesel 2026-10-05  change  White pumps -1.02000    0.5202 2135
+ headline diesel 2026-10-12  change         Esso -1.20800    0.5613 1771
+ headline diesel 2026-10-12  change Other brands -1.33200    0.3564 3600
+ headline diesel 2026-10-12  change  White pumps -1.19400    0.4653 2135
+ headline diesel 2026-10-19  change         Esso -0.88230    0.5004 1766
+ headline diesel 2026-10-19  change Other brands -1.33600    0.4145 3588
+ headline diesel 2026-10-19  change  White pumps -1.29900    0.4827 2129
+ headline diesel 2026-10-26  change         Esso -0.77060    0.4688 1761
+ headline diesel 2026-10-26  change Other brands -1.54800    0.4200 3584
+ headline diesel 2026-10-26  change  White pumps -1.65900    0.5319 2129
+ headline petrol 2026-09-28  change         Esso  0.01020    0.1076 1776
+ headline petrol 2026-09-28  change Other brands -0.18550    0.1406 3626
+ headline petrol 2026-09-28  change  White pumps -0.44260    0.2327 2141
+ headline petrol 2026-09-29  change         Esso  0.10970    0.3976 1776
+ headline petrol 2026-09-29  change Other brands -0.58280    0.3105 3626
+ headline petrol 2026-09-29  change  White pumps -0.50760    0.2646 2141
+ headline petrol 2026-10-05  change         Esso -0.86690    0.5794 1776
+ headline petrol 2026-10-05  change Other brands -1.50400    0.5139 3626
+ headline petrol 2026-10-05  change  White pumps -1.74400    0.4490 2141
+ headline petrol 2026-10-12  change         Esso -1.95800    0.5263 1776
+ headline petrol 2026-10-12  change Other brands -1.70400    0.4583 3626
+ headline petrol 2026-10-12  change  White pumps -2.13900    0.4451 2141
+ headline petrol 2026-10-19  change         Esso -1.90800    0.4731 1770
+ headline petrol 2026-10-19  change Other brands -1.87300    0.4230 3614
+ headline petrol 2026-10-19  change  White pumps -1.74400    0.5336 2135
+ headline petrol 2026-10-26  change         Esso -1.62700    0.4617 1765
+ headline petrol 2026-10-26  change Other brands -1.58800    0.3826 3610
+ headline petrol 2026-10-26  change  White pumps -1.40700    0.5486 2135
+ headline diesel 2026-09-28     gap         Esso  0.06890    0.2219 1771
+ headline diesel 2026-09-28     gap Other brands -0.38060    0.2540 3600
+ headline diesel 2026-09-28     gap  White pumps -0.19570    0.2932 2135
+ headline diesel 2026-09-29     gap         Esso  0.11080    0.5035 1771
+ headline diesel 2026-09-29     gap Other brands -0.71970    0.4382 3600
+ headline diesel 2026-09-29     gap  White pumps -0.07756    0.3561 2135
+ headline diesel 2026-10-05     gap         Esso -0.33030    0.6220 1771
+ headline diesel 2026-10-05     gap Other brands -1.62200    0.5396 3600
+ headline diesel 2026-10-05     gap  White pumps -1.02000    0.5202 2135
+ headline diesel 2026-10-12     gap         Esso -1.20800    0.5613 1771
+ headline diesel 2026-10-12     gap Other brands -1.33200    0.3564 3600
+ headline diesel 2026-10-12     gap  White pumps -1.19400    0.4653 2135
+ headline diesel 2026-10-19     gap         Esso -0.88230    0.5004 1766
+ headline diesel 2026-10-19     gap Other brands -1.33600    0.4145 3588
+ headline diesel 2026-10-19     gap  White pumps -1.29900    0.4827 2129
+ headline diesel 2026-10-26     gap         Esso -0.77060    0.4688 1761
+ headline diesel 2026-10-26     gap Other brands -1.54800    0.4200 3584
+ headline diesel 2026-10-26     gap  White pumps -1.65900    0.5319 2129
+ headline petrol 2026-09-28     gap         Esso  0.01020    0.1076 1776
+ headline petrol 2026-09-28     gap Other brands -0.18550    0.1406 3626
+ headline petrol 2026-09-28     gap  White pumps -0.44260    0.2327 2141
+ headline petrol 2026-09-29     gap         Esso  0.10970    0.3976 1776
+ headline petrol 2026-09-29     gap Other brands -0.58280    0.3105 3626
+ headline petrol 2026-09-29     gap  White pumps -0.50760    0.2646 2141
+ headline petrol 2026-10-05     gap         Esso -0.86690    0.5794 1776
+ headline petrol 2026-10-05     gap Other brands -1.50400    0.5139 3626
+ headline petrol 2026-10-05     gap  White pumps -1.74400    0.4490 2141
+ headline petrol 2026-10-12     gap         Esso -1.95800    0.5263 1776
+ headline petrol 2026-10-12     gap Other brands -1.70400    0.4583 3626
+ headline petrol 2026-10-12     gap  White pumps -2.13900    0.4451 2141
+ headline petrol 2026-10-19     gap         Esso -1.90800    0.4731 1770
+ headline petrol 2026-10-19     gap Other brands -1.87300    0.4230 3614
+ headline petrol 2026-10-19     gap  White pumps -1.74400    0.5336 2135
+ headline petrol 2026-10-26     gap         Esso -1.62700    0.4617 1765
+ headline petrol 2026-10-26     gap Other brands -1.58800    0.3826 3610
+ headline petrol 2026-10-26     gap  White pumps -1.40700    0.5486 2135
+ extended diesel 2026-09-28  change         Esso  0.06890    0.2219 1771
+ extended diesel 2026-09-28  change Other brands -0.38060    0.2540 3600
+ extended diesel 2026-09-28  change  White pumps -0.19570    0.2932 2135
+ extended diesel 2026-09-29  change         Esso  0.11080    0.5035 1771
+ extended diesel 2026-09-29  change Other brands -0.71970    0.4382 3600
+ extended diesel 2026-09-29  change  White pumps -0.07756    0.3561 2135
+ extended diesel 2026-10-05  change         Esso -0.33030    0.6220 1771
+ extended diesel 2026-10-05  change Other brands -1.62200    0.5396 3600
+ extended diesel 2026-10-05  change  White pumps -1.02000    0.5202 2135
+ extended diesel 2026-10-12  change         Esso -1.20800    0.5613 1771
+ extended diesel 2026-10-12  change Other brands -1.33200    0.3564 3600
+ extended diesel 2026-10-12  change  White pumps -1.19400    0.4653 2135
+ extended diesel 2026-10-19  change         Esso -0.88230    0.5004 1766
+ extended diesel 2026-10-19  change Other brands -1.33600    0.4145 3588
+ extended diesel 2026-10-19  change  White pumps -1.29900    0.4827 2129
+ extended diesel 2026-10-26  change         Esso -0.77060    0.4688 1761
+ extended diesel 2026-10-26  change Other brands -1.54800    0.4200 3584
+ extended diesel 2026-10-26  change  White pumps -1.65900    0.5319 2129
+ extended diesel 2026-11-02  change         Esso -0.87890    0.4785 1756
+ extended diesel 2026-11-02  change Other brands -2.11000    0.4855 3580
+ extended diesel 2026-11-02  change  White pumps -1.94300    0.5769 2127
+ extended diesel 2026-11-09  change         Esso -0.96510    0.4228 1751
+ extended diesel 2026-11-09  change Other brands -1.38100    0.4012 3574
+ extended diesel 2026-11-09  change  White pumps -1.44100    0.5910 2119
+ extended diesel 2026-11-16  change         Esso -0.44910    0.3901 1746
+ extended diesel 2026-11-16  change Other brands -1.02600    0.3628 3569
+ extended diesel 2026-11-16  change  White pumps -1.12300    0.5525 2114
+ extended diesel 2026-11-23  change         Esso -0.12350    0.3854 1734
+ extended diesel 2026-11-23  change Other brands -1.04800    0.3016 3565
+ extended diesel 2026-11-23  change  White pumps -0.73720    0.5126 2111
+ extended diesel 2026-11-30  change         Esso  0.04807    0.3823 1727
+ extended diesel 2026-11-30  change Other brands -0.76880    0.2695 3556
+ extended diesel 2026-11-30  change  White pumps -0.70550    0.5073 2106
+ extended petrol 2026-09-28  change         Esso  0.01020    0.1076 1776
+ extended petrol 2026-09-28  change Other brands -0.18550    0.1406 3626
+ extended petrol 2026-09-28  change  White pumps -0.44260    0.2327 2141
+ extended petrol 2026-09-29  change         Esso  0.10970    0.3976 1776
+ extended petrol 2026-09-29  change Other brands -0.58280    0.3105 3626
+ extended petrol 2026-09-29  change  White pumps -0.50760    0.2646 2141
+ extended petrol 2026-10-05  change         Esso -0.86690    0.5794 1776
+ extended petrol 2026-10-05  change Other brands -1.50400    0.5139 3626
+ extended petrol 2026-10-05  change  White pumps -1.74400    0.4490 2141
+ extended petrol 2026-10-12  change         Esso -1.95800    0.5263 1776
+ extended petrol 2026-10-12  change Other brands -1.70400    0.4583 3626
+ extended petrol 2026-10-12  change  White pumps -2.13900    0.4451 2141
+ extended petrol 2026-10-19  change         Esso -1.90800    0.4731 1770
+ extended petrol 2026-10-19  change Other brands -1.87300    0.4230 3614
+ extended petrol 2026-10-19  change  White pumps -1.74400    0.5336 2135
+ extended petrol 2026-10-26  change         Esso -1.62700    0.4617 1765
+ extended petrol 2026-10-26  change Other brands -1.58800    0.3826 3610
+ extended petrol 2026-10-26  change  White pumps -1.40700    0.5486 2135
+ extended petrol 2026-11-02  change         Esso -1.14800    0.4098 1760
+ extended petrol 2026-11-02  change Other brands -1.58500    0.3843 3606
+ extended petrol 2026-11-02  change  White pumps -1.58300    0.5635 2133
+ extended petrol 2026-11-09  change         Esso -0.76720    0.3909 1755
+ extended petrol 2026-11-09  change Other brands -0.83020    0.2724 3600
+ extended petrol 2026-11-09  change  White pumps -0.80840    0.5863 2126
+ extended petrol 2026-11-16  change         Esso -1.04500    0.4394 1751
+ extended petrol 2026-11-16  change Other brands -1.24500    0.3486 3595
+ extended petrol 2026-11-16  change  White pumps -1.16000    0.5946 2121
+ extended petrol 2026-11-23  change         Esso -0.58390    0.4068 1746
+ extended petrol 2026-11-23  change Other brands -0.89980    0.3256 3591
+ extended petrol 2026-11-23  change  White pumps -0.84670    0.5577 2119
+ extended petrol 2026-11-30  change         Esso -0.43610    0.4098 1741
+ extended petrol 2026-11-30  change Other brands -0.76690    0.3094 3584
+ extended petrol 2026-11-30  change  White pumps -0.73200    0.5670 2116
+ extended diesel 2026-09-28     gap         Esso  0.06890    0.2219 1771
+ extended diesel 2026-09-28     gap Other brands -0.38060    0.2540 3600
+ extended diesel 2026-09-28     gap  White pumps -0.19570    0.2932 2135
+ extended diesel 2026-09-29     gap         Esso  0.11080    0.5035 1771
+ extended diesel 2026-09-29     gap Other brands -0.71970    0.4382 3600
+ extended diesel 2026-09-29     gap  White pumps -0.07756    0.3561 2135
+ extended diesel 2026-10-05     gap         Esso -0.33030    0.6220 1771
+ extended diesel 2026-10-05     gap Other brands -1.62200    0.5396 3600
+ extended diesel 2026-10-05     gap  White pumps -1.02000    0.5202 2135
+ extended diesel 2026-10-12     gap         Esso -1.20800    0.5613 1771
+ extended diesel 2026-10-12     gap Other brands -1.33200    0.3564 3600
+ extended diesel 2026-10-12     gap  White pumps -1.19400    0.4653 2135
+ extended diesel 2026-10-19     gap         Esso -0.88230    0.5004 1766
+ extended diesel 2026-10-19     gap Other brands -1.33600    0.4145 3588
+ extended diesel 2026-10-19     gap  White pumps -1.29900    0.4827 2129
+ extended diesel 2026-10-26     gap         Esso -0.77060    0.4688 1761
+ extended diesel 2026-10-26     gap Other brands -1.54800    0.4200 3584
+ extended diesel 2026-10-26     gap  White pumps -1.65900    0.5319 2129
+ extended diesel 2026-11-02     gap         Esso -0.87890    0.4785 1756
+ extended diesel 2026-11-02     gap Other brands -2.11000    0.4855 3580
+ extended diesel 2026-11-02     gap  White pumps -1.94300    0.5769 2127
+ extended diesel 2026-11-09     gap         Esso -0.96510    0.4228 1751
+ extended diesel 2026-11-09     gap Other brands -1.38100    0.4012 3574
+ extended diesel 2026-11-09     gap  White pumps -1.44100    0.5910 2119
+ extended diesel 2026-11-16     gap         Esso -0.44910    0.3901 1746
+ extended diesel 2026-11-16     gap Other brands -1.02600    0.3628 3569
+ extended diesel 2026-11-16     gap  White pumps -1.12300    0.5525 2114
+ extended diesel 2026-11-23     gap         Esso -0.12350    0.3854 1734
+ extended diesel 2026-11-23     gap Other brands -1.04800    0.3016 3565
+ extended diesel 2026-11-23     gap  White pumps -0.73720    0.5126 2111
+ extended diesel 2026-11-30     gap         Esso  0.04807    0.3823 1727
+ extended diesel 2026-11-30     gap Other brands -0.76880    0.2695 3556
+ extended diesel 2026-11-30     gap  White pumps -0.70550    0.5073 2106
+ extended petrol 2026-09-28     gap         Esso  0.01020    0.1076 1776
+ extended petrol 2026-09-28     gap Other brands -0.18550    0.1406 3626
+ extended petrol 2026-09-28     gap  White pumps -0.44260    0.2327 2141
+ extended petrol 2026-09-29     gap         Esso  0.10970    0.3976 1776
+ extended petrol 2026-09-29     gap Other brands -0.58280    0.3105 3626
+ extended petrol 2026-09-29     gap  White pumps -0.50760    0.2646 2141
+ extended petrol 2026-10-05     gap         Esso -0.86690    0.5794 1776
+ extended petrol 2026-10-05     gap Other brands -1.50400    0.5139 3626
+ extended petrol 2026-10-05     gap  White pumps -1.74400    0.4490 2141
+ extended petrol 2026-10-12     gap         Esso -1.95800    0.5263 1776
+ extended petrol 2026-10-12     gap Other brands -1.70400    0.4583 3626
+ extended petrol 2026-10-12     gap  White pumps -2.13900    0.4451 2141
+ extended petrol 2026-10-19     gap         Esso -1.90800    0.4731 1770
+ extended petrol 2026-10-19     gap Other brands -1.87300    0.4230 3614
+ extended petrol 2026-10-19     gap  White pumps -1.74400    0.5336 2135
+ extended petrol 2026-10-26     gap         Esso -1.62700    0.4617 1765
+ extended petrol 2026-10-26     gap Other brands -1.58800    0.3826 3610
+ extended petrol 2026-10-26     gap  White pumps -1.40700    0.5486 2135
+ extended petrol 2026-11-02     gap         Esso -1.14800    0.4098 1760
+ extended petrol 2026-11-02     gap Other brands -1.58500    0.3843 3606
+ extended petrol 2026-11-02     gap  White pumps -1.58300    0.5635 2133
+ extended petrol 2026-11-09     gap         Esso -0.76720    0.3909 1755
+ extended petrol 2026-11-09     gap Other brands -0.83020    0.2724 3600
+ extended petrol 2026-11-09     gap  White pumps -0.80840    0.5863 2126
+ extended petrol 2026-11-16     gap         Esso -1.04500    0.4394 1751
+ extended petrol 2026-11-16     gap Other brands -1.24500    0.3486 3595
+ extended petrol 2026-11-16     gap  White pumps -1.16000    0.5946 2121
+ extended petrol 2026-11-23     gap         Esso -0.58390    0.4068 1746
+ extended petrol 2026-11-23     gap Other brands -0.89980    0.3256 3591
+ extended petrol 2026-11-23     gap  White pumps -0.84670    0.5577 2119
+ extended petrol 2026-11-30     gap         Esso -0.43610    0.4098 1741
+ extended petrol 2026-11-30     gap Other brands -0.76690    0.3094 3584
+ extended petrol 2026-11-30     gap  White pumps -0.73200    0.5670 2116
+ extended diesel 2026-09-28  change         Esso  0.06890    0.2219 1771
+ extended diesel 2026-09-28  change Other brands -0.38060    0.2540 3600
+ extended diesel 2026-09-28  change  White pumps -0.19570    0.2932 2135
+ extended diesel 2026-09-29  change         Esso  0.11080    0.5035 1771
+ extended diesel 2026-09-29  change Other brands -0.71970    0.4382 3600
+ extended diesel 2026-09-29  change  White pumps -0.07756    0.3561 2135
+ extended diesel 2026-10-05  change         Esso -0.33030    0.6220 1771
+ extended diesel 2026-10-05  change Other brands -1.62200    0.5396 3600
+ extended diesel 2026-10-05  change  White pumps -1.02000    0.5202 2135
+ extended diesel 2026-10-12  change         Esso -1.20800    0.5613 1771
+ extended diesel 2026-10-12  change Other brands -1.33200    0.3564 3600
+ extended diesel 2026-10-12  change  White pumps -1.19400    0.4653 2135
+ extended diesel 2026-10-19  change         Esso -0.88230    0.5004 1766
+ extended diesel 2026-10-19  change Other brands -1.33600    0.4145 3588
+ extended diesel 2026-10-19  change  White pumps -1.29900    0.4827 2129
+ extended diesel 2026-10-26  change         Esso -0.77060    0.4688 1761
+ extended diesel 2026-10-26  change Other brands -1.54800    0.4200 3584
+ extended diesel 2026-10-26  change  White pumps -1.65900    0.5319 2129
+ extended diesel 2026-11-02  change         Esso -0.87890    0.4785 1756
+ extended diesel 2026-11-02  change Other brands -2.11000    0.4855 3580
+ extended diesel 2026-11-02  change  White pumps -1.94300    0.5769 2127
+ extended diesel 2026-11-09  change         Esso -0.96510    0.4228 1751
+ extended diesel 2026-11-09  change Other brands -1.38100    0.4012 3574
+ extended diesel 2026-11-09  change  White pumps -1.44100    0.5910 2119
+ extended diesel 2026-11-16  change         Esso -0.44910    0.3901 1746
+ extended diesel 2026-11-16  change Other brands -1.02600    0.3628 3569
+ extended diesel 2026-11-16  change  White pumps -1.12300    0.5525 2114
+ extended diesel 2026-11-23  change         Esso -0.12350    0.3854 1734
+ extended diesel 2026-11-23  change Other brands -1.04800    0.3016 3565
+ extended diesel 2026-11-23  change  White pumps -0.73720    0.5126 2111
+ extended diesel 2026-11-30  change         Esso  0.04807    0.3823 1727
+ extended diesel 2026-11-30  change Other brands -0.76880    0.2695 3556
+ extended diesel 2026-11-30  change  White pumps -0.70550    0.5073 2106
+ extended petrol 2026-09-28  change         Esso  0.01020    0.1076 1776
+ extended petrol 2026-09-28  change Other brands -0.18550    0.1406 3626
+ extended petrol 2026-09-28  change  White pumps -0.44260    0.2327 2141
+ extended petrol 2026-09-29  change         Esso  0.10970    0.3976 1776
+ extended petrol 2026-09-29  change Other brands -0.58280    0.3105 3626
+ extended petrol 2026-09-29  change  White pumps -0.50760    0.2646 2141
+ extended petrol 2026-10-05  change         Esso -0.86690    0.5794 1776
+ extended petrol 2026-10-05  change Other brands -1.50400    0.5139 3626
+ extended petrol 2026-10-05  change  White pumps -1.74400    0.4490 2141
+ extended petrol 2026-10-12  change         Esso -1.95800    0.5263 1776
+ extended petrol 2026-10-12  change Other brands -1.70400    0.4583 3626
+ extended petrol 2026-10-12  change  White pumps -2.13900    0.4451 2141
+ extended petrol 2026-10-19  change         Esso -1.90800    0.4731 1770
+ extended petrol 2026-10-19  change Other brands -1.87300    0.4230 3614
+ extended petrol 2026-10-19  change  White pumps -1.74400    0.5336 2135
+ extended petrol 2026-10-26  change         Esso -1.62700    0.4617 1765
+ extended petrol 2026-10-26  change Other brands -1.58800    0.3826 3610
+ extended petrol 2026-10-26  change  White pumps -1.40700    0.5486 2135
+ extended petrol 2026-11-02  change         Esso -1.14800    0.4098 1760
+ extended petrol 2026-11-02  change Other brands -1.58500    0.3843 3606
+ extended petrol 2026-11-02  change  White pumps -1.58300    0.5635 2133
+ extended petrol 2026-11-09  change         Esso -0.76720    0.3909 1755
+ extended petrol 2026-11-09  change Other brands -0.83020    0.2724 3600
+ extended petrol 2026-11-09  change  White pumps -0.80840    0.5863 2126
+ extended petrol 2026-11-16  change         Esso -1.04500    0.4394 1751
+ extended petrol 2026-11-16  change Other brands -1.24500    0.3486 3595
+ extended petrol 2026-11-16  change  White pumps -1.16000    0.5946 2121
+ extended petrol 2026-11-23  change         Esso -0.58390    0.4068 1746
+ extended petrol 2026-11-23  change Other brands -0.89980    0.3256 3591
+ extended petrol 2026-11-23  change  White pumps -0.84670    0.5577 2119
+ extended petrol 2026-11-30  change         Esso -0.43610    0.4098 1741
+ extended petrol 2026-11-30  change Other brands -0.76690    0.3094 3584
+ extended petrol 2026-11-30  change  White pumps -0.73200    0.5670 2116
+ extended diesel 2026-09-28     gap         Esso  0.06890    0.2219 1771
+ extended diesel 2026-09-28     gap Other brands -0.38060    0.2540 3600
+ extended diesel 2026-09-28     gap  White pumps -0.19570    0.2932 2135
+ extended diesel 2026-09-29     gap         Esso  0.11080    0.5035 1771
+ extended diesel 2026-09-29     gap Other brands -0.71970    0.4382 3600
+ extended diesel 2026-09-29     gap  White pumps -0.07756    0.3561 2135
+ extended diesel 2026-10-05     gap         Esso -0.33030    0.6220 1771
+ extended diesel 2026-10-05     gap Other brands -1.62200    0.5396 3600
+ extended diesel 2026-10-05     gap  White pumps -1.02000    0.5202 2135
+ extended diesel 2026-10-12     gap         Esso -1.20800    0.5613 1771
+ extended diesel 2026-10-12     gap Other brands -1.33200    0.3564 3600
+ extended diesel 2026-10-12     gap  White pumps -1.19400    0.4653 2135
+ extended diesel 2026-10-19     gap         Esso -0.88230    0.5004 1766
+ extended diesel 2026-10-19     gap Other brands -1.33600    0.4145 3588
+ extended diesel 2026-10-19     gap  White pumps -1.29900    0.4827 2129
+ extended diesel 2026-10-26     gap         Esso -0.77060    0.4688 1761
+ extended diesel 2026-10-26     gap Other brands -1.54800    0.4200 3584
+ extended diesel 2026-10-26     gap  White pumps -1.65900    0.5319 2129
+ extended diesel 2026-11-02     gap         Esso -0.87890    0.4785 1756
+ extended diesel 2026-11-02     gap Other brands -2.11000    0.4855 3580
+ extended diesel 2026-11-02     gap  White pumps -1.94300    0.5769 2127
+ extended diesel 2026-11-09     gap         Esso -0.96510    0.4228 1751
+ extended diesel 2026-11-09     gap Other brands -1.38100    0.4012 3574
+ extended diesel 2026-11-09     gap  White pumps -1.44100    0.5910 2119
+ extended diesel 2026-11-16     gap         Esso -0.44910    0.3901 1746
+ extended diesel 2026-11-16     gap Other brands -1.02600    0.3628 3569
+ extended diesel 2026-11-16     gap  White pumps -1.12300    0.5525 2114
+ extended diesel 2026-11-23     gap         Esso -0.12350    0.3854 1734
+ extended diesel 2026-11-23     gap Other brands -1.04800    0.3016 3565
+ extended diesel 2026-11-23     gap  White pumps -0.73720    0.5126 2111
+ extended diesel 2026-11-30     gap         Esso  0.04807    0.3823 1727
+ extended diesel 2026-11-30     gap Other brands -0.76880    0.2695 3556
+ extended diesel 2026-11-30     gap  White pumps -0.70550    0.5073 2106
+ extended petrol 2026-09-28     gap         Esso  0.01020    0.1076 1776
+ extended petrol 2026-09-28     gap Other brands -0.18550    0.1406 3626
+ extended petrol 2026-09-28     gap  White pumps -0.44260    0.2327 2141
+ extended petrol 2026-09-29     gap         Esso  0.10970    0.3976 1776
+ extended petrol 2026-09-29     gap Other brands -0.58280    0.3105 3626
+ extended petrol 2026-09-29     gap  White pumps -0.50760    0.2646 2141
+ extended petrol 2026-10-05     gap         Esso -0.86690    0.5794 1776
+ extended petrol 2026-10-05     gap Other brands -1.50400    0.5139 3626
+ extended petrol 2026-10-05     gap  White pumps -1.74400    0.4490 2141
+ extended petrol 2026-10-12     gap         Esso -1.95800    0.5263 1776
+ extended petrol 2026-10-12     gap Other brands -1.70400    0.4583 3626
+ extended petrol 2026-10-12     gap  White pumps -2.13900    0.4451 2141
+ extended petrol 2026-10-19     gap         Esso -1.90800    0.4731 1770
+ extended petrol 2026-10-19     gap Other brands -1.87300    0.4230 3614
+ extended petrol 2026-10-19     gap  White pumps -1.74400    0.5336 2135
+ extended petrol 2026-10-26     gap         Esso -1.62700    0.4617 1765
+ extended petrol 2026-10-26     gap Other brands -1.58800    0.3826 3610
+ extended petrol 2026-10-26     gap  White pumps -1.40700    0.5486 2135
+ extended petrol 2026-11-02     gap         Esso -1.14800    0.4098 1760
+ extended petrol 2026-11-02     gap Other brands -1.58500    0.3843 3606
+ extended petrol 2026-11-02     gap  White pumps -1.58300    0.5635 2133
+ extended petrol 2026-11-09     gap         Esso -0.76720    0.3909 1755
+ extended petrol 2026-11-09     gap Other brands -0.83020    0.2724 3600
+ extended petrol 2026-11-09     gap  White pumps -0.80840    0.5863 2126
+ extended petrol 2026-11-16     gap         Esso -1.04500    0.4394 1751
+ extended petrol 2026-11-16     gap Other brands -1.24500    0.3486 3595
+ extended petrol 2026-11-16     gap  White pumps -1.16000    0.5946 2121
+ extended petrol 2026-11-23     gap         Esso -0.58390    0.4068 1746
+ extended petrol 2026-11-23     gap Other brands -0.89980    0.3256 3591
+ extended petrol 2026-11-23     gap  White pumps -0.84670    0.5577 2119
+ extended petrol 2026-11-30     gap         Esso -0.43610    0.4098 1741
+ extended petrol 2026-11-30     gap Other brands -0.76690    0.3094 3584
+ extended petrol 2026-11-30     gap  White pumps -0.73200    0.5670 2116
+ extended diesel 2026-09-28  change         Esso  0.06890    0.2219 1771
+ extended diesel 2026-09-28  change Other brands -0.38060    0.2540 3600
+ extended diesel 2026-09-28  change  White pumps -0.19570    0.2932 2135
+ extended diesel 2026-09-29  change         Esso  0.11080    0.5035 1771
+ extended diesel 2026-09-29  change Other brands -0.71970    0.4382 3600
+ extended diesel 2026-09-29  change  White pumps -0.07756    0.3561 2135
+ extended diesel 2026-10-05  change         Esso -0.33030    0.6220 1771
+ extended diesel 2026-10-05  change Other brands -1.62200    0.5396 3600
+ extended diesel 2026-10-05  change  White pumps -1.02000    0.5202 2135
+ extended diesel 2026-10-12  change         Esso -1.20800    0.5613 1771
+ extended diesel 2026-10-12  change Other brands -1.33200    0.3564 3600
+ extended diesel 2026-10-12  change  White pumps -1.19400    0.4653 2135
+ extended diesel 2026-10-19  change         Esso -0.88230    0.5004 1766
+ extended diesel 2026-10-19  change Other brands -1.33600    0.4145 3588
+ extended diesel 2026-10-19  change  White pumps -1.29900    0.4827 2129
+ extended diesel 2026-10-26  change         Esso -0.77060    0.4688 1761
+ extended diesel 2026-10-26  change Other brands -1.54800    0.4200 3584
+ extended diesel 2026-10-26  change  White pumps -1.65900    0.5319 2129
+ extended diesel 2026-11-02  change         Esso -0.87890    0.4785 1756
+ extended diesel 2026-11-02  change Other brands -2.11000    0.4855 3580
+ extended diesel 2026-11-02  change  White pumps -1.94300    0.5769 2127
+ extended diesel 2026-11-09  change         Esso -0.96510    0.4228 1751
+ extended diesel 2026-11-09  change Other brands -1.38100    0.4012 3574
+ extended diesel 2026-11-09  change  White pumps -1.44100    0.5910 2119
+ extended diesel 2026-11-16  change         Esso -0.44910    0.3901 1746
+ extended diesel 2026-11-16  change Other brands -1.02600    0.3628 3569
+ extended diesel 2026-11-16  change  White pumps -1.12300    0.5525 2114
+ extended diesel 2026-11-23  change         Esso -0.12350    0.3854 1734
+ extended diesel 2026-11-23  change Other brands -1.04800    0.3016 3565
+ extended diesel 2026-11-23  change  White pumps -0.73720    0.5126 2111
+ extended diesel 2026-11-30  change         Esso  0.04807    0.3823 1727
+ extended diesel 2026-11-30  change Other brands -0.76880    0.2695 3556
+ extended diesel 2026-11-30  change  White pumps -0.70550    0.5073 2106
+ extended petrol 2026-09-28  change         Esso  0.01020    0.1076 1776
+ extended petrol 2026-09-28  change Other brands -0.18550    0.1406 3626
+ extended petrol 2026-09-28  change  White pumps -0.44260    0.2327 2141
+ extended petrol 2026-09-29  change         Esso  0.10970    0.3976 1776
+ extended petrol 2026-09-29  change Other brands -0.58280    0.3105 3626
+ extended petrol 2026-09-29  change  White pumps -0.50760    0.2646 2141
+ extended petrol 2026-10-05  change         Esso -0.86690    0.5794 1776
+ extended petrol 2026-10-05  change Other brands -1.50400    0.5139 3626
+ extended petrol 2026-10-05  change  White pumps -1.74400    0.4490 2141
+ extended petrol 2026-10-12  change         Esso -1.95800    0.5263 1776
+ extended petrol 2026-10-12  change Other brands -1.70400    0.4583 3626
+ extended petrol 2026-10-12  change  White pumps -2.13900    0.4451 2141
+ extended petrol 2026-10-19  change         Esso -1.90800    0.4731 1770
+ extended petrol 2026-10-19  change Other brands -1.87300    0.4230 3614
+ extended petrol 2026-10-19  change  White pumps -1.74400    0.5336 2135
+ extended petrol 2026-10-26  change         Esso -1.62700    0.4617 1765
+ extended petrol 2026-10-26  change Other brands -1.58800    0.3826 3610
+ extended petrol 2026-10-26  change  White pumps -1.40700    0.5486 2135
+ extended petrol 2026-11-02  change         Esso -1.14800    0.4098 1760
+ extended petrol 2026-11-02  change Other brands -1.58500    0.3843 3606
+ extended petrol 2026-11-02  change  White pumps -1.58300    0.5635 2133
+ extended petrol 2026-11-09  change         Esso -0.76720    0.3909 1755
+ extended petrol 2026-11-09  change Other brands -0.83020    0.2724 3600
+ extended petrol 2026-11-09  change  White pumps -0.80840    0.5863 2126
+ extended petrol 2026-11-16  change         Esso -1.04500    0.4394 1751
+ extended petrol 2026-11-16  change Other brands -1.24500    0.3486 3595
+ extended petrol 2026-11-16  change  White pumps -1.16000    0.5946 2121
+ extended petrol 2026-11-23  change         Esso -0.58390    0.4068 1746
+ extended petrol 2026-11-23  change Other brands -0.89980    0.3256 3591
+ extended petrol 2026-11-23  change  White pumps -0.84670    0.5577 2119
+ extended petrol 2026-11-30  change         Esso -0.43610    0.4098 1741
+ extended petrol 2026-11-30  change Other brands -0.76690    0.3094 3584
+ extended petrol 2026-11-30  change  White pumps -0.73200    0.5670 2116
+ extended diesel 2026-09-28     gap         Esso  0.06890    0.2219 1771
+ extended diesel 2026-09-28     gap Other brands -0.38060    0.2540 3600
+ extended diesel 2026-09-28     gap  White pumps -0.19570    0.2932 2135
+ extended diesel 2026-09-29     gap         Esso  0.11080    0.5035 1771
+ extended diesel 2026-09-29     gap Other brands -0.71970    0.4382 3600
+ extended diesel 2026-09-29     gap  White pumps -0.07756    0.3561 2135
+ extended diesel 2026-10-05     gap         Esso -0.33030    0.6220 1771
+ extended diesel 2026-10-05     gap Other brands -1.62200    0.5396 3600
+ extended diesel 2026-10-05     gap  White pumps -1.02000    0.5202 2135
+ extended diesel 2026-10-12     gap         Esso -1.20800    0.5613 1771
+ extended diesel 2026-10-12     gap Other brands -1.33200    0.3564 3600
+ extended diesel 2026-10-12     gap  White pumps -1.19400    0.4653 2135
+ extended diesel 2026-10-19     gap         Esso -0.88230    0.5004 1766
+ extended diesel 2026-10-19     gap Other brands -1.33600    0.4145 3588
+ extended diesel 2026-10-19     gap  White pumps -1.29900    0.4827 2129
+ extended diesel 2026-10-26     gap         Esso -0.77060    0.4688 1761
+ extended diesel 2026-10-26     gap Other brands -1.54800    0.4200 3584
+ extended diesel 2026-10-26     gap  White pumps -1.65900    0.5319 2129
+ extended diesel 2026-11-02     gap         Esso -0.87890    0.4785 1756
+ extended diesel 2026-11-02     gap Other brands -2.11000    0.4855 3580
+ extended diesel 2026-11-02     gap  White pumps -1.94300    0.5769 2127
+ extended diesel 2026-11-09     gap         Esso -0.96510    0.4228 1751
+ extended diesel 2026-11-09     gap Other brands -1.38100    0.4012 3574
+ extended diesel 2026-11-09     gap  White pumps -1.44100    0.5910 2119
+ extended diesel 2026-11-16     gap         Esso -0.44910    0.3901 1746
+ extended diesel 2026-11-16     gap Other brands -1.02600    0.3628 3569
+ extended diesel 2026-11-16     gap  White pumps -1.12300    0.5525 2114
+ extended diesel 2026-11-23     gap         Esso -0.12350    0.3854 1734
+ extended diesel 2026-11-23     gap Other brands -1.04800    0.3016 3565
+ extended diesel 2026-11-23     gap  White pumps -0.73720    0.5126 2111
+ extended diesel 2026-11-30     gap         Esso  0.04807    0.3823 1727
+ extended diesel 2026-11-30     gap Other brands -0.76880    0.2695 3556
+ extended diesel 2026-11-30     gap  White pumps -0.70550    0.5073 2106
+ extended petrol 2026-09-28     gap         Esso  0.01020    0.1076 1776
+ extended petrol 2026-09-28     gap Other brands -0.18550    0.1406 3626
+ extended petrol 2026-09-28     gap  White pumps -0.44260    0.2327 2141
+ extended petrol 2026-09-29     gap         Esso  0.10970    0.3976 1776
+ extended petrol 2026-09-29     gap Other brands -0.58280    0.3105 3626
+ extended petrol 2026-09-29     gap  White pumps -0.50760    0.2646 2141
+ extended petrol 2026-10-05     gap         Esso -0.86690    0.5794 1776
+ extended petrol 2026-10-05     gap Other brands -1.50400    0.5139 3626
+ extended petrol 2026-10-05     gap  White pumps -1.74400    0.4490 2141
+ extended petrol 2026-10-12     gap         Esso -1.95800    0.5263 1776
+ extended petrol 2026-10-12     gap Other brands -1.70400    0.4583 3626
+ extended petrol 2026-10-12     gap  White pumps -2.13900    0.4451 2141
+ extended petrol 2026-10-19     gap         Esso -1.90800    0.4731 1770
+ extended petrol 2026-10-19     gap Other brands -1.87300    0.4230 3614
+ extended petrol 2026-10-19     gap  White pumps -1.74400    0.5336 2135
+ extended petrol 2026-10-26     gap         Esso -1.62700    0.4617 1765
+ extended petrol 2026-10-26     gap Other brands -1.58800    0.3826 3610
+ extended petrol 2026-10-26     gap  White pumps -1.40700    0.5486 2135
+ extended petrol 2026-11-02     gap         Esso -1.14800    0.4098 1760
+ extended petrol 2026-11-02     gap Other brands -1.58500    0.3843 3606
+ extended petrol 2026-11-02     gap  White pumps -1.58300    0.5635 2133
+ extended petrol 2026-11-09     gap         Esso -0.76720    0.3909 1755
+ extended petrol 2026-11-09     gap Other brands -0.83020    0.2724 3600
+ extended petrol 2026-11-09     gap  White pumps -0.80840    0.5863 2126
+ extended petrol 2026-11-16     gap         Esso -1.04500    0.4394 1751
+ extended petrol 2026-11-16     gap Other brands -1.24500    0.3486 3595
+ extended petrol 2026-11-16     gap  White pumps -1.16000    0.5946 2121
+ extended petrol 2026-11-23     gap         Esso -0.58390    0.4068 1746
+ extended petrol 2026-11-23     gap Other brands -0.89980    0.3256 3591
+ extended petrol 2026-11-23     gap  White pumps -0.84670    0.5577 2119
+ extended petrol 2026-11-30     gap         Esso -0.43610    0.4098 1741
+ extended petrol 2026-11-30     gap Other brands -0.76690    0.3094 3584
+ extended petrol 2026-11-30     gap  White pumps -0.73200    0.5670 2116
+
+== Alternatives on the Mondays of the headline window: change since the eve (roadside) ==
+         sample   fuel       date    model radius  cluster estimate std_error
+            all diesel 2026-10-05     base      1    brand  -0.6438   0.46900
+            all diesel 2026-10-05     base      1 operator  -0.6438   0.19510
+            all diesel 2026-10-05     base      3    brand  -0.8224   0.46450
+            all diesel 2026-10-05     base      3 operator  -0.8224   0.25300
+            all diesel 2026-10-05     base      5    brand  -1.7410   0.68150
+            all diesel 2026-10-05     base      5 operator  -1.7410   0.32510
+            all diesel 2026-10-05 brand_fe      3 operator  -0.6827   0.21610
+            all diesel 2026-10-12     base      1    brand  -0.3974   0.41000
+            all diesel 2026-10-12     base      1 operator  -0.3974   0.17540
+            all diesel 2026-10-12     base      3    brand  -0.6826   0.42900
+            all diesel 2026-10-12     base      3 operator  -0.6826   0.19910
+            all diesel 2026-10-12     base      5    brand  -1.5220   0.65010
+            all diesel 2026-10-12     base      5 operator  -1.5220   0.28670
+            all diesel 2026-10-12 brand_fe      3 operator  -0.6482   0.16070
+            all diesel 2026-10-19     base      1    brand  -0.4341   0.43390
+            all diesel 2026-10-19     base      1 operator  -0.4341   0.18930
+            all diesel 2026-10-19     base      3    brand  -0.7953   0.47280
+            all diesel 2026-10-19     base      3 operator  -0.7953   0.21960
+            all diesel 2026-10-19     base      5    brand  -1.7560   0.69940
+            all diesel 2026-10-19     base      5 operator  -1.7560   0.30350
+            all diesel 2026-10-19 brand_fe      3 operator  -0.7033   0.16530
+            all diesel 2026-10-26     base      1    brand  -0.5518   0.47600
+            all diesel 2026-10-26     base      1 operator  -0.5518   0.19660
+            all diesel 2026-10-26     base      3    brand  -0.9353   0.54940
+            all diesel 2026-10-26     base      3 operator  -0.9353   0.22220
+            all diesel 2026-10-26     base      5    brand  -2.0160   0.80920
+            all diesel 2026-10-26     base      5 operator  -2.0160   0.31040
+            all diesel 2026-10-26 brand_fe      3 operator  -0.8215   0.16710
+            all petrol 2026-10-05     base      1    brand  -0.7728   0.38280
+            all petrol 2026-10-05     base      1 operator  -0.7728   0.17810
+            all petrol 2026-10-05     base      3    brand  -1.1670   0.43950
+            all petrol 2026-10-05     base      3 operator  -1.1670   0.23800
+            all petrol 2026-10-05     base      5    brand  -2.0080   0.66500
+            all petrol 2026-10-05     base      5 operator  -2.0080   0.29430
+            all petrol 2026-10-05 brand_fe      3 operator  -0.9154   0.20000
+            all petrol 2026-10-12     base      1    brand  -0.6507   0.27480
+            all petrol 2026-10-12     base      1 operator  -0.6507   0.14420
+            all petrol 2026-10-12     base      3    brand  -1.2620   0.44670
+            all petrol 2026-10-12     base      3 operator  -1.2620   0.20590
+            all petrol 2026-10-12     base      5    brand  -2.0930   0.60600
+            all petrol 2026-10-12     base      5 operator  -2.0930   0.26190
+            all petrol 2026-10-12 brand_fe      3 operator  -1.0310   0.17470
+            all petrol 2026-10-19     base      1    brand  -0.6786   0.26810
+            all petrol 2026-10-19     base      1 operator  -0.6786   0.14280
+            all petrol 2026-10-19     base      3    brand  -1.3500   0.39100
+            all petrol 2026-10-19     base      3 operator  -1.3500   0.20530
+            all petrol 2026-10-19     base      5    brand  -2.3050   0.56630
+            all petrol 2026-10-19     base      5 operator  -2.3050   0.26620
+            all petrol 2026-10-19 brand_fe      3 operator  -1.1310   0.17410
+            all petrol 2026-10-26     base      1    brand  -0.5520   0.20820
+            all petrol 2026-10-26     base      1 operator  -0.5520   0.12990
+            all petrol 2026-10-26     base      3    brand  -1.0910   0.29320
+            all petrol 2026-10-26     base      3 operator  -1.0910   0.18110
+            all petrol 2026-10-26     base      5    brand  -1.9370   0.46530
+            all petrol 2026-10-26     base      5 operator  -1.9370   0.24730
+            all petrol 2026-10-26 brand_fe      3 operator  -0.9415   0.16180
+  excluding_eni diesel 2026-10-05     base      1    brand  -1.0020   0.40410
+  excluding_eni diesel 2026-10-05     base      1 operator  -1.0020   0.20390
+  excluding_eni diesel 2026-10-05     base      3    brand  -1.1020   0.38610
+  excluding_eni diesel 2026-10-05     base      3 operator  -1.1020   0.28510
+  excluding_eni diesel 2026-10-05     base      5    brand  -2.0470   0.54310
+  excluding_eni diesel 2026-10-05     base      5 operator  -2.0470   0.34420
+  excluding_eni diesel 2026-10-05 brand_fe      3 operator  -0.7558   0.25420
+  excluding_eni diesel 2026-10-12     base      1    brand  -0.7864   0.24960
+  excluding_eni diesel 2026-10-12     base      1 operator  -0.7864   0.15390
+  excluding_eni diesel 2026-10-12     base      3    brand  -1.0100   0.27510
+  excluding_eni diesel 2026-10-12     base      3 operator  -1.0100   0.20030
+  excluding_eni diesel 2026-10-12     base      5    brand  -1.8350   0.47270
+  excluding_eni diesel 2026-10-12     base      5 operator  -1.8350   0.27840
+  excluding_eni diesel 2026-10-12 brand_fe      3 operator  -0.7503   0.18380
+  excluding_eni diesel 2026-10-19     base      1    brand  -0.8370   0.29040
+  excluding_eni diesel 2026-10-19     base      1 operator  -0.8370   0.17100
+  excluding_eni diesel 2026-10-19     base      3    brand  -1.1900   0.26700
+  excluding_eni diesel 2026-10-19     base      3 operator  -1.1900   0.22710
+  excluding_eni diesel 2026-10-19     base      5    brand  -2.0900   0.47710
+  excluding_eni diesel 2026-10-19     base      5 operator  -2.0900   0.29710
+  excluding_eni diesel 2026-10-19 brand_fe      3 operator  -0.8441   0.19280
+  excluding_eni diesel 2026-10-26     base      1    brand  -0.9941   0.31700
+  excluding_eni diesel 2026-10-26     base      1 operator  -0.9941   0.17910
+  excluding_eni diesel 2026-10-26     base      3    brand  -1.4040   0.30840
+  excluding_eni diesel 2026-10-26     base      3 operator  -1.4040   0.23460
+  excluding_eni diesel 2026-10-26     base      5    brand  -2.4530   0.54600
+  excluding_eni diesel 2026-10-26     base      5 operator  -2.4530   0.29850
+  excluding_eni diesel 2026-10-26 brand_fe      3 operator  -1.0170   0.19900
+  excluding_eni petrol 2026-10-05     base      1    brand  -1.0860   0.31010
+  excluding_eni petrol 2026-10-05     base      1 operator  -1.0860   0.19640
+  excluding_eni petrol 2026-10-05     base      3    brand  -1.4750   0.33970
+  excluding_eni petrol 2026-10-05     base      3 operator  -1.4750   0.27410
+  excluding_eni petrol 2026-10-05     base      5    brand  -2.3650   0.50280
+  excluding_eni petrol 2026-10-05     base      5 operator  -2.3650   0.31980
+  excluding_eni petrol 2026-10-05 brand_fe      3 operator  -1.0340   0.23150
+  excluding_eni petrol 2026-10-12     base      1    brand  -0.9061   0.19370
+  excluding_eni petrol 2026-10-12     base      1 operator  -0.9061   0.15920
+  excluding_eni petrol 2026-10-12     base      3    brand  -1.5800   0.37900
+  excluding_eni petrol 2026-10-12     base      3 operator  -1.5800   0.24030
+  excluding_eni petrol 2026-10-12     base      5    brand  -2.4530   0.47000
+  excluding_eni petrol 2026-10-12     base      5 operator  -2.4530   0.28610
+  excluding_eni petrol 2026-10-12 brand_fe      3 operator  -1.2000   0.20110
+  excluding_eni petrol 2026-10-19     base      1    brand  -0.8852   0.22660
+  excluding_eni petrol 2026-10-19     base      1 operator  -0.8852   0.16610
+  excluding_eni petrol 2026-10-19     base      3    brand  -1.6620   0.28130
+  excluding_eni petrol 2026-10-19     base      3 operator  -1.6620   0.24370
+  excluding_eni petrol 2026-10-19     base      5    brand  -2.6760   0.40420
+  excluding_eni petrol 2026-10-19     base      5 operator  -2.6760   0.30210
+  excluding_eni petrol 2026-10-19 brand_fe      3 operator  -1.3250   0.20190
+  excluding_eni petrol 2026-10-26     base      1    brand  -0.6772   0.19970
+  excluding_eni petrol 2026-10-26     base      1 operator  -0.6772   0.15230
+  excluding_eni petrol 2026-10-26     base      3    brand  -1.3170   0.21460
+  excluding_eni petrol 2026-10-26     base      3 operator  -1.3170   0.21580
+  excluding_eni petrol 2026-10-26     base      5    brand  -2.2170   0.36950
+  excluding_eni petrol 2026-10-26     base      5 operator  -2.2170   0.28840
+  excluding_eni petrol 2026-10-26 brand_fe      3 operator  -1.0940   0.18890
+ non_announcing diesel 2026-10-05     base      1    brand  -1.3200   0.17740
+ non_announcing diesel 2026-10-05     base      1 operator  -1.3200   0.26000
+ non_announcing diesel 2026-10-05     base      3    brand  -1.4530   0.07710
+ non_announcing diesel 2026-10-05     base      3 operator  -1.4530   0.36260
+ non_announcing diesel 2026-10-05     base      5    brand  -2.1220   0.26120
+ non_announcing diesel 2026-10-05     base      5 operator  -2.1220   0.44130
+ non_announcing diesel 2026-10-05 brand_fe      3 operator  -1.1120   0.33260
+ non_announcing diesel 2026-10-12     base      1    brand  -1.0250   0.05256
+ non_announcing diesel 2026-10-12     base      1 operator  -1.0250   0.18880
+ non_announcing diesel 2026-10-12     base      3    brand  -1.3520   0.11980
+ non_announcing diesel 2026-10-12     base      3 operator  -1.3520   0.25300
+ non_announcing diesel 2026-10-12     base      5    brand  -2.1720   0.19010
+ non_announcing diesel 2026-10-12     base      5 operator  -2.1720   0.33470
+ non_announcing diesel 2026-10-12 brand_fe      3 operator  -1.1720   0.24990
+ non_announcing diesel 2026-10-19     base      1    brand  -1.1880   0.19650
+ non_announcing diesel 2026-10-19     base      1 operator  -1.1880   0.21910
+ non_announcing diesel 2026-10-19     base      3    brand  -1.4750   0.24250
+ non_announcing diesel 2026-10-19     base      3 operator  -1.4750   0.29510
+ non_announcing diesel 2026-10-19     base      5    brand  -2.2520   0.33570
+ non_announcing diesel 2026-10-19     base      5 operator  -2.2520   0.37160
+ non_announcing diesel 2026-10-19 brand_fe      3 operator  -1.1650   0.27210
+ non_announcing diesel 2026-10-26     base      1    brand  -1.3700   0.14520
+ non_announcing diesel 2026-10-26     base      1 operator  -1.3700   0.21730
+ non_announcing diesel 2026-10-26     base      3    brand  -1.7690   0.25840
+ non_announcing diesel 2026-10-26     base      3 operator  -1.7690   0.29560
+ non_announcing diesel 2026-10-26     base      5    brand  -2.8120   0.27030
+ non_announcing diesel 2026-10-26     base      5 operator  -2.8120   0.37000
+ non_announcing diesel 2026-10-26 brand_fe      3 operator  -1.3650   0.27480
+ non_announcing petrol 2026-10-05     base      1    brand  -1.3260   0.12070
+ non_announcing petrol 2026-10-05     base      1 operator  -1.3260   0.25550
+ non_announcing petrol 2026-10-05     base      3    brand  -1.7610   0.28090
+ non_announcing petrol 2026-10-05     base      3 operator  -1.7610   0.34060
+ non_announcing petrol 2026-10-05     base      5    brand  -2.3950   0.26430
+ non_announcing petrol 2026-10-05     base      5 operator  -2.3950   0.39850
+ non_announcing petrol 2026-10-05 brand_fe      3 operator  -1.3530   0.31040
+ non_announcing petrol 2026-10-12     base      1    brand  -1.0720   0.24870
+ non_announcing petrol 2026-10-12     base      1 operator  -1.0720   0.21580
+ non_announcing petrol 2026-10-12     base      3    brand  -2.0790   0.39310
+ non_announcing petrol 2026-10-12     base      3 operator  -2.0790   0.29910
+ non_announcing petrol 2026-10-12     base      5    brand  -2.7870   0.33330
+ non_announcing petrol 2026-10-12     base      5 operator  -2.7870   0.36010
+ non_announcing petrol 2026-10-12 brand_fe      3 operator  -1.7170   0.28140
+ non_announcing petrol 2026-10-19     base      1    brand  -1.1590   0.22080
+ non_announcing petrol 2026-10-19     base      1 operator  -1.1590   0.22300
+ non_announcing petrol 2026-10-19     base      3    brand  -1.9620   0.26900
+ non_announcing petrol 2026-10-19     base      3 operator  -1.9620   0.29660
+ non_announcing petrol 2026-10-19     base      5    brand  -2.9090   0.25630
+ non_announcing petrol 2026-10-19     base      5 operator  -2.9090   0.37580
+ non_announcing petrol 2026-10-19 brand_fe      3 operator  -1.6470   0.27570
+ non_announcing petrol 2026-10-26     base      1    brand  -0.8747   0.10040
+ non_announcing petrol 2026-10-26     base      1 operator  -0.8747   0.22100
+ non_announcing petrol 2026-10-26     base      3    brand  -1.5920   0.16700
+ non_announcing petrol 2026-10-26     base      3 operator  -1.5920   0.27320
+ non_announcing petrol 2026-10-26     base      5    brand  -2.5270   0.26270
+ non_announcing petrol 2026-10-26     base      5 operator  -2.5270   0.35850
+ non_announcing petrol 2026-10-26 brand_fe      3 operator  -1.3870   0.26460
+     n
+ 12480
+ 12480
+ 17700
+ 17700
+ 18980
+ 18980
+ 17700
+ 12470
+ 12470
+ 17690
+ 17690
+ 18970
+ 18970
+ 17690
+ 12430
+ 12430
+ 17640
+ 17640
+ 18920
+ 18920
+ 17640
+ 12420
+ 12420
+ 17620
+ 17620
+ 18900
+ 18900
+ 17620
+ 12540
+ 12540
+ 17770
+ 17770
+ 19050
+ 19050
+ 17770
+ 12530
+ 12530
+ 17760
+ 17760
+ 19040
+ 19040
+ 17760
+ 12490
+ 12490
+ 17710
+ 17710
+ 18990
+ 18990
+ 17710
+ 12470
+ 12470
+ 17690
+ 17690
+ 18970
+ 18970
+ 17690
+  9823
+  9823
+ 14160
+ 14160
+ 15290
+ 15290
+ 14160
+  9820
+  9820
+ 14160
+ 14160
+ 15280
+ 15280
+ 14160
+  9791
+  9791
+ 14120
+ 14120
+ 15240
+ 15240
+ 14120
+  9779
+  9779
+ 14110
+ 14110
+ 15230
+ 15230
+ 14110
+  9878
+  9878
+ 14240
+ 14240
+ 15360
+ 15360
+ 14240
+  9875
+  9875
+ 14230
+ 14230
+ 15360
+ 15360
+ 14230
+  9845
+  9845
+ 14190
+ 14190
+ 15310
+ 15310
+ 14190
+  9833
+  9833
+ 14180
+ 14180
+ 15300
+ 15300
+ 14180
+  5047
+  5047
+  7506
+  7506
+  8156
+  8156
+  7506
+  5047
+  5047
+  7506
+  7506
+  8156
+  8156
+  7506
+  5030
+  5030
+  7483
+  7483
+  8132
+  8132
+  7483
+  5021
+  5021
+  7474
+  7474
+  8122
+  8122
+  7474
+  5067
+  5067
+  7543
+  7543
+  8193
+  8193
+  7543
+  5067
+  5067
+  7543
+  7543
+  8193
+  8193
+  7543
+  5049
+  5049
+  7519
+  7519
+  8168
+  8168
+  7519
+  5040
+  5040
+  7510
+  7510
+  8158
+  8158
+  7510

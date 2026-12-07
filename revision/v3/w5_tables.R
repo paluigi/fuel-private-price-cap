@@ -1,3 +1,10 @@
+# Historical script: the tables of the W5 memo as the author saw them at
+# Gate D, on every station and with Eni, Q8 and Api-Ip as the announcing
+# brands (commit e323c3a). The outputs it reads have since been computed
+# again on the decisions of D15 (roadside stations only, Tamoil added);
+# it is kept for the record and is not re-run. The tables of the paper
+# are written by adoption/make_paper_tables.py.
+#
 # The tables of the W5 memo (the station level), printed as markdown from
 # the outputs: revision/v3/facts/w5_memo_tables.md.
 #

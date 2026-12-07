@@ -53,6 +53,9 @@ Method: web search to locate candidate pages, then direct fetch of each (page re
 
 ## 6. France as precedent, 2022-2023
 
+*The case of 2022 left the paper on 7 December (D17): see the note after
+section 10 and section 11. This section stays as the record of what was read.*
+
 - **Government "remise carburant"** | Quotes: in force "depuis le 1er avril" (2022); decree of 22 Aug 2022 "prolonge jusqu'au 30 décembre 2022 ce dispositif d'aide aux consommateurs"; "La remise est actuellement de 18 centimes d'euros TTC."; 1 Sep-31 Oct 2022 "majoré à 30 centimes d'euros le litre (25 centimes hors taxes /litre)"; 1 Nov-31 Dec 2022 "minoré à 10 centimes d'euros/litres (8,33 centimes d'euros hors taxe)" | EN: pump discount of 18 c/l, raised to 30 c/l, then 10 c/l to end-2022 | economie.gouv.fr, "Pouvoir d'achat : les mesures de soutien adoptées" | https://www.economie.gouv.fr/actualites/pouvoir-dachat-quelles-sont-les-mesures-de-soutien-adoptees | fetched OK.
 - **TotalEnergies, 22 Jul 2022** | Quotes: "Du 1er septembre au 1er novembre, TotalEnergies baissera le prix des carburants pétroliers vendus en stations de 20 cts €/litre par rapport aux prix formés sur les cotations des marchés internationaux, puis de 10 cts €/litre du 1er novembre au 31 décembre."; Pouyanné: "Cet engagement de TotalEnergies vient accompagner les mesures gouvernementales de soutien direct au pouvoir d'achat des Français." | EN: 20 c/l below market quotations from 1 September, then 10 c/l to 31 December; the commitment accompanies government measures | totalenergies.com newsroom, "TotalEnergies s'engage pour un programme massif de réduction des prix des carburants jusqu'à la fin de l'année..." | https://totalenergies.com/newsroom/totalenergies-sengage-programme-massif-reduction-prix/?lang=fra | fetched OK (full text via page reader; direct fetch returned HTTP 403).
 - **TotalEnergies, 31 Aug 2022 (programme start)** | Quotes: "TotalEnergies baissera le prix des carburants pétroliers vendus en stations de 20 cts €/litre du 1er septembre au 31 octobre, puis de 10 cts €/litre du 1er novembre au 31 décembre"; "Ce programme concerne près de 3 500 stations-service"; it "s'ajoutera à la remise de 30 cts €/litre du gouvernement" | EN: as above; ~3,500 stations; added to the government's 30-cent discount | totalenergies.com newsroom, "France : top départ du programme massif de réduction des prix des carburants..." | https://totalenergies.com/newsroom/france-top-depart-du-programme-massif-de-reduction-des-prix-des/?lang=fra | fetched OK (full text, same 403-then-reader note).
@@ -176,3 +179,112 @@ antitrust question raised by a state-controlled company's price cap.
   decision of 25 September 2025 against the same companies is the
   antitrust background; the independents announced a complaint.
 
+
+## 10. Audit of the citations (7 December 2026)
+
+Read again at the audit of the citations (D16; `revision/decision_log.md`,
+W7). Three additions to the record above.
+
+1. **Communiqué n. 165 of 18 March 2026** (governo.it, fetched 7 December,
+   full text): "Il provvedimento si articola in un decreto legge e un decreto
+   interministeriale, recanti disposizioni volte a ridurre, per un periodo di
+   venti giorni a decorrere dal 19 marzo, la tassazione su gasolio, benzina e
+   GPL. Come effetto del provvedimento si prevede una riduzione del prezzo di
+   25 centesimi al litro per gasolio e benzina e di 12 centesimi al chilo per
+   il GPL." EN: for twenty days from 19 March the taxation on diesel, petrol
+   and LPG is reduced; as the effect of the measure a reduction of the price
+   of 25 cents per litre for diesel and petrol is foreseen. The 25 cents are
+   the expected fall of the price, not the cut of the excise: the calendar of
+   the excise shows 20 cents of excise on 19 March 2026 (672.90 to 472.90
+   euro per thousand litres; 24.4 with value-added tax). The paper said "a cut
+   of 25 cents per litre took effect on 19 March"; it now says what the
+   communiqué says.
+
+2. **The calendar of the excise against the public amounts** (every step in
+   the window): 28 July, 672.90 to 532.90, 14 cents of excise, 17 with tax
+   (communiqué n. 185: "una riduzione dell'aliquota di accisa di 14 centesimi
+   e dell'IVA di ulteriori 3 centesimi"); 18 September, to 572.90, 10 cents,
+   12.2 with tax; 26 September, to 622.90, 5 cents, 6.1 with tax (communiqué
+   n. 189); 6 October, back to 672.90; 28 October, to 632.90, 4 cents
+   (Assotir: "l'incidenza delle accise a 632,90 euro per ogni 1000 litri");
+   8 November, 672.90; 10 November, 632.90; 24 November, 672.90. The dates
+   of 2 May, 23 May, 7 June and 4 July (the withdrawal in steps) have no
+   fetched public source: they are those of the calendar.
+
+3. **France: the dates in force.** The Cour des comptes (March 2024) gives
+   three periods for the discount of the State: 1 April to 31 August 2022
+   (initially to 31 July); 1 September to 15 November 2022 (initially to 31
+   October); 16 November to 31 December 2022 (p. 241 and p. 242). It gives
+   the amounts net of tax: 15, 25 and 8.33 cents per litre (p. 253); with
+   value-added tax 18, 30 and 10 (economie.gouv.fr), whose page still dates
+   the two changes to 31 October and 1 November. For the discount of
+   TotalEnergies: "une aide de 20 c€/l du 01/09/22 au 15/11/22 puis de 10
+   c€/l jusqu'au 31/12/22" (p. 47, footnote 32), "dans toutes les 3 500
+   stations de Total Energies en France" (p. 48, footnote 35). The
+   communiqué of 31 August 2022 had announced the end of the 20 cents on
+   31 October. The paper follows the Cour for the dates in force and states
+   the difference. Other passages read: p. 58 (cost of 7.6 Md€ for the
+   State); p. 47 (the pass-through respected on the whole thanks to the
+   pressure of competition); p. 147 (no legal obligation on the operators: a
+   moral commitment only); p. 36 and p. 11 (not targeted on income; target
+   such aids on the consumers most vulnerable); p. 33 and p. 60 (an
+   "indemnité carburant" of 100 euro for the 10 million workers on the lowest
+   incomes, in 2023). Passages and pages are in
+   `revision/v3/facts/w6_references.md`, section 6.2.
+
+The sources of the footnotes of section 2 of the paper are, in order: 2.1,
+items 1 and 2 above, the communiqués n. 165, 185 and 189, Assotir and Il Sole
+24 Ore (11 April 2026); 2.2, the list of the footnote (completed with the
+Corriere della Sera of 1 November 2026 and ExxonMobil); 2.4, Eni (page on
+Enilive), Sky TG24 (27 September 2026) and ANSA (1 October 2026); 2.5 and
+appendix E, item 3 and TF1 Info (12 March 2026).
+
+*Note of 7 December (D17):* the case of France in 2022 (section 6 above,
+section 10 item 3 and appendix E of the paper) left the paper; section 2.5
+now recounts the cap of TotalEnergies in 2026, with the sources of section
+11. Section 6 and section 10 item 3 stay as the record of what was read.
+
+## 11. The cap of TotalEnergies in France, 2023-2026, and the source of the excise calendar (7 December 2026)
+
+Asked by the author (D17, points 2 and 3). Access date of every fetch: 7
+December 2026. Each page was read in its original through the page reader;
+the quotation marks are copied from the text retrieved.
+
+- **RTL, 22 February 2023, 20:23 (Damien Renoulet)** | Title: "Carburants : TotalEnergies plafonne les prix du gazole et de l'essence à 1,99 euro en 2023" | Quotes: "Le PDG de TotalEnergies a annoncé ce mercredi 22 février une limitation du prix de l'essence et du gazole. En effet, dès le 1er mars prochain et jusqu'à la fin de l'année 2023, les prix de ces deux carburants seront limités à 1,99 euro dans les stations de la marque Total, a-t-il précisé sur TF1."; "Ce nouveau coup de pouce va concerner les 3.400 stations-service Total du pays."; "Cette promesse s'appliquera même dès ce week-end dans les stations d'autoroute du groupe."; "Ces derniers jours, Total avait été pressé par le gouvernement de réaliser un geste commercial pour les Français alors que l'entreprise a enregistré des bénéfices records d'une valeur de 19,5 milliards d'euros." | EN: announced on 22 February 2023; from 1 March to the end of 2023 petrol and diesel limited to 1.99 euro per litre at the stations of the brand; 3,400 stations; from that weekend at the motorway stations; the company had been pressed by the government for a commercial gesture after record profits of 19.5 billion | https://www.rtl.fr/actu/economie-consommation/carburants-totalenergies-plafonne-les-prix-du-gazole-et-de-l-essence-a-1-99-euro-en-2023-7900238147 | read in full.
+- **RTL, 12 September 2023 (Eléanor Douet and AFP)** | Title: "Carburants : TotalEnergies va prolonger le plafonnement à 1,99 euro le litre au-delà de fin 2023 'tant que les prix resteront élevés'" | Quotes: "TotalEnergies a annoncé ce mardi 12 septembre qu'elle allait prolonger le plafonnement à 1,99 euro des carburants au-delà de fin 2023 'tant que les prix resteront élevés'. Cela concerne les 3.400 stations gérées par le groupe pétrolier, soit un tiers des stations-service en France."; "Annoncé en février 2023, 'le plafonnement à 1,99 euro/litre sera étendu au-delà de la fin 2023, tant que les prix resteront élevés', a indiqué le groupe dans un communiqué, alors que le gouvernement qui réunit les distributeurs de carburants mardi matin a demandé un 'effort de solidarité'."; "Selon TotalEnergies, le plafonnement est activé aujourd'hui dans 2.600 de ses stations, sur le SP-95, le SP-98 et le diesel."; "La ministre Agnès Pannier-Runacher a dit en même temps sur RMC être en contact avec 'Système U, Carrefour et les autres acteurs de la grande distribution' et elle 'croi(t) savoir qu'effectivement il y aura d'autres annonces'. 'Je remercie et Total et Intermarché de prendre leurs responsabilités, et j'attends des autres fournisseurs et distributeurs de carburants' qu'ils en fassent autant, a-t-elle ajouté." | EN: extension beyond the end of 2023 as long as prices stay high, announced as the government convened the distributors and asked them for an effort of solidarity; 3,400 stations, a third of the stations in France; the cap was active in 2,600 stations; the minister expected other announcements | https://www.rtl.fr/actu/economie-consommation/carburants-totalenergies-va-prolonger-le-plafonnement-a-1-99-euro-le-litre-au-dela-de-fin-2023-tant-que-les-prix-resteront-eleves-7900296978 | read in full.
+- **actu.fr, 18 October 2023 (Chloé Berry)** | Title: "Carburants : TotalEnergies maintiendra le plafonnement à 1,99 euro par litre en 2024" | Quotes: "TotalEnergies maintiendra le plafonnement de tous ses carburants à 1,99 euro le litre dans toutes ses stations-services. Et ce, tout au long de l'année 2024."; "C'est le ministre de l'Economie, Bruno Le Maire, qui l'a annoncé ce mercredi 18 octobre 2023 sur RTL."; "Mais il s'agissait d'une volonté du gouvernement de prolonger cette mesure. Suite à une discussion avec Total, le politique aura finalement obtenu gain de cause."; Le Maire: "Total a pris un engagement que je salue et qui sera maintenu en 2024." | EN: the cap maintained at 1.99 euro in every station for the whole of 2024, announced by the minister of the economy; the government wanted the extension | https://actu.fr/economie/carburants-totalenergies-maintiendra-le-plafonnement-a-1-99-euro-par-litre-en-2024_60221429.html | read in full.
+- **TF1 Info, 12 March 2026, 9:54 (Y.R. with AFP)** | Title: "Carburants : TotalEnergies ajuste son plafonnement des prix de l'essence et du diesel 'jusqu'à fin mars'" | Quotes: "Le géant français du pétrole s'est engagé, jeudi 12 mars, à maintenir le plafonnement du prix de l'essence à 1,99 euro le litre, mais a relevé à 2,09 euros le litre pour le diesel, juste avant une réunion avec le ministre de l'Économie, Roland Lescure."; "Le mois dernier, la multinationale avait promis un 'plafond à 1,99 euro/L du prix du diesel et de l'essence pour toute l'année 2026', un système qu'elle avait mis en place depuis 2023, en pleine flambée des prix liée à la guerre en Ukraine. Depuis, le déclenchement du conflit au Moyen-Orient et la paralysie du trafic dans le détroit d'Ormuz ont de nouveau fait grimper les prix du pétrole et des carburants."; "Le ministre de l'Économie, Roland Lescure, réunit jeudi à 9h45 les distributeurs de carburants, demandant à ce qu'ils 'corrigent' les éventuelles 'anomalies' relevées lors de contrôles, en suggérant 'des campagnes à prix coûtant' ou des campagnes de 'plafonnement' 'comme par le passé.'"; "L'ensemble de ces mesures s'appliquera à compter du 13 mars dans toutes les stations TotalEnergies du territoire métropolitain, y compris sur les autoroutes et dans les zones rurales" | EN: on 12 March 2026 petrol kept at 1.99 euro and diesel raised to 2.09 until the end of March, announced just before a meeting with the minister of the economy; in February the company had promised a ceiling of 1.99 on both fuels for the whole of 2026, a system in place since 2023; the minister convened the distributors and suggested sales at cost or caps "as in the past" | https://www.tf1info.fr/economie/guerre-au-moyen-orient-carburants-totalenergies-plafonne-les-prix-de-l-essence-et-du-diesel-jusqu-a-fin-mars-2026-2429667.html | read in full on 7 December (an extract on 6 December).
+- **TotalEnergies, communiqué of 30 April 2026** | Title: "Prix des carburants : TotalEnergies maintiendra sa politique de plafonnement des carburants en France tant que la crise au Moyen-Orient durera" | Quotes: "Paris, le 30 avril 2026 – Seul acteur à avoir proactivement mis en place une politique de plafonnement des carburants afin de protéger ses clients en France, TotalEnergies annonce qu'il maintiendra son initiative de plafonnement du prix des carburants dans l'ensemble des 3300 stations-service TotalEnergies du réseau de l'hexagone tant que la crise au Moyen-Orient durera."; "le niveau des plafonnements en vigueur depuis le 8 avril (essence à 1,99 €/L ; diesel à 2,25 €/L) sont maintenus pour le mois de mai."; "En cas d'évolution favorable des cours internationaux, la Compagnie s'engage à répercuter sans délai toute fluctuation à la baisse des cours du diesel et de l'essence." | EN: levels in force since 8 April, petrol 1.99 and diesel 2.25 euro per litre, maintained for May as long as the Middle East crisis lasts, in the 3,300 stations; the company calls itself the only actor to have proactively set a price cap policy | https://totalenergies.com/newsroom/prix-des-carburants-totalenergies-maintiendra-sa-politique-de-plafonnement-des-carburants-en-france-tant-que-la-crise-au-moyen-orient-durera-et-declenche-une-operation-speciale-prix-unique-partout-en/?lang=fra | read in full through the page reader (direct fetch HTTP 403 on 6 December).
+- **TotalEnergies Services France, 22 July 2026** | Title: "Compte tenu de la reprise du conflit au Moyen-Orient, TotalEnergies remet en place le plafonnement sur l'essence à 1,99 €/l dans toutes ses stations-service en France" | Quotes: "Paris, le 22 juillet 2026 – Compte tenu de la reprise du conflit au Moyen-Orient et de la nouvelle hausse des prix internationaux des produits pétroliers, comme la Compagnie s'y était engagée, TotalEnergies remet en place la politique de plafonnement qui était en vigueur jusqu'en juin 2026, à savoir un plafonnement de l'essence à 1,99 €/L et du diesel à 2,25 €/L dans toutes ses stations-service en France hexagonale." | EN: the cap in force until June 2026 is restored on 22 July 2026, petrol 1.99 and diesel 2.25, in every station of metropolitan France | https://services.totalenergies.fr/actualites/totalenergies-remet-en-place-le-plafonnement | read in full through the page reader (direct fetch HTTP 403 on 6 December).
+- **Agenzia delle dogane e dei Monopoli, "Aliquote accisa nazionali"** | Source of the excise calendar (the author, D17, point 2) | The page is titled "Aliquote accisa nazionali - Agenzia delle dogane e dei Monopoli" and links "Aliquote nazionali - aggiornamento al 24 novembre 2026" (PDF) and "Aliquote nazionali periodi precedenti" (the rates of the earlier periods) | https://www.adm.gov.it/portale/aliquote-accisa-nazionali | HTTP 200 on 7 December (curl). The tables of the agency were not compared with the calendar, by the author's decision; the steps of the window were compared with the communiqués of the government (section 10, item 2).
+
+What the paper says and the source of each statement (section 2.5):
+
+| Statement of the paper | Source |
+|---|---|
+| A company that runs a third of the stations of the country | RTL, 12 September 2023 |
+| Announced on 22 February 2023, after the government had pressed it for a commercial gesture in the wake of record profits; from 1 March to the end of the year petrol and diesel would not exceed 1.99 euro per litre at its 3,400 stations | RTL, 22 February 2023 |
+| On 12 September 2023, as the government convened the distributors to ask them for an effort of solidarity, it extended the cap beyond the end of the year as long as prices stayed high | RTL, 12 September 2023 |
+| On 18 October the minister of the economy announced that it would hold for 2024 | actu.fr, 18 October 2023 |
+| In February 2026 the company promised the ceiling of 1.99 euro on both fuels for the whole year | TF1 Info, 12 March 2026 ("Le mois dernier") |
+| On 12 March, as the conflict in the Middle East pushed the price of oil up, it kept petrol at 1.99 euro and raised diesel to 2.09 until the end of March | TF1 Info, 12 March 2026 |
+| It announced this just before the meeting at which the minister of the economy convened the distributors and suggested that they sell at cost or cap their prices, as in the past | TF1 Info, 12 March 2026 |
+| From 8 April the ceiling on diesel was 2.25 euro; the company maintained both ceilings for May as long as the crisis in the Middle East lasted | TotalEnergies, 30 April 2026 |
+| It restored them on 22 July 2026, when the conflict resumed | TotalEnergies Services France, 22 July 2026 |
+| As in Italy, the State paid nothing for the cap | The cap is the policy of the company in each source |
+
+Not found or not used:
+
+- The referral of the cap to the French competition authority by the
+  federation of the independent stations (FF3C): a search of 7 December
+  reports it for 2023 (franceinfo, Le Figaro, Les Échos), but no dated page
+  was located and read. Not in the paper.
+- In the sources and not in the paper: the weekend operations at 1.99 euro
+  on both fuels (30 April and 22 July 2026); the cap at 1.99 euro reserved
+  to the customers of the company's electricity and gas contracts (30 April
+  and 22 July 2026); the cap active in 2,600 stations in September 2023
+  (RTL).
+- RTL, 22 July 2026, "1,99 euro le litre d'essence : TotalEnergies rétablit
+  le plafonnement des prix des carburants après le regain de tensions au
+  Moyen-Orient": located by the search, not read.
+- The communiqué of 22 February 2023 of TotalEnergies itself: not located.

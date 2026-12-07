@@ -58,7 +58,7 @@ output/figures/ # all charts (static PNG; no HTML)
 | `data/prices_clean.parquet` | raw minus 4-sd outliers |
 | `data/prices_enriched.parquet` | clean + station attributes (as-of), region, group, net price |
 | `data/stations.parquet` | all weekly station snapshots |
-| `data/tax.parquet` | excise change dates (EUR per 1000 l) |
+| `data/tax.parquet` | excise change dates (EUR per 1000 l), from the national rates published by the customs agency (Agenzia delle dogane e dei Monopoli) |
 | `data/province_region.csv` | 107 province sigle → province name → region |
 | `data/brand_groups.csv` | the six explicit brand → group mappings |
 

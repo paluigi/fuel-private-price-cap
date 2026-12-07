@@ -211,83 +211,90 @@ Inflation contribution of the cap, October 2026. Rates in per cent; contribution
                  DiD, all countries, band variant 2026-11-21 petrol 33848 1.996       1.949   4.7374
 
 == every cell of the grid ==
-    panel estimator pre dating donors   fuel  gap_ref   effect
-      all        E2  P2     A2    ALL diesel -0.17082 -0.19607
-      all        E2  P1     A2    ALL diesel -0.16829 -0.19316
-      all        E2  P3     A2    ALL diesel -0.16680 -0.19145
-      all        E1  P3     A2    ALL diesel -0.16406 -0.18831
-      all        E1  P1     A2    ALL diesel -0.16291 -0.18699
-      all        E1  P2     A2    ALL diesel -0.15019 -0.17239
-      all        E1  P1     A1    ALL diesel -0.14619 -0.16780
-      all        E2  P2     A1    ALL diesel -0.14312 -0.16428
-      all        E1  P3     A1    ALL diesel -0.14064 -0.16142
-      all        E2  P1     A1    ALL diesel -0.13627 -0.15641
-      all        E2  P3     A1    ALL diesel -0.13621 -0.15634
-      all        E1  P2     A1    ALL diesel -0.13216 -0.15170
- selected        E2  P2     A1   P+IE diesel -0.20775 -0.23845
- selected        E2  P2     A2   P+IE diesel -0.20743 -0.23809
- selected        E2  P3     A2   P+IE diesel -0.20665 -0.23719
- selected        E2  P1     A2   P+IE diesel -0.20654 -0.23707
- selected        E2  P3     A1   P+IE diesel -0.20420 -0.23439
- selected        E2  P1     A1   P+IE diesel -0.20401 -0.23417
- selected        E2  P2     A2      P diesel -0.18192 -0.20881
- selected        E2  P1     A2      P diesel -0.18108 -0.20785
- selected        E2  P3     A2      P diesel -0.18108 -0.20785
- selected        E1  P1     A2   P+IE diesel -0.17248 -0.19797
- selected        E1  P3     A2   P+IE diesel -0.17043 -0.19562
- selected        E1  P2     A2   P+IE diesel -0.16031 -0.18401
- selected        E1  P1     A1   P+IE diesel -0.15631 -0.17942
- selected        E1  P1     A2      P diesel -0.15616 -0.17924
- selected        E1  P3     A2      P diesel -0.15252 -0.17507
- selected        E1  P3     A1   P+IE diesel -0.14815 -0.17005
- selected        E1  P2     A1   P+IE diesel -0.14229 -0.16332
- selected        E1  P2     A2      P diesel -0.14197 -0.16295
- selected        E1  P1     A1      P diesel -0.14105 -0.16190
- selected        E1  P1     A1      W diesel -0.14085 -0.16167
- selected        E2  P2     A1      P diesel -0.13760 -0.15794
- selected        E2  P1     A1      P diesel -0.13568 -0.15574
- selected        E2  P1     A1      W diesel -0.13538 -0.15540
- selected        E2  P3     A1      P diesel -0.13506 -0.15502
- selected        E1  P3     A1      P diesel -0.13118 -0.15057
- selected        E1  P2     A1      P diesel -0.12323 -0.14145
-      all        E2  P2     A2    ALL petrol -0.12734 -0.16559
-      all        E2  P1     A2    ALL petrol -0.12253 -0.15934
-      all        E2  P3     A2    ALL petrol -0.12170 -0.15826
-      all        E2  P2     A1    ALL petrol -0.11395 -0.14818
-      all        E2  P1     A1    ALL petrol -0.11007 -0.14313
-      all        E2  P3     A1    ALL petrol -0.10584 -0.13764
-      all        E1  P3     A2    ALL petrol -0.10108 -0.13145
-      all        E1  P1     A2    ALL petrol -0.10031 -0.13044
-      all        E1  P2     A2    ALL petrol -0.09162 -0.11914
-      all        E1  P1     A1    ALL petrol -0.08561 -0.11133
-      all        E1  P3     A1    ALL petrol -0.07932 -0.10315
-      all        E1  P2     A1    ALL petrol -0.07620 -0.09909
- selected        E2  P2     A2   P+IE petrol -0.10764 -0.13998
- selected        E2  P1     A2   P+IE petrol -0.10693 -0.13906
- selected        E2  P3     A2   P+IE petrol -0.10678 -0.13886
- selected        E2  P1     A1      W petrol -0.10486 -0.13637
- selected        E2  P2     A1   P+IE petrol -0.09694 -0.12606
- selected        E2  P3     A2      P petrol -0.09668 -0.12573
- selected        E2  P1     A2      P petrol -0.09598 -0.12481
- selected        E2  P2     A2      P petrol -0.09596 -0.12479
- selected        E2  P1     A1   P+IE petrol -0.09586 -0.12466
- selected        E1  P1     A2   P+IE petrol -0.08718 -0.11337
- selected        E2  P3     A1   P+IE petrol -0.08586 -0.11166
- selected        E1  P3     A2   P+IE petrol -0.08514 -0.11072
- selected        E1  P1     A2      P petrol -0.08128 -0.10570
- selected        E1  P2     A2   P+IE petrol -0.07673 -0.09978
- selected        E1  P1     A1      W petrol -0.07627 -0.09919
- selected        E1  P3     A2      P petrol -0.07602 -0.09886
- selected        E2  P2     A1      P petrol -0.07161 -0.09312
- selected        E2  P1     A1      P petrol -0.07080 -0.09207
- selected        E2  P3     A1      P petrol -0.07065 -0.09188
- selected        E1  P1     A1   P+IE petrol -0.06835 -0.08888
- selected        E1  P2     A2      P petrol -0.06760 -0.08791
- selected        E1  P1     A1      P petrol -0.06042 -0.07857
- selected        E1  P3     A1   P+IE petrol -0.05912 -0.07689
- selected        E1  P2     A1   P+IE petrol -0.05809 -0.07554
- selected        E1  P2     A1      P petrol -0.04727 -0.06146
- selected        E1  P3     A1      P petrol -0.04708 -0.06123
+    panel estimator pre dating donors in_panel   fuel  gap_ref   effect
+      all        E2  P2     A2    ALL     TRUE diesel -0.17082 -0.19607
+      all        E2  P1     A2    ALL     TRUE diesel -0.16829 -0.19316
+      all        E2  P3     A2    ALL     TRUE diesel -0.16680 -0.19145
+      all        E1  P3     A2    ALL     TRUE diesel -0.16406 -0.18831
+      all        E1  P1     A2    ALL     TRUE diesel -0.16291 -0.18699
+      all        E1  P2     A2    ALL     TRUE diesel -0.15019 -0.17239
+      all        E1  P1     A1    ALL     TRUE diesel -0.14619 -0.16780
+      all        E2  P2     A1    ALL     TRUE diesel -0.14312 -0.16428
+      all        E1  P3     A1    ALL     TRUE diesel -0.14064 -0.16142
+      all        E2  P1     A1    ALL     TRUE diesel -0.13627 -0.15641
+      all        E2  P3     A1    ALL     TRUE diesel -0.13621 -0.15634
+      all        E1  P2     A1    ALL     TRUE diesel -0.13216 -0.15170
+ selected        E2  P2     A1   P+IE    FALSE diesel -0.20775 -0.23845
+ selected        E2  P2     A2   P+IE    FALSE diesel -0.20743 -0.23809
+ selected        E2  P3     A2   P+IE    FALSE diesel -0.20665 -0.23719
+ selected        E2  P1     A2   P+IE    FALSE diesel -0.20654 -0.23707
+ selected        E2  P3     A1   P+IE    FALSE diesel -0.20420 -0.23439
+ selected        E2  P1     A1   P+IE    FALSE diesel -0.20401 -0.23417
+ selected        E2  P2     A2      P    FALSE diesel -0.18192 -0.20881
+ selected        E2  P1     A2      P    FALSE diesel -0.18108 -0.20785
+ selected        E2  P3     A2      P    FALSE diesel -0.18108 -0.20785
+ selected        E1  P1     A2   P+IE    FALSE diesel -0.17248 -0.19797
+ selected        E1  P3     A2   P+IE    FALSE diesel -0.17043 -0.19562
+ selected        E1  P2     A2   P+IE    FALSE diesel -0.16031 -0.18401
+ selected        E1  P1     A1   P+IE    FALSE diesel -0.15631 -0.17942
+ selected        E1  P1     A2      P    FALSE diesel -0.15616 -0.17924
+ selected        E1  P3     A2      P    FALSE diesel -0.15252 -0.17507
+ selected        E1  P3     A1   P+IE    FALSE diesel -0.14815 -0.17005
+ selected        E1  P2     A1   P+IE    FALSE diesel -0.14229 -0.16332
+ selected        E1  P2     A2      P    FALSE diesel -0.14197 -0.16295
+ selected        E1  P1     A1      P    FALSE diesel -0.14105 -0.16190
+ selected        E1  P1     A1      W    FALSE diesel -0.14085 -0.16167
+ selected        E2  P2     A1      P    FALSE diesel -0.13760 -0.15794
+ selected        E2  P1     A1      P    FALSE diesel -0.13568 -0.15574
+ selected        E2  P1     A1      W    FALSE diesel -0.13538 -0.15540
+ selected        E2  P3     A1      P    FALSE diesel -0.13506 -0.15502
+ selected        E1  P3     A1      P    FALSE diesel -0.13118 -0.15057
+ selected        E1  P2     A1      P    FALSE diesel -0.12323 -0.14145
+      all        E2  P2     A2    ALL     TRUE petrol -0.12734 -0.16559
+      all        E2  P1     A2    ALL     TRUE petrol -0.12253 -0.15934
+      all        E2  P3     A2    ALL     TRUE petrol -0.12170 -0.15826
+      all        E2  P2     A1    ALL     TRUE petrol -0.11395 -0.14818
+      all        E2  P1     A1    ALL     TRUE petrol -0.11007 -0.14313
+      all        E2  P3     A1    ALL     TRUE petrol -0.10584 -0.13764
+      all        E1  P3     A2    ALL     TRUE petrol -0.10108 -0.13145
+      all        E1  P1     A2    ALL     TRUE petrol -0.10031 -0.13044
+      all        E1  P2     A2    ALL     TRUE petrol -0.09162 -0.11914
+      all        E1  P1     A1    ALL     TRUE petrol -0.08561 -0.11133
+      all        E1  P3     A1    ALL     TRUE petrol -0.07932 -0.10315
+      all        E1  P2     A1    ALL     TRUE petrol -0.07620 -0.09909
+ selected        E2  P2     A2   P+IE    FALSE petrol -0.10764 -0.13998
+ selected        E2  P1     A2   P+IE    FALSE petrol -0.10693 -0.13906
+ selected        E2  P3     A2   P+IE    FALSE petrol -0.10678 -0.13886
+ selected        E2  P1     A1      W    FALSE petrol -0.10486 -0.13637
+ selected        E2  P2     A1   P+IE    FALSE petrol -0.09694 -0.12606
+ selected        E2  P3     A2      P    FALSE petrol -0.09668 -0.12573
+ selected        E2  P1     A2      P    FALSE petrol -0.09598 -0.12481
+ selected        E2  P2     A2      P    FALSE petrol -0.09596 -0.12479
+ selected        E2  P1     A1   P+IE    FALSE petrol -0.09586 -0.12466
+ selected        E1  P1     A2   P+IE    FALSE petrol -0.08718 -0.11337
+ selected        E2  P3     A1   P+IE    FALSE petrol -0.08586 -0.11166
+ selected        E1  P3     A2   P+IE    FALSE petrol -0.08514 -0.11072
+ selected        E1  P1     A2      P    FALSE petrol -0.08128 -0.10570
+ selected        E1  P2     A2   P+IE    FALSE petrol -0.07673 -0.09978
+ selected        E1  P1     A1      W    FALSE petrol -0.07627 -0.09919
+ selected        E1  P3     A2      P    FALSE petrol -0.07602 -0.09886
+ selected        E2  P2     A1      P    FALSE petrol -0.07161 -0.09312
+ selected        E2  P1     A1      P    FALSE petrol -0.07080 -0.09207
+ selected        E2  P3     A1      P    FALSE petrol -0.07065 -0.09188
+ selected        E1  P1     A1   P+IE    FALSE petrol -0.06835 -0.08888
+ selected        E1  P2     A2      P    FALSE petrol -0.06760 -0.08791
+ selected        E1  P1     A1      P    FALSE petrol -0.06042 -0.07857
+ selected        E1  P3     A1   P+IE    FALSE petrol -0.05912 -0.07689
+ selected        E1  P2     A1   P+IE    FALSE petrol -0.05809 -0.07554
+ selected        E1  P2     A1      P    FALSE petrol -0.04727 -0.06146
+ selected        E1  P3     A1      P    FALSE petrol -0.04708 -0.06123
+
+== range over the cells that form each panel (the W set left out) ==
+# A tibble: 2 × 5
+  panel fuel      min     max n_cells
+  <chr> <chr>   <dbl>   <dbl>   <int>
+1 all   diesel -0.196 -0.152       12
+2 all   petrol -0.166 -0.0991      12
 
 == registry against the official monthly rates ==
 # A tibble: 18 × 7
@@ -360,52 +367,52 @@ Inflation contribution of the cap, October 2026. Rates in per cent; contribution
 # ℹ 20 more rows
 
 == every cell of the grid, extended window ==
-    panel estimator pre dating donors   fuel  gap_ref effect_november effect_cumulative
-      all        E2  P2     A2    ALL diesel -0.13441        -0.15491          -0.15728
-      all        E2  P1     A2    ALL diesel -0.13065        -0.15057          -0.15288
-      all        E2  P3     A2    ALL diesel -0.12935        -0.14907          -0.15135
-      all        E1  P3     A2    ALL diesel -0.12464        -0.14364          -0.14584
-      all        E1  P1     A2    ALL diesel -0.12349        -0.14232          -0.14449
-      all        E1  P2     A2    ALL diesel -0.11077        -0.12766          -0.12961
-      all        E2  P2     A1    ALL diesel -0.09795        -0.11288          -0.11461
-      all        E2  P3     A1    ALL diesel -0.08973        -0.10342          -0.10500
-      all        E2  P1     A1    ALL diesel -0.08965        -0.10332          -0.10490
-      all        E1  P1     A1    ALL diesel -0.08728        -0.10059          -0.10213
-      all        E1  P3     A1    ALL diesel -0.08172        -0.09418          -0.09562
-      all        E1  P2     A1    ALL diesel -0.07325        -0.08442          -0.08571
- selected        E2  P2     A2      P diesel -0.13739        -0.15834          -0.16076
- selected        E2  P3     A2      P diesel -0.13536        -0.15599          -0.15838
- selected        E2  P1     A2      P diesel -0.13495        -0.15553          -0.15791
- selected        E1  P1     A2      P diesel -0.09875        -0.11381          -0.11555
- selected        E1  P3     A2      P diesel -0.09512        -0.10962          -0.11130
- selected        E2  P2     A1      P diesel -0.09137        -0.10531          -0.10692
- selected        E2  P3     A1      P diesel -0.08648        -0.09966          -0.10119
- selected        E1  P2     A2      P diesel -0.08457        -0.09746          -0.09895
- selected        E2  P1     A1      P diesel -0.08450        -0.09739          -0.09888
- selected        E1  P1     A1      P diesel -0.06435        -0.07417          -0.07530
- selected        E1  P3     A1      P diesel -0.05449        -0.06280          -0.06376
- selected        E1  P2     A1      P diesel -0.04654        -0.05364          -0.05446
-      all        E2  P2     A2    ALL petrol -0.05533        -0.06930          -0.06774
-      all        E2  P1     A2    ALL petrol -0.04993        -0.06254          -0.06113
-      all        E2  P3     A2    ALL petrol -0.04540        -0.05687          -0.05559
-      all        E2  P2     A1    ALL petrol -0.02959        -0.03706          -0.03623
-      all        E2  P1     A1    ALL petrol -0.02636        -0.03301          -0.03227
-      all        E1  P3     A2    ALL petrol -0.02403        -0.03010          -0.02942
-      all        E1  P1     A2    ALL petrol -0.02326        -0.02913          -0.02848
-      all        E1  P2     A2    ALL petrol -0.01457        -0.01825          -0.01784
-      all        E2  P3     A1    ALL petrol -0.01053        -0.01319          -0.01289
-      all        E1  P1     A1    ALL petrol  0.01098         0.01376           0.01345
-      all        E1  P3     A1    ALL petrol  0.01727         0.02163           0.02115
-      all        E1  P2     A1    ALL petrol  0.02040         0.02555           0.02497
- selected        E2  P3     A2      P petrol  0.01309         0.01640           0.01603
- selected        E2  P2     A2      P petrol  0.01315         0.01647           0.01610
- selected        E2  P1     A2      P petrol  0.01544         0.01934           0.01891
- selected        E1  P1     A2      P petrol  0.03312         0.04148           0.04055
- selected        E1  P3     A2      P petrol  0.03838         0.04807           0.04699
- selected        E1  P2     A2      P petrol  0.04680         0.05862           0.05730
- selected        E2  P3     A1      P petrol  0.05596         0.07009           0.06852
- selected        E2  P2     A1      P petrol  0.05662         0.07091           0.06932
- selected        E2  P1     A1      P petrol  0.05668         0.07099           0.06940
- selected        E1  P1     A1      P petrol  0.06836         0.08562           0.08369
- selected        E1  P2     A1      P petrol  0.08152         0.10209           0.09980
- selected        E1  P3     A1      P petrol  0.08170         0.10232           0.10003
+    panel estimator pre dating donors in_panel   fuel  gap_ref effect_november effect_cumulative
+      all        E2  P2     A2    ALL     TRUE diesel -0.13441        -0.15491          -0.15728
+      all        E2  P1     A2    ALL     TRUE diesel -0.13065        -0.15057          -0.15288
+      all        E2  P3     A2    ALL     TRUE diesel -0.12935        -0.14907          -0.15135
+      all        E1  P3     A2    ALL     TRUE diesel -0.12464        -0.14364          -0.14584
+      all        E1  P1     A2    ALL     TRUE diesel -0.12349        -0.14232          -0.14449
+      all        E1  P2     A2    ALL     TRUE diesel -0.11077        -0.12766          -0.12961
+      all        E2  P2     A1    ALL     TRUE diesel -0.09795        -0.11288          -0.11461
+      all        E2  P3     A1    ALL     TRUE diesel -0.08973        -0.10342          -0.10500
+      all        E2  P1     A1    ALL     TRUE diesel -0.08965        -0.10332          -0.10490
+      all        E1  P1     A1    ALL     TRUE diesel -0.08728        -0.10059          -0.10213
+      all        E1  P3     A1    ALL     TRUE diesel -0.08172        -0.09418          -0.09562
+      all        E1  P2     A1    ALL     TRUE diesel -0.07325        -0.08442          -0.08571
+ selected        E2  P2     A2      P    FALSE diesel -0.13739        -0.15834          -0.16076
+ selected        E2  P3     A2      P    FALSE diesel -0.13536        -0.15599          -0.15838
+ selected        E2  P1     A2      P    FALSE diesel -0.13495        -0.15553          -0.15791
+ selected        E1  P1     A2      P    FALSE diesel -0.09875        -0.11381          -0.11555
+ selected        E1  P3     A2      P    FALSE diesel -0.09512        -0.10962          -0.11130
+ selected        E2  P2     A1      P    FALSE diesel -0.09137        -0.10531          -0.10692
+ selected        E2  P3     A1      P    FALSE diesel -0.08648        -0.09966          -0.10119
+ selected        E1  P2     A2      P    FALSE diesel -0.08457        -0.09746          -0.09895
+ selected        E2  P1     A1      P    FALSE diesel -0.08450        -0.09739          -0.09888
+ selected        E1  P1     A1      P    FALSE diesel -0.06435        -0.07417          -0.07530
+ selected        E1  P3     A1      P    FALSE diesel -0.05449        -0.06280          -0.06376
+ selected        E1  P2     A1      P    FALSE diesel -0.04654        -0.05364          -0.05446
+      all        E2  P2     A2    ALL     TRUE petrol -0.05533        -0.06930          -0.06774
+      all        E2  P1     A2    ALL     TRUE petrol -0.04993        -0.06254          -0.06113
+      all        E2  P3     A2    ALL     TRUE petrol -0.04540        -0.05687          -0.05559
+      all        E2  P2     A1    ALL     TRUE petrol -0.02959        -0.03706          -0.03623
+      all        E2  P1     A1    ALL     TRUE petrol -0.02636        -0.03301          -0.03227
+      all        E1  P3     A2    ALL     TRUE petrol -0.02403        -0.03010          -0.02942
+      all        E1  P1     A2    ALL     TRUE petrol -0.02326        -0.02913          -0.02848
+      all        E1  P2     A2    ALL     TRUE petrol -0.01457        -0.01825          -0.01784
+      all        E2  P3     A1    ALL     TRUE petrol -0.01053        -0.01319          -0.01289
+      all        E1  P1     A1    ALL     TRUE petrol  0.01098         0.01376           0.01345
+      all        E1  P3     A1    ALL     TRUE petrol  0.01727         0.02163           0.02115
+      all        E1  P2     A1    ALL     TRUE petrol  0.02040         0.02555           0.02497
+ selected        E2  P3     A2      P    FALSE petrol  0.01309         0.01640           0.01603
+ selected        E2  P2     A2      P    FALSE petrol  0.01315         0.01647           0.01610
+ selected        E2  P1     A2      P    FALSE petrol  0.01544         0.01934           0.01891
+ selected        E1  P1     A2      P    FALSE petrol  0.03312         0.04148           0.04055
+ selected        E1  P3     A2      P    FALSE petrol  0.03838         0.04807           0.04699
+ selected        E1  P2     A2      P    FALSE petrol  0.04680         0.05862           0.05730
+ selected        E2  P3     A1      P    FALSE petrol  0.05596         0.07009           0.06852
+ selected        E2  P2     A1      P    FALSE petrol  0.05662         0.07091           0.06932
+ selected        E2  P1     A1      P    FALSE petrol  0.05668         0.07099           0.06940
+ selected        E1  P1     A1      P    FALSE petrol  0.06836         0.08562           0.08369
+ selected        E1  P2     A1      P    FALSE petrol  0.08152         0.10209           0.09980
+ selected        E1  P3     A1      P    FALSE petrol  0.08170         0.10232           0.10003

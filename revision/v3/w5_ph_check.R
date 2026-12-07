@@ -1,3 +1,10 @@
+# Historical script: the three checks made at Gate D, on every station,
+# before the decisions of D15 (commit e323c3a). It sourced the readers
+# of adoption/R/station_models.R, which have moved to R/station_data.R
+# and now keep the roadside stations only; it is kept for the record and
+# is not re-run. The checks on the sample of the paper are in
+# revision/v3/w6_station_checks.R and adoption/R/hazard_periods.R.
+#
 # Three checks of the station-level models, on both windows (W5; they
 # answer a question of the author at Gate D and correct two statements of
 # the W5 memo).

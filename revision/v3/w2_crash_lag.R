@@ -17,9 +17,16 @@
 # difference (Italy minus donors, cents per litre).
 #
 # Input (results folder):  tables/wob_weekly.csv (adoption/build_wob_series.py)
+# The paths of the falls (for the figure of the paper, D15 point 8): for
+# every episode before the cap and for the fall under the cap (the first
+# Monday from the cap that the same rule selects, for each fuel), the
+# change of the net price since four weeks before the episode's Monday,
+# week by week from five weeks before it to three weeks after.
+#
 # Outputs: revision/v3/facts/w2_crash_lag.csv (the episodes before the cap)
 #          revision/v3/facts/w2_crash_lag_under_cap.csv (the Mondays from the cap)
 #          revision/v3/facts/w2_crash_lag_summary.csv
+#          revision/v3/facts/w2_fall_paths.csv
 #
 # Usage (cwd: adoption/):   Rscript ../revision/v3/w2_crash_lag.R
 # FUEL_OUTPUT redirects the results folder.
@@ -105,6 +112,34 @@ table_of <- function(relative_changes, mondays) {
            diff_8 = .data$Italy_8 - .data$donors_8)
 }
 
+#' The path of the net price around the Monday of each episode: the change
+#' since four weeks before it, week by week, for Italy and for the donors'
+#' mean
+paths_of <- function(weekly, episodes) {
+  map_dfr(seq_len(nrow(episodes)), function(i) {
+    monday <- episodes$week[i]
+    base <- weekly |>
+      filter(.data$fuel == episodes$fuel[i], .data$week == monday - 28) |>
+      select(fuel, country, base = net)
+    around <- weekly |>
+      filter(.data$fuel == episodes$fuel[i], .data$week >= monday - 35,
+             .data$week <= monday + 21) |>
+      inner_join(base, by = c("fuel", "country")) |>
+      mutate(change = 100 * (.data$net - .data$base))
+    donors <- around |>
+      filter(.data$country %in% DONORS) |>
+      group_by(week) |>
+      summarise(countries = n(), donors = mean(.data$change), .groups = "drop")
+    italy <- around |>
+      filter(.data$country == "IT") |>
+      transmute(week, Italy = .data$change)
+    full_join(donors, italy, by = "week") |>
+      arrange(.data$week) |>
+      mutate(under_cap = episodes$week[i] >= CAP, episode = monday, fuel = episodes$fuel[i],
+             .before = 1)
+  })
+}
+
 main <- function() {
   weekly <- read.csv(file.path(out_dir, "tables", "wob_weekly.csv"),
                      colClasses = c(date = "Date"), na.strings = c("", "NA")) |>
@@ -131,6 +166,17 @@ main <- function() {
                      .names = "{.col}_{.fn}"),
               across(all_of(diffs), ~ round(mean(.x > 0), 3), .names = "{.col}_share_above_zero"))
   write.csv(summary, file.path(facts, "w2_crash_lag_summary.csv"), row.names = FALSE)
+  current_mondays <- map_dfr(c("petrol", "diesel"), ~ fall_mondays(rel, .x, CAP))
+  paths <- paths_of(weekly, bind_rows(past_mondays, current_mondays)) |>
+    mutate(offset = as.integer(.data$week - .data$episode) / 7,
+           path = if_else(.data$under_cap, "fall under the cap", "falls before the cap")) |>
+    select(fuel, path, episode, week, offset, countries, Italy, donors)
+  write.csv(paths, file.path(facts, "w2_fall_paths.csv"), row.names = FALSE)
+  cat("\n== paths of the falls: change of the net price since four weeks before",
+      "the episode's Monday ==\n")
+  show(paths |> select(-countries) |> pivot_longer(c(Italy, donors), names_to = "series") |>
+         pivot_wider(names_from = offset, values_from = value) |>
+         arrange(fuel, path, episode, series))
 
   show <- function(x) print(as.data.frame(mutate(x, across(where(is.numeric), ~ round(.x, 1)))), row.names = FALSE)
   cat("== episodes before the cap: the donors' net price fell by at least", MIN_FALL,

@@ -817,3 +817,586 @@ estimates; each is put to the author at Gate E).**
 - Point 4. The validation under A2 reports the same quantities as the
   main text (the gaps, the range, the October and November contributions)
   in one table of the appendix and in a line of the main text.
+
+## W6 — implementation notes, the appendix of the station level (6 Dec 2026, written before the estimates)
+
+Three items of appendix F of the outline, on roadside stations and
+self-service prices (D15, point 2). The definitions are fixed here; the
+script is `adoption/appendix_station_facts.py`.
+
+1. **Prices by brand group** (figure): on 29 September, 6 October and
+   27 October, the number of stations at each exact price, in bins of
+   half a cent per litre, from 12 cents below to 8 cents above the
+   cutoff of the day, by brand group; the cutoff is marked.
+2. **Event study to the end of the window**: the units (a station and a
+   fuel) with a price on the eve of the cap (27 September) and on every
+   day of the window; the outcome is a price strictly below the cutoff
+   of the day (the eve carries the announced cutoff, as a descriptive
+   column only); unit fixed effects and one coefficient per day of the
+   cap, the eve being the reference; standard errors clustered by
+   operator. A coefficient is the change, since the eve, of the share of
+   the units below the cutoff. By fuel, for every roadside unit and by
+   brand group; on both windows.
+3. **Pass-through of 28 October with an interval**: the step of
+   28 October (diesel, an excise cut of 4 c/l net, 4.88 c/l gross). For
+   the stations with a price on the eve and on day h, h = 0, 1, 3, 7,
+   the change of the price since the eve; its mean with a 95 per cent
+   interval (standard errors clustered by operator), by brand group and
+   for every station. The pass-through is the mean change divided by the
+   gross change of the excise; its interval is the interval of the mean
+   divided by the same number. Petrol, which had no excise change that
+   day, is shown as the comparison.
+
+## W6 — The rewrite (6 Dec 2026, v3 review round; a record, not a decision)
+
+Phase 6 of the plan: the paper rewritten around the outline signed at
+Gate D (D15 point 1), the records, and the response memo. Nothing here is
+a decision of the author; the readings of the agent are marked and are put
+to the author at Gate E.
+
+**What the paper is now.** Title: "Persuasion at the pump: Italy's
+voluntary fuel price cap of 2026". Abstract; sections 1 to 9 (question,
+institutional setting, data, prices, counterfactual, inflation, stations,
+November, conclusion); appendices A to G. 38 pages. About 7,600 words in
+sections 1 to 9, 200 in the abstract and 1,250 in the appendices. 27
+tables and 7 figures, of which 6 and 4 in the main text. Four files of
+generated tables (`paper_tables_main.tex`, `paper_tables_app_a.tex`,
+`paper_tables_app_f.tex`, `paper_tables_app_g.tex`), written by
+`adoption/make_paper_tables.py`.
+
+**Decisions applied.** D13 and its implementation notes; D14 (the panel of
+all countries in the main text, the selected panel in appendix A); D15
+points 1 to 8. The three limits D13 §10 asks to state with the result
+are stated: the few donors and the dating (sections 3.2 and 5.5; appendix
+A), the slow pass-through of the two excise increases (section 5.6), and
+the fact that a first estimate on the same Bulletin had been seen before
+the specification was written (section 5.1). The definitional limits of
+D13 §1 (the effect on top of the restraint in place; everything specific
+to Italy since 28 September is attributed to the cap) are in section 5.6.
+
+**Numbers.** 265 numbers are quoted, each a macro of
+`adoption/paper_numbers.tex` written by `adoption/paper_numbers.py` and
+`adoption/make_numbers_tex.py`; no number is typed by hand. Conventions:
+
+- A gap is the actual price minus the no-cap price; the text quotes its
+  size as a positive number of cents below the path ("8.1 c/l lower") and
+  signs it where it writes the gap itself. The same for the effects on
+  the rates: the size where the verb carries the sign, a signed value
+  where the text states it. The registry carries unsigned and signed
+  forms as separate macros so that no double sign can arise.
+- Statistics of the counterfactual (D13 §6): H1 is the mean of the gap
+  over October, in either window; H2 the mean of the first four complete
+  weeks; H3 the mean over the whole extended window. **Corrected during
+  the rewrite:** a draft table had presented H3 as "November" and H1 of
+  the extended fit as the whole window. The numeric gate found it (its
+  recomputation of the extended-window statistics did not match). The
+  tables, the registry and the text now carry the definitions above; the
+  gaps of November are presented on the reference days and by their mean.
+  No November-only daily mean is quoted.
+- The effects of the cells quoted beside the primary effect (the Monday's
+  timing, synthetic DiD) are printed with three decimals, as the primary
+  effect and the tables; the ranges of the effects are printed in
+  brackets, `[low, high]`, the only form that stays readable when a bound
+  is negative (Table 4; a dash between two signed numbers was ambiguous).
+- A range is printed with its two bounds in square brackets, `[low, high]`,
+  in every table; a standard error in parentheses.
+
+**Additions made while the response memo was checked against the reviews
+and the built paper (agent's readings; put to the author at Gate E).**
+
+1. *Eni's diesel price around 6 October* (section 4.2). The W0 facts
+   (`revision/v3/memos/w0_facts.md`, section 1) had found that Eni moved
+   to 2.250 on 6 October, to 2.210 on the two days after and back to 2.190
+   from 9 October; the draft did not say it. The numbers are generated
+   (`adoption/appendix_station_facts.py`, fourth item:
+   `tables/diesel_mode_by_brand.csv`, the most frequent diesel price of
+   each brand group on every day of October; macros `eniDiesel*`) and the
+   gate recomputes them and the pattern of the days. The registry stops if
+   the days do not show the pattern the text describes.
+2. *The screens in appendix A.* The draft said that five donors are
+   screened and named none. Appendix A now names the five, states why each
+   other country is out (D13 §3) and that the panel of eight does not
+   enter the range.
+3. *France in 2026* (section 2.5): one sentence with its source (TF1 Info,
+   12 March 2026): TotalEnergies capped petrol at 1.99 euro per litre in
+   March 2026, a system in place since 2023.
+4. *Italy's net price* (section 3.2): computed with the excise in force on
+   each day (D13 §2).
+5. *The accounting nature of the contribution* (section 6.1): it does not
+   include the effect of the fuel prices on other prices or on
+   expectations (a point of the Bulletin note).
+6. *The panel of the point estimate* (section 5.1): the specification
+   named the selected panel; the panel of all countries took its place in
+   the main text after the estimates of both had been seen (D14), and both
+   are reported in full. The pre-period fit of each panel is quoted
+   (section 5.2; macros `preFitSelected*`), the property by which D14
+   describes the panels.
+7. *A single coefficient over the extended window is an average of the
+   two months* (section 7.3): the consequence (b) of the W5 addendum.
+8. *Table 9, note*: the backtest is one origin (a fit to 23 August, 34
+   days projected), the bias is the actual price minus the projected one,
+   and the projection is corrected for the reversion of the logarithm
+   (answers to the first report, point 3, and to the deep review).
+9. *Small corrections*: the introduction said the cuts of the excise since
+   March were on diesel; the cut of 19 March was on both fuels. Appendix E
+   said "the discount was paid by the companies" where it meant the
+   reduction of the price in Italy.
+
+**Erratum to the implementation note of D15, point 7.** The note says
+"the authority's decision of 25 September 2025". The decision in case
+I864 was adopted at the meeting of 23 September 2025 and published by
+press release on 26 September 2025
+(`revision/v3/facts/w6_references.md`, entry 17). The paper says "In
+September 2025".
+
+**Exhibits.**
+
+- Tables: booktabs, no vertical lines, S columns aligned on the decimal
+  (`siunitx`), a note generated with each table, no stars, a standard
+  error under every coefficient. `\small` sets `\tabcolsep` to 4 pt,
+  `\footnotesize` to 3 pt. Titles of S columns are stacked; every table
+  and figure has a caption and a label and is quoted as `Table~\ref{}`
+  or `Figure~\ref{}`.
+- The unit is printed by the macro `\cl` (`\,\text{c}/\text{l}` followed
+  by `xspace`, so that the space before the next word is kept).
+- Figures 1 to 4 in the main text; Figures 5 to 7 on float pages at the
+  end of appendix F; appendix G holds four tables; the references come
+  last.
+- Main text: Table 1 (the data on the eve), Table 2 (timing), Table 3
+  (the gaps), Table 4 (inflation), Table 5 (the model of the main text),
+  Table 6 (exposure); Figure 1 (prices), Figure 2 (persistence), Figure 3
+  (the paths without a cap), Figure 4 (the fall).
+- Appendices: Table 7 (every cell of the two panels), Table 8 (strata and
+  band), Table 9 (the Brent model), Table 10 (the two timings), Table 11
+  (registry against official rates), Table 12 (units), Table 13
+  (proportional hazards), Table 14 (Cox model and price level), Table 15
+  (brand groups), Table 16 (one coefficient per period), Tables 17 and 18
+  (outside the announcing brands; white pumps), Table 19 (exposure by
+  day, roadside and every station), Table 20 (the alternative cutoff),
+  Table 21 (the step of 28 October), Table 22 (operator proxy), Table 23
+  (served minus self-service), Table 24 (pass-through of the excise
+  steps), Table 25 (at the cutoff by week), Table 26 (inference), Table
+  27 (the reference days).
+
+**References.** 18 entries: 12 articles and 6 institutional sources
+(`revision/v3/facts/w6_references.md`). `revision/check_references.py`
+compares every entry with a DOI with Crossref field by field, with
+DataCite when Crossref does not know the DOI, and otherwise checks that
+the DOI resolves; a rate limit of the service is retried. State: 77 field
+matches, 0 mismatches; the DOI of the Eurostat manual is registered with
+the Publications Office and resolves. The references the two reports
+propose, and the verified additions a1 to a4 of the references memo, are
+not cited: the author decides at Gate E.
+
+**Checks (6 December 2026, end of Phase 6).** PDF: 38 pages, no error, no
+warning, no overfull box. Numeric gate: passes (265 numbers defined and
+used; no typed literal; 50 references resolve). Reference check: passes.
+`ruff` and `black`: clean on `make_paper_tables.py`, `paper_numbers.py`,
+`make_fig_prices.py`, `make_fig_appendix.py`, `appendix_station_facts.py`,
+`make_fig_fall.py`, `make_numbers_tex.py`, `check_numbers.py`,
+`check_references.py`, `tests/test_price_arithmetic.py` and `config.py`.
+Tests: all price-arithmetic tests pass. The search of the writing rule
+(self-service only, roadside only, regularity, previously, earlier, we
+now) finds nothing in `paper.tex`, the generated tables and
+`adoption/README.md`.
+
+**Records.** `revision/v3/response_memo.md` (the disposition of every
+point of the three documents), `revision/claim_ledger.csv` (rewritten: 52
+claims of the paper, each with its macros, its output and its command),
+`revision/changes_from_v2.md`, `adoption/README.md`,
+`revision/data_dictionary.md`, `revision/data_lineage.md`,
+`revision/reproduction_instructions.md`. The three documents of the
+reviews stay outside git.
+
+**Left for the author.** (1) The scripts and the generated tables of the
+second version that are still in the tree and are not run by the paper
+(`adoption/README.md` lists them; `R/analysis_ardl.R` must stay: the
+Brent box sources its machinery). (2) `adoption/output/alt_diesel_250/`
+is 3.0 GB and regenerable. (3) `adoption_person_period.csv` is tracked
+above the 50 MB warning threshold of GitHub. (4) Nothing is pushed.
+
+## D16 — Gate E: the author's answers (7 Dec 2026, author)
+
+The Gate E report put six points to the author. The answers, verbatim:
+
+> 1. OK, keep the sentence
+> 2. please double check all references and make sure they are cited in the
+>    text in the appropriate passages
+> 3. OK
+> 4. OK
+> 5. OK
+> 6. Leave as they are. Cleanup will be planned in another stage
+
+Applied as follows.
+
+1. The sentence of section 5.1 stays: the panel of the main text took the
+   place of the panel named in the pre-specification after the estimates of
+   both had been seen (D14).
+2. The citations were audited (W7 below).
+3 to 5. "OK": accepted as they stood. By the order of the report these were
+   the readings the agent had put to the author (the additions made while
+   the response memo was checked, and section E of the memo); nothing is
+   changed on their account. The list of the six points is in the
+   correspondence of 7 December, not in this log.
+6. The scripts and the generated tables of the second version stay in the
+   tree, untouched; the author plans their cleanup in another stage.
+
+The works the reviews propose (ceilings as focal points, price leadership,
+moral suasion, regulatory threat) and the additions a1 to a4 of the
+references memo are not cited: the author asked for an audit of the present
+list, not for additions.
+
+## W7 — The audit of the citations (7 Dec 2026; a record, not a decision)
+
+**Method.** Every citation command of `adoption/paper.tex` was listed: 29
+commands and 18 keys; every entry of the bibliography is cited (istat2023
+three times; ten entries twice; seven once). Each
+passage was then read against the work it cites. For the 12 articles the
+abstract was read where one is accessible (Crossref; RePEc for the articles
+whose publisher deposits no abstract; OpenAlex for Peltzman; PubMed for
+Prentice and Gloeckler). For the institutional sources the document itself
+was read: the manual of the statistical office (section 6.2), the HICP
+manual (section 3.5), the report of the Cour des comptes (275 pages), the
+registry page of the ministry and the communiqués of the Council of
+Ministers.
+
+**Attributions that were wrong or too loose, and are corrected.**
+
+- *Kahneman, Knetsch and Thaler (1986).* The paper said that customers
+  "punish prices that breach a standard of fairness". The abstract: standards
+  of fairness for the setting of prices, elicited by telephone surveys;
+  several market anomalies are explained if these standards influence the
+  behaviour of firms. Section 1 now says that work on fairness documents the
+  standards and treats them as a constraint on the firms.
+- *Peltzman (2000)* was cited under retail fuel prices. He examines 77
+  consumer and 165 producer goods markets and finds the asymmetry in more
+  than two of every three. Section 1 now says: the asymmetry Bacon found in
+  gasoline is found in most of the consumer and producer goods markets
+  examined by Peltzman.
+- *Chouinard and Perloff (2004), Doyle and Samphantharak (2008)* were cited,
+  with Marion and Muehlegger (2011), for a pass-through that depends on
+  supply conditions and on whether the change is expected to last. Each is
+  now cited for what it finds: supply conditions (Marion and Muehlegger);
+  the federal tax against the taxes of the states (Chouinard and Perloff); a
+  temporary cut and its reinstatement (Doyle and Samphantharak).
+- *DellaVigna and Gentzkow (2019).* "Retail chains set one price for all
+  their stores" became "most retail chains charge nearly uniform prices"
+  (the abstract: most U.S. food, drugstore and mass-merchandise chains), in
+  section 1 and in section 4.1.
+- *Prentice and Gloeckler (1978)* were cited for a "discrete-time logit
+  hazard". They propose the grouped-data form of the proportional-hazards
+  model and do not specify a logistic link. Section 7.2 now says: a
+  discrete-time hazard model, with a logistic link.
+- *The registry.* "Every change of a price must be communicated to the
+  ministry" (introduction and section 3.1) says more than the sources. The
+  manual of the statistical office: article 51 of law no. 99 of 2009
+  requires those who sell fuel to communicate to the ministry the prices
+  practised, for each type of fuel; the page of the ministry says the same.
+  The paper now uses their words and cites both.
+- *The cut of 19 March (section 2.1).* "A cut of 25 cents per litre took
+  effect" was not what the communiqué says. Communiqué n. 165 of 18 March
+  2026: the measure was to reduce the price of petrol and diesel by 25
+  cents per litre; the calendar of the excise shows 20 cents of excise on
+  that date, 24.4 with tax. The sentence now says what the government said.
+- *France (section 2.5 and appendix E).* (i) The discount of 20 cents that
+  TotalEnergies granted ran to 15 November 2022, not to 31 October: the
+  communiqué of 31 August 2022 announced 31 October, and the Cour des
+  comptes gives the dates in force. (ii) The same holds for the discount of
+  the State: 30 cents to 15 November, an end first set at 31 October, and
+  10 cents from 16 November (Cour des comptes, annex on the remise). The
+  page of economie.gouv.fr, the only source of the schedule until now,
+  still dates the two changes to 31 October and 1 November; appendix E
+  states the dates of the Cour and the difference. (iii) The judgment of the
+  Cour is restated as it is written: the commitment of the operators was on
+  the whole respected thanks to the pressure of competition between them;
+  the measures that lower prices were not targeted on income, and such aids
+  should be targeted on the consumers least able to bear the increases. The
+  indemnity that took the place of the discount in 2023 was of 100 euro.
+
+**Passages with facts and no source.**
+
+- Section 2.1: a footnote gives the sources of the excise calendar. The
+  calendar of the paper (`data/tax.parquet`) agrees with every public
+  amount in the window: 28 July, 14 cents of excise, 17 with tax (communiqué
+  n. 185); 18 and 26 September, 10 and 5 cents, 12.2 and 6.1 with tax
+  (communiqué n. 189); 28 October, 4 cents (the decree of the Ministry of
+  Economy and Finance of 27 October 2026, as reported by Assotir).
+- Section 2.2: the footnote of sources lacked two that the text uses,
+  Corriere della Sera of 1 November 2026 (IP and Tamoil did not renew; Eni
+  and Q8 kept ceilings they review) and ExxonMobil (the stations of the Esso
+  banner). Both are added.
+- Section 2.4: the sources of the ownership of the four brands (Eni website;
+  Sky TG24; ANSA).
+- Section 3.1: the manual of the statistical office (article 51) and the
+  page of the ministry (the extract of every day).
+- Section 3.2: the Bulletin and its methodological notes.
+- Section 6.1: the manual of the statistical office (the reference days)
+  and the HICP manual (the weights are price-updated to December of the
+  year before). In section 3.3 the HICP manual is cited for the
+  methodology, not as the supplier of the indices.
+
+**Bibliography (`adoption/literature/references.bib`).** Pages of Prentice
+and Gloeckler: 57–67 (PubMed; Crossref registers the first page only).
+Braces keep "HICP" and "Aspetti" capitalised in the titles. The entry of the
+competition authority is dated 26 September 2025, the date of the press
+release, with the date of the decision in a note. The summaries of three
+entries say what the text now says.
+
+**Found while checking the pages.** "12,680roadside": a macro of a number
+followed by a word without the braces that keep the space (section 2.4).
+Corrected; the rendered text was searched for other numbers glued to the
+next word: none.
+
+**What could not be read.** No abstract of Bacon (1991) is accessible
+(Crossref, RePEc, OpenAlex and Semantic Scholar have none); the paper cites
+it for the asymmetry its title states, and Peltzman's abstract confirms that
+past studies had documented it for gasoline. The origin of the excise
+calendar (the `tax` collection of the database) is not documented in the
+repository: the paper does not say where the calendar comes from, and the
+author is asked.
+
+**Length.** The sources and the exact attributions add about ten lines to
+the main text, which now ends on page 19 (ten lines) of a PDF of 39 pages.
+Three passages that repeated other passages were shortened: the numbers of
+the excise in the introduction (section 2.1 gives them), the schedule of the
+French discount and the sentence on March 2026 in section 2.5 (appendix E
+gives both), the pointer to section 6.3 at the end of section 2.6. About
+7,700 words in sections 1 to 9 and 1,400 in the appendices, footnotes
+included and floats excluded.
+
+**Checks (7 December 2026).** PDF: 39 pages, no error, no warning, no
+overfull box. Reference check: 18 entries, 12 with a DOI, 18 cited, 77 field
+matches, 0 mismatches. Numeric gate: passes (265 numbers; 49
+cross-references).
+
+## D17 — The works of the reviews, the excise calendar, France (7 Dec 2026, author)
+
+After reading the paper the author corrected some imprecisions by hand (W8,
+first part) and asked for four changes. The instructions, verbatim:
+
+> I read the paper and made a few edits in the text to correct some imprecision. You can check the prose if you like. Few additional things I want you to change:
+> 1. Check the works suggested by the reviews and add them where appropriate
+> 2. Excise calendar comes from the official government agency: https://www.adm.gov.it/portale/aliquote-accisa-nazionali (many PDF I parsed in the previous periods published)
+> 3. I think the passages on the French case in 2022 (state discount) are completely unrelated to our case and should be removed, even if Total added something to it. Instead the 2026 cap announced by Total is relevant and should be mentioned.
+> 4. Length is fime, we do not have extremely strict limits
+>
+> please make a plan to address those points
+
+On the first draft of the plan the author added:
+
+> I do not understand, for the cap applied by TotalEnergies in France, what is this system in place since 2023. Please clarify it or remove the reference. No need to cross reference the excise rates from AdM
+
+The revised plan was approved. The decisions:
+
+1. **The works of the reviews are cited where their text supports a
+   sentence.** This reopens the last paragraph of D16 ("the works the
+   reviews propose ... are not cited"): the author asks for them now. The
+   rule is the one of the approved plan: "the metadata verified (Crossref,
+   DataCite, RePEc or the publisher), the abstract or the text read, and
+   the sentence written from it. A work that cannot be verified, or that
+   says something else, is not cited; it is listed in the report with the
+   reason." The sentence is written from the work, not from the description
+   that a review gives of it: several of those descriptions were wrong
+   (W8).
+2. **The excise calendar comes from the customs agency** (Agenzia delle
+   dogane e dei Monopoli), which publishes the national rates; the author
+   parsed its published files for the earlier periods. The paper names the
+   agency (section 3.3; the footnote of section 2.1 points to it) and the
+   bibliography has its page. The calendar is not compared with the tables
+   of the agency ("No need to cross reference the excise rates from AdM").
+   This answers the question of W7 on the origin of the calendar.
+3. **France: the case of 2022 leaves the paper** (section 2.5, appendix E
+   and the entry of the Cour des comptes): the discount of the State and
+   the discount that one company added are, in the author's words,
+   unrelated to the cap. In its place comes the cap that TotalEnergies
+   announced in 2026, with the history of that cap since 2023 told with
+   dates; the phrase "a system in place since 2023", which the author did
+   not understand, is removed. The corrections of W7 on the dates of the
+   discount stay in this log as a record; they are no longer in the paper.
+   Appendix A keeps France out of the selected panel.
+4. **Length is not a constraint.** Nothing is shortened on that account.
+
+The author's hand edits stand; the agent corrects a clear error only and
+lists it (W8).
+
+## W8 — The works of the reviews, the excise calendar, France 2026, the author's edits (7 Dec 2026; a record, not a decision)
+
+**The author's edits (step 0 of the plan).** `adoption/paper.tex` changed
+by hand after the build of 14:23. The source was compared with the text of
+that build sentence by sentence, digits, macros and citation commands set
+apart. Three sentences differ; the wording of all three stands. No number of
+the registry is typed in them and no macro is affected.
+
+1. *Section 2.6.* Now: "The office builds its indices through territorial
+   aggregation, from the provinces to the country; this is a matter of
+   institutional knowledge of the office's practice, and we refer to it."
+   Before: "The office builds its indices through a chain of territorial
+   aggregations, from the municipality to the province and the region
+   before the country; this is a matter of institutional knowledge of the
+   office's practice, and we refer to it." One correction: the file later
+   showed a doubled article in the sentence ("from the the provinces"),
+   which the build made visible; it is removed.
+2. *Section 3.1.* Now: "Stations communicate to the ministry the prices they
+   practise, as article 51 of law no. 99 of 2009 and subsequent
+   modifications require, and the ministry publishes an extract every day
+   ... \parencite{mimit2026}." Before: "... as article 51 of law no. 99 of
+   2009 requires (Istat, 2023), ...". The citation of the manual leaves
+   this sentence; the manual is cited in 2.6 and 6.1.
+3. *Section 5.1.* Now: "The question is the price that Italian stations
+   would have charged without the cap, given the price of oil." Before:
+   "... given the net price of oil".
+
+**Rule applied to each candidate** (the plan): metadata verified, the
+abstract or the text read, the sentence written from it. The passages and
+what each was read against are in `revision/v3/facts/w6_references.md`,
+section 7.
+
+**Works added to the bibliography (21) and where they are cited.**
+
+- *Price ceilings.* knittel2003 (section 1; 4.3): a ceiling that does not
+  bind can be the point on which prices meet. sen2011 (1): the enactment of
+  ceilings on gasoline in eastern Canada went with higher prices; the
+  ceilings may have served as focal points. gatsios2026 (1; 4.3): the
+  stations for which a ceiling did not bind raised their prices toward it.
+  Section 4.3 now says that the announced level had become the price of
+  most of the market (74% of the roadside stations within one cent below
+  the cutoff in the week of 2 November), which is the fact those two works
+  interpret.
+- *Moral suasion.* romans1966 (1): cited for its subject, which the title
+  states. rockoff1984 (1): the history and the side effects of wage and
+  price controls. ongena2019 (1): the banks of the fiscally stressed
+  countries and those that had received public support. ito2018 (1; 8.3):
+  the effect of an appeal that diminishes when it is repeated and returns
+  after a pause; section 8.3 says that the episode does not answer that
+  question, since the persuasion was not repeated.
+- *Restraint under the threat of regulation.* olmstead1985, erfle1990,
+  erfle1990b, glazer1992, stango2003, ellison2006 (1; ellison2006 also in
+  7.5), maxwell2000 (1).
+- *Fairness and corporate social responsibility.* benabou2010 (1), beside
+  kitzmueller2012.
+- *Politicians and firms.* peltzman1976, shleifer1994, bortolotti2009 (1),
+  with a pointer to section 2.4: one of the companies that adopted the cap
+  is controlled by the State.
+- *Retail prices.* byrne2019 (1; 7.5): the dominant firms of a retail
+  gasoline market had to create focal points before their prices
+  coordinated.
+- *Sources.* checherita2023 (6.1): the fiscal measures with a direct price
+  effect, tax cuts against price caps. agcm2023 (2.4): the inquiry of the
+  competition authority into the fuel chain. adm2026 (3.3): the national
+  rates of the excise.
+
+The paragraph "The paper adds to four literatures" of section 1 is replaced
+by four paragraphs: ceilings; moral suasion and restraint under the threat
+of regulation; fairness, corporate social responsibility, politicians and
+firms; retail prices, the pass-through of taxes, chains and the two
+estimators.
+
+**Descriptions of the reviews that the works do not support** (the sentence
+is written from the work).
+
+- Glazer and McMillan (1992) is "Pricing by the Firm Under Regulatory
+  Threat" (QJE 107(3)); a review gave another title.
+- Ito, Ida and Tanaka (2018) is a field experiment on the demand of
+  households for electricity, not a study of credit; the third author is
+  Makoto Tanaka.
+- Gatsios, Genakos and Papadokonstantaki (2026) find that the stations for
+  which the ceiling binds lower their prices and that the others raise
+  theirs toward the ceiling; a review described a floor.
+- Peltzman (1976) does not state a "political smoothing of prices during
+  cost shocks"; the working paper proposes the attenuation of price changes
+  when demand changes and their amplification when costs change. The
+  article is cited for what its text sets out: regulation as the outcome of
+  a contest for political support.
+- Romans (1966) is "Moral Suasion as an Instrument of Economic Policy"; a
+  review's description of its argument (markets in which the firms that do
+  not comply are easily identified) could not be checked.
+
+**Not cited.** adam2023 (INSEE, 2023): it studies the fuel discounts that
+France gave in 2022, the case that leaves the paper (D17, point 3).
+
+**Limits of the reading.**
+
+- *Romans (1966).* No record in Crossref, RePEc or OpenAlex, and no text
+  accessible (JSTOR and the archive of the journal refused). Author, title,
+  journal, volume, issue and pages are confirmed by the reference lists of
+  two published works that cite it (Bos, de Haan and Schoenmaker, 2020;
+  Popov, 2016, ECB Working Paper 1937). The paper cites it for its subject
+  alone, which the title states. It is the one entry whose text was not
+  read; the author may prefer to remove it.
+- *Rockoff (1984).* Read from the abstract and the table of contents that
+  the publisher registers; cited for the history and the side effects of
+  controls, not for informal restraint.
+- *Glazer and McMillan (1992).* The abstract was read up to "These authors
+  argue", where the record is cut.
+- *Stango (2003) and Bénabou and Tirole (2010).* The abstracts read are
+  those of the versions on SSRN.
+- *Erfle and McMillan (1990).* The abstract finds an effect of media
+  coverage on the prices of home heating oil and none on those of residual
+  fuel oil; the paper cites it with Erfle, McMillan and Grofman (1990) for
+  the restraint of the large and visible firms.
+- *Peltzman (1976).* The text was read in the NBER working paper (w0133).
+
+**The excise calendar.** The page of the customs agency
+(`https://www.adm.gov.it/portale/aliquote-accisa-nazionali`, HTTP 200 on 7
+December) is titled "Aliquote accisa nazionali" and links the national rates
+("Aliquote nazionali - aggiornamento al 24 novembre 2026") and "Aliquote
+nazionali periodi precedenti". Section 3.3 names the agency, the footnote of
+2.1 points to it, the bibliography has the page (`adm2026`), `README.md`,
+`revision/data_lineage.md` and `revision/claim_ledger.csv` (V3-50) name the
+origin. The rates are not compared with the agency's tables (D17, point 2);
+the comparison of the steps of the window with the public communiqués (W7)
+stands.
+
+**France, 2026 (section 2.5; `sec:france`).** Removed: the subsection
+"France, 2022", appendix E, the entry `ccomptes2024` and the phrase "a
+system in place since 2023". Written: a subsection of about twenty lines,
+with six dated sources in a footnote, each read in its original on 7
+December (list and quotations in `revision/v3/sources/announcements.md`,
+section 11): RTL of 22 February 2023 and of 12 September 2023; actu.fr of
+18 October 2023; TF1 Info of 12 March 2026; the communiqué of TotalEnergies
+of 30 April 2026; the page of TotalEnergies Services France of 22 July 2026.
+The facts: the cap announced on 22 February 2023 for 1 March to 31 December
+at 1.99 euro on petrol and diesel, after the pressure of the government;
+its extension on 12 September 2023 beyond the end of the year; its
+maintenance for 2024 announced by the minister of the economy on 18 October
+2023; the promise of February 2026 for the whole year; petrol at 1.99 and
+diesel at 2.09 on 12 March 2026, announced just before the meeting with the
+minister of the economy; diesel at 2.25 from 8 April and the maintenance for
+May; the restoration on 22 July 2026. The introduction has one sentence that
+points to it and appendix A refers to it. Left out: the referral of the cap
+to the French competition authority by the federation of the independent
+stations (FF3C), which a search reports for 2023 (franceinfo, Le Figaro,
+Les Échos) but of which no dated page was located and read; and three facts
+of the sources that do not bear on the comparison, the weekend operations
+at 1.99 euro, the cap at 1.99 euro reserved to the customers of the
+company's electricity and gas contracts, and the number of those customers.
+
+**Bibliography (`adoption/literature/references.bib`).** 39 entries, 29 with
+a DOI, all cited (52 citation commands). `ccomptes2024` is removed. The two
+entries of the competition authority carry `shortauthor = {AGCM}`: the
+first citation prints the full name with the abbreviation, the later ones
+the abbreviation. `agcm2023` is dated 13 June 2023, the date of the
+executive summary. The header comment states the sources of verification.
+
+**Labels.** New: `sec:companies` (2.4), `sec:france` (2.5), `sec:wob` (3.2),
+`sec:other` (3.3). Removed: `app:france`; the appendices keep their labels
+and the letters follow (the appendix of the station level is now E and the
+tables are in F). The records that name that appendix by its letter follow
+(`claim_ledger.csv`, the response memo, the reproduction instructions,
+`adoption/README.md`); the earlier entries of this log keep the letters of
+their time.
+
+**Length.** The PDF has 41 pages; the main text ends on page 20 and the
+appendices start on page 21. About 8,700 words in sections 1 to 9 (about
+970 more) and 1,100 in the appendices (about 340 fewer), footnotes included
+and floats excluded.
+
+**Checks (7 December 2026, after the last edit).** PDF: 41 pages, no error,
+no warning, no overfull box; the edited pages were rendered and read.
+Reference check: 39 entries, 29 with a DOI, 39 cited, 191 field matches, 0
+mismatches; the 10 entries without a DOI are reported as information. Numeric
+gate: passes (265 numbers, every macro quoted, 52 cross-references). The
+searches for the earlier design and for matter that is not to be disclosed
+find nothing in the paper, the bibliography and `adoption/README.md`. No
+script was changed: the tests, ruff and black were not run again. Nothing is
+committed or pushed.

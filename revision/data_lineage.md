@@ -8,7 +8,7 @@
 | MongoDB `fuels.prices` cache | the same MIMIT rows, Benzina and Gasolio, both service types | 2026-07-01 → 2026-11-30 (151 extract days; 10,323,259 rows, 22,044 stations) | `data/prices_raw.parquet` (`adoption/mongo_refresh_incremental.py`) |
 | Combined panel | archive + cache, identical schema: `id_impianto, date, fuel, is_self, prezzo, dt_comu` | 2026-01-01 → 2026-11-30, 22,684,082 rows, 332 extract days, 22,888 stations | `data/prices_full_2026.parquet` (`adoption/make_prices_full.py`) |
 | Weekly anagrafica snapshots | gestore/bandiera/tipo_impianto/provincia/lat-lon per station per week | 2026-03-10 → 2026-11-02 (35 snapshots, 24,773 stations; 551 motorway, 24,222 roadside on the last one) | `data/stations.parquet` |
-| Excise calendar | application_date + EUR/1000 l rates | 2005-02-21 → 2026-11-24 (63 changes) | `data/tax.parquet` (`adoption/refresh_tax.py`, from `fuels.tax`) |
+| Excise calendar | application_date + EUR/1000 l rates | 2005-02-21 → 2026-11-24 (63 changes) | `data/tax.parquet` (`adoption/refresh_tax.py`, from `fuels.tax`); origin of the rates: the national excise rates published by the customs agency (`https://www.adm.gov.it/portale/aliquote-accisa-nazionali`), parsed for the earlier periods (D17) |
 | Brent + USD/EUR | FRED `DCOILBRENTEU`, `DEXUSEU` → `brent_eur = USD/bbl ÷ USD/EUR`, calendar-day forward-fill | 1987-05-20 → 2026-12-01 (Brent), 1999-01-04 → 2026-11-23 (USD/EUR); the days after the last quote carry it | `data/external/*.csv` → `output/tables/oil_fx_daily_ffill.csv` (`adoption/build_oil_series.py`) |
 | Weekly Oil Bulletin | pump prices with and without taxes by country and week, excise duties and VAT | Mondays 2005-01-03 → 2026-11-30 | `data/external/Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx` → `output/tables/wob_weekly.csv`, `wob_taxes.csv` (`adoption/build_wob_series.py`) |
 | Maximum prices of Belgium and Luxembourg | gross maximum pump price in force on every day of 2026 (Belgium: the FPS Economy official rate, E10 petrol and B7 diesel; Luxembourg: the maxima recorded by STATEC) | 2026-01-01 → 2026-11-30, no day without a price | `data/external/product_cost/*.csv` → `output/tables/product_cost_daily.csv` (`adoption/build_product_cost.py`) |
@@ -92,7 +92,14 @@ correction.
   and, in separate files, to 30 November (`MICRO_FROM`, `MICRO_WINDOWS`).
 - The diesel ceiling follows the excise from its level on the cap date
   (`adoption/config.py`, `diesel_threshold`): 2.200, 2.261 (6 Oct), 2.212
-  (28 Oct), 2.261 (8 Nov), 2.212 (10 Nov), 2.261 (24 Nov).
+  (28 Oct), 2.261 (8 Nov), 2.212 (10 Nov), 2.261 (24 Nov). The alternative
+  cutoff of the appendix (`FUEL_DIESEL_ALT=1`, `alt_diesel_threshold`) is
+  2.250 on every day from 23 October on which the rule gives 2.261; it is
+  built with another `FUEL_OUTPUT` (`output/alt_diesel_250/`), on the
+  station-level layer and the exposure only.
+- The station-level models are estimated on the roadside stations
+  (`tipo_impianto` of the station's latest weekly snapshot); the motorway
+  stations enter the daily series and the means of the prices.
 
 ## The cross-country comparison
 
@@ -109,17 +116,24 @@ correction.
   (`adoption/wob_tax_screen.py`) lists, from the Bulletin's tax sheet, the
   excise and VAT of every country at the start of the pre-period, on the
   eve of the cap and at the end of the data, and the dates of every change
-  in between (`revision/v3/facts/w0b/d13_tax_screen.csv`); a country with
-  a change over the pre-period and the window is out of the primary donor
-  set.
-- **Dating of the Bulletin.** It is dated on Mondays and does not document
-  the days its prices cover. `adoption/wob_dating_check.py` compares its
-  values with the daily series of Italy, Belgium and Luxembourg
-  (`output/tables/wob_dating_check.csv`,
-  `revision/v3/facts/w0b/w1_dating_evidence.csv`): Italy and Belgium
-  follow the previous week's average (A1), Luxembourg the price of the
-  Monday itself (A2); no daily series was collected for Finland, Lithuania
-  and the Netherlands. Both datings are estimated; A1 is the primary.
+  in between (`revision/v3/facts/w0b/d13_tax_screen.csv`). A country with
+  a change over the pre-period and the window, or with a measure on its
+  prices, is out of the selected panel and stays in the panel of all
+  countries (D13 section 3, D14).
+- **Dating of the Bulletin.** It is dated on Mondays. The methodological
+  note that each country publishes with the Bulletin states the day its
+  value refers to (`revision/v3/sources/wob_methodology.md`, transcribed in
+  `revision/v3/sources/wob_reference_period.csv`; the notes are stored as
+  downloaded in `data/external/wob_methods/`): the Monday for 12 of the 19
+  donors, the previous Friday for 2, an average from Tuesday to Monday for
+  1, a weekly average for 3, no day stated for 1. `adoption/wob_dating_check.py`
+  compares the values with the daily series of Italy, Belgium and
+  Luxembourg (`output/tables/wob_dating_check.csv`,
+  `revision/v3/facts/w0b/w1_dating_evidence.csv`): Italy's own series is a
+  weekly average, and Luxembourg's documented weekly average equals, in
+  the data, the maximum price of the Monday. Neither assumption fits every
+  country; both are estimated, A1 is the primary and A2 the validation
+  (D13, D15 point 4).
 - **Maximum prices of Belgium and Luxembourg** serve two tests fixed in
   D13 before any estimate. (1) The refined-product model of the appendix is
   estimated only if their weekly mean is within 1.0 c/l of the Bulletin's
@@ -157,7 +171,7 @@ correction.
   is the share of the other stations with a self-service price of the same
   fuel within 3 kilometres (1 and 5 in the alternatives) that carry the
   banner of an announcing brand (`ANNOUNCING_BRANDS` of `config.py`: Agip
-  Eni, Q8, Api-Ip), on the positions of the station layer (the centre of
+  Eni, Q8, Api-Ip, Tamoil), on the positions of the station layer (the centre of
   the 1-km cell, EPSG:3035): `output/tables/station_exposure.parquet`.
 - The same script writes the inputs of the exposure regressions
   (`output/tables/exposure_prices.csv`, `_extended.csv`: one row per
@@ -165,8 +179,17 @@ correction.
   scripts (`output/tables/station_definitions.csv`), with the brand group,
   the white-pump and independent flags and the station type of every
   station (`output/tables/station_groups.csv`).
-- `adoption/R/station_models.R` reads the survival input and the
-  person-period file of each window with the station groups.
+- `adoption/R/station_data.R` reads the survival input and the
+  person-period file of each window with the station groups, keeps the
+  roadside stations and fixes the covariates; it is sourced by
+  `adoption/R/station_models.R` (the models of the appendix),
+  `adoption/R/hazard_periods.R` (the model of the main text) and
+  `revision/v3/w6_station_checks.R`. `adoption/appendix_station_facts.py`
+  reads the effective panel on selected days for the histograms, the event
+  study, the pass-through of 28 October with its interval and the most
+  frequent diesel price by brand group and day. The alternative cutoff
+  runs the same chain in `output/alt_diesel_250/`, and
+  `revision/v3/w6_diesel_alternative.R` compares the two folders.
 
 ## The fall of November 2026
 

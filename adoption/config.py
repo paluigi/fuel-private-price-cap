@@ -3,8 +3,9 @@
 All scripts in adoption/ import from here. Data conventions follow the
 repo's italian-open-data skill notes (MIMIT quirks, dtComu semantics).
 
-Two environment variables redirect the scripts; neither changes an
-analysis definition.
+Two environment variables redirect the scripts without changing an
+analysis definition; a third selects the alternative diesel ceiling of
+the appendix.
 
 ``FUEL_OUTPUT``  folder the builders and estimators write to, instead of
                  ``adoption/output`` (a relative path is taken from
@@ -13,6 +14,11 @@ analysis definition.
                  the layout of the second version of the paper. That
                  layout is read only by the frozen estimators of
                  ``revision/v3/gate_b_regression.R``.
+``FUEL_DIESEL_ALT=1``  the diesel ceiling is 2.250, instead of 2.261, on
+                 every day from 23 October on which the rule of the
+                 ceiling gives 2.261 (D15, point 6: the appendix variant).
+                 Run it with another ``FUEL_OUTPUT``; the station-level
+                 layer and the exposure are the only results it moves.
 """
 
 from __future__ import annotations
@@ -21,7 +27,7 @@ import bisect
 import datetime as dt
 import os
 from decimal import ROUND_HALF_UP, Decimal
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 import polars as pl
@@ -81,9 +87,13 @@ VAT = 1.22  # prezzo = (net + excise) * (1 + VAT)
 # ---------------------------------------------------------------- #
 WHITE_PUMP = "Pompe Bianche"  # the registry's bandiera of an unbranded station
 INDEPENDENT_MAX_STATIONS = 10  # an operator with fewer stations is an independent
-# the networks at the ceiling in the first week of the cap; the exposure of
-# a station is the local share of their stations
-ANNOUNCING_BRANDS = ("Agip Eni", "Q8", "Api-Ip")
+# the networks that announced a ceiling (D15, point 5); the exposure of a
+# station is the local share of their stations
+ANNOUNCING_BRANDS = ("Agip Eni", "Q8", "Api-Ip", "Tamoil")
+# The station-level models are estimated on roadside stations only; a
+# station is roadside or motorway by the type of its latest registry
+# snapshot (D15, point 2).
+ROADSIDE_TYPE = "Stradale"
 EXPOSURE_RADII_KM = (3.0, 1.0, 5.0)  # the baseline, then the alternatives
 EXPOSURE_DAY = CAP_DATE - dt.timedelta(days=1)  # the eve of the cap
 
@@ -107,6 +117,12 @@ GASOLIO_BASE_EXCISE = 622.90  # EUR per 1000 litres on the cap date
 # dates by the decomposition and the exhibits.
 GASOLIO_TAX_BACK = dt.date(2026, 10, 6)  # +5 c/l
 GASOLIO_TAX_CUT = dt.date(2026, 10, 28)  # -4 c/l
+# Alternative diesel ceiling of the appendix (D15, point 6): from the day
+# the companies communicated 2.25, the ceiling is that level on every day
+# on which the rule above gives 2.261; the other steps of the rule stay.
+DIESEL_ALT_FROM = dt.date(2026, 10, 23)
+DIESEL_ALT_LEVEL = 2.250
+DIESEL_ALT = os.environ.get("FUEL_DIESEL_ALT", "") == "1"
 
 
 def round_grid(x: float, step: str = "0.001") -> float:
@@ -117,7 +133,17 @@ def round_grid(x: float, step: str = "0.001") -> float:
 def diesel_threshold(excise_per_1000l: float) -> float:
     """Diesel cutoff for an excise in EUR per 1000 litres."""
     change = Decimal(str(excise_per_1000l)) - Decimal(str(GASOLIO_BASE_EXCISE))
-    return round_grid(float(Decimal(str(THRESHOLDS["Gasolio"])) + Decimal(str(VAT)) * change / 1000))
+    return round_grid(
+        float(Decimal(str(THRESHOLDS["Gasolio"])) + Decimal(str(VAT)) * change / 1000)
+    )
+
+
+def alt_diesel_threshold(day: dt.date, rule_level: float) -> float:
+    """Diesel ceiling of the appendix for a day on which the rule gives
+    `rule_level` (D15, point 6)."""
+    if day >= DIESEL_ALT_FROM and rule_level == diesel_threshold(672.90):
+        return DIESEL_ALT_LEVEL
+    return rule_level
 
 
 def threshold_steps(tax: pl.DataFrame) -> list[tuple[dt.date, float]]:
@@ -151,8 +177,11 @@ def threshold_by_date(end: dt.date) -> dict[str, list[tuple[dt.date, float]]]:
     """{fuel: [(first day, cutoff), ...]} for every level the cutoff takes
     from the cap date to `end`."""
     return {
-        fuel: [(CAP_DATE, THRESHOLDS[fuel])] if fuel != "Gasolio"
-        else [(d, x) for d, x in _calendar().steps if d <= end]
+        fuel: (
+            [(CAP_DATE, THRESHOLDS[fuel])]
+            if fuel != "Gasolio"
+            else [(d, x) for d, x in _calendar().steps if d <= end]
+        )
         for fuel in FUELS
     }
 
@@ -161,7 +190,7 @@ def diesel_calendar(tax: pl.DataFrame) -> _DieselCalendar:
     return _DieselCalendar(threshold_steps(tax))
 
 
-@lru_cache(maxsize=None)
+@cache
 def _calendar() -> _DieselCalendar:
     return diesel_calendar(pl.read_parquet(TAX_PARQUET))
 
@@ -170,22 +199,27 @@ def cap_threshold(fuel: str, day: dt.date) -> float:
     """Effective cap threshold for a fuel on a given day."""
     if fuel != "Gasolio" or day < CAP_DATE:
         return THRESHOLDS[fuel]
-    return _calendar()(day)
+    level = _calendar()(day)
+    return alt_diesel_threshold(day, level) if DIESEL_ALT else level
 
 
-@lru_cache(maxsize=None)
+@cache
 def threshold_table() -> pl.DataFrame:
     """(date, fuel, cap_threshold) on every day of the price panel, for a
     join instead of a Python call per row."""
     last = MACRO_TO
     if PRICES_PARQUET.exists():
-        last = max(last, pl.read_parquet(PRICES_PARQUET, columns=["date"])["date"].max())
+        last = max(
+            last, pl.read_parquet(PRICES_PARQUET, columns=["date"])["date"].max()
+        )
     days = pl.date_range(SERIES_FROM, last, "1d", eager=True).alias("date").to_frame()
     fuels = pl.DataFrame({"fuel": list(FUELS)})
     return days.join(fuels, how="cross").with_columns(
-        pl.struct("fuel", "date").map_elements(
+        pl.struct("fuel", "date")
+        .map_elements(
             lambda s: cap_threshold(s["fuel"], s["date"]), return_dtype=pl.Float64
-        ).alias("cap_threshold")
+        )
+        .alias("cap_threshold")
     )
 
 
@@ -223,7 +257,9 @@ OIL_FX_CSV = OUT_DIR / "tables" / "oil_fx_daily.csv"  # business days
 OIL_FX_FFILL_CSV = OUT_DIR / "tables" / "oil_fx_daily_ffill.csv"  # calendar days
 FUEL_DAILY_CSV = OUT_DIR / "tables" / "fuel_daily_prices.csv"
 FUEL_DAILY_BAND_CSV = OUT_DIR / "tables" / "fuel_daily_band.csv"  # +-25% band variant
-EXCISE_DAILY_CSV = OUT_DIR / "tables" / "excise_daily.csv"  # excise in force per day and fuel
+EXCISE_DAILY_CSV = (
+    OUT_DIR / "tables" / "excise_daily.csv"
+)  # excise in force per day and fuel
 COUNTERFACTUAL_CSV = OUT_DIR / "tables" / "counterfactual_daily.csv"
 BACKTEST_CSV = OUT_DIR / "tables" / "backtest_daily.csv"
 INFLATION_DAYS_CSV = OUT_DIR / "tables" / "inflation_days.csv"

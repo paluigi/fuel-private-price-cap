@@ -1,0 +1,25 @@
+== Stations at each price: bins of half a cent below the cutoff, three days ==
+991 rows; the largest share in one bin: 0.897
+
+== Event study: the change since the eve of the share below the cutoff ==
+headline petrol All stations: units 19606, operators 9278; day 7 0.525 (0.041); last day 33 0.803 (0.019)
+headline diesel All stations: units 19536, operators 9259; day 7 0.532 (0.040); last day 33 0.484 (0.047)
+extended petrol All stations: units 19493, operators 9200; day 7 0.527 (0.041); last day 63 0.962 (0.006)
+extended diesel All stations: units 19391, operators 9164; day 7 0.534 (0.040); last day 63 0.951 (0.006)
+
+== Pass-through of 28 October: mean change (standard error), pass-through ==
+diesel day 0: 19593 stations, -0.09 (0.02) c/l, pass-through 0.02 [0.01, 0.03]
+diesel day 1: 19591 stations, -1.18 (0.28) c/l, pass-through 0.24 [0.13, 0.35]
+diesel day 3: 19579 stations, -2.00 (0.24) c/l, pass-through 0.41 [0.32, 0.51]
+diesel day 7: 19572 stations, -2.90 (0.20) c/l, pass-through 0.59 [0.51, 0.68]
+petrol day 0: 19662 stations, -0.11 (0.01) c/l, pass-through 0.02 [0.02, 0.03]
+petrol day 1: 19660 stations, -0.28 (0.04) c/l, pass-through 0.06 [0.04, 0.07]
+petrol day 3: 19648 stations, -0.53 (0.05) c/l, pass-through 0.11 [0.09, 0.13]
+petrol day 7: 19642 stations, -1.03 (0.10) c/l, pass-through 0.21 [0.17, 0.25]
+
+== Diesel: the most frequent price of Eni by day ==
+1 Oct: 2.190 euro per litre, 85 to 85 per cent of the stations
+2 Oct to 5 Oct: 2.190 euro per litre, 84 to 84 per cent of the stations
+6 Oct: 2.250 euro per litre, 67 to 67 per cent of the stations
+7 Oct to 8 Oct: 2.210 euro per litre, 50 to 62 per cent of the stations
+9 Oct to 31 Oct: 2.190 euro per litre, 47 to 74 per cent of the stations

@@ -59,6 +59,10 @@ OCT <- as.Date("2026-10-01")
 NOV <- as.Date("2026-11-01")
 LAST <- as.Date("2026-11-30")
 PANEL_LABEL <- c(selected = "selected countries", all = "all countries")
+# the donor sets that form a panel, as in R/wob_counterfactual.R: the
+# range of a panel runs over the cells fitted on them (the W set is a
+# sensitivity of the donor set, listed with the cells but out of the range)
+PANEL_DONORS <- list(selected = c("P", "P+IE"), all = "ALL")
 
 out_dir <- Sys.getenv("FUEL_OUTPUT", "output")
 tables <- file.path(out_dir, "tables")
@@ -312,11 +316,12 @@ inflation_validation <- function(ref, hicp) {
 inflation_range <- function(cf_grid, ref, weights) {
   cf_grid |>
     filter(window == "headline", series == "all", !sparsified) |>
+    mutate(in_panel = donors %in% PANEL_DONORS[panel]) |>
     mutate(gap_ref = (gap_oct01 + gap_oct11 + gap_oct21) / 3 / 100) |>
     inner_join(ref |> filter(month == OCT) |> select(fuel, price), by = "fuel") |>
     inner_join(weights, by = "fuel") |>
     mutate(effect = weight_oct * gap_ref / price * 100) |>
-    select(panel, estimator, pre, dating, donors, fuel, gap_ref, effect) |>
+    select(panel, estimator, pre, dating, donors, in_panel, fuel, gap_ref, effect) |>
     arrange(fuel, panel, effect)
 }
 
@@ -326,6 +331,7 @@ inflation_range <- function(cf_grid, ref, weights) {
 inflation_range_november <- function(cf_grid, ref, weights_nov) {
   cf_grid |>
     filter(window == "extended", series == "all", !sparsified) |>
+    mutate(in_panel = donors %in% PANEL_DONORS[panel]) |>
     mutate(gap_ref = (gap_nov01 + gap_nov11 + gap_nov21) / 3 / 100) |>
     inner_join(ref |> filter(month == OCT) |> select(fuel, price_oct = price), by = "fuel") |>
     inner_join(ref |> filter(month == SEP) |> select(fuel, price_sep = price), by = "fuel") |>
@@ -335,9 +341,17 @@ inflation_range_november <- function(cf_grid, ref, weights_nov) {
       effect_cumulative = weight_nov * gap_ref / price_sep * 100
     ) |>
     select(-price_oct, -price_sep) |>
-    select(panel, estimator, pre, dating, donors, fuel, gap_ref, effect_november,
+    select(panel, estimator, pre, dating, donors, in_panel, fuel, gap_ref, effect_november,
            effect_cumulative) |>
     arrange(fuel, panel, effect_november)
+}
+
+#' The range of the October effect over the cells that form each panel
+range_summary <- function(range_) {
+  range_ |>
+    filter(in_panel) |>
+    group_by(panel, fuel) |>
+    summarise(min = min(effect), max = max(effect), n_cells = n(), .groups = "drop")
 }
 
 #' The all-items rate of November with and without the cap (no annual
@@ -442,6 +456,8 @@ report <- function(summary_, days, range_, validation, all_items_, weights, nove
   show(days)
   cat("\n== every cell of the grid ==\n")
   show(range_)
+  cat("\n== range over the cells that form each panel (the W set left out) ==\n")
+  show(range_summary(range_))
   cat("\n== registry against the official monthly rates ==\n")
   show(validation)
   cat("\n== November and the cumulative effect since September (registry prices;",
